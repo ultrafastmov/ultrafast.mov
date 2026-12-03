@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.2.2, beats that keep to the music, SVGs as a browser shows them, and batches that catch typos.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.2.3, shared layers stay sharp, less GPU memory.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,15 +10,46 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  2. **0.2.1** Fixes found converting Lottie files
-  3. **0.2.0** Smaller files, sooner
-  4. **0.1.1** Every deliverable from one document
-  5. **0.1.0** The first release
+  1. **0.2.3** Shared layers stay sharp, less GPU memory
+  2. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  3. **0.2.1** Fixes found converting Lottie files
+  4. **0.2.0** Smaller files, sooner
+  5. **0.1.1** Every deliverable from one document
+  6. **0.1.0** The first release
+
+0.2.3
+
+2 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.3>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.2...v0.2.3>)
+
+## Shared layers stay sharp, less GPU memory
+
+Fixed: edges at the frame's sides. Shared layers stay sharp. Less GPU memory. Fast motion looks different, and more exact. Very large films start slower.
+
+**Fixed**
+
+  * **Edges at the frame's sides.** A long slanted edge that left the frame was bent at the border. This painted a wedge there, about 30 px wide at 1080p, that moved with the camera.
+  * **Shared layers stay sharp.** A vector layer used by two to eight cameras was drawn once and stretched, so zooms went soft. Each camera now draws its own copy.
+
+**Better**
+
+  * **Less GPU memory.** This applies to vector layers under a blur, bloom, camera or transition. Two 4K shots on an RTX 5090, one worker: 28.7 GB before and 12.9 GB now; 28.9 GB before and 13.5 GB now.
+  * **`uf --version` names the commit:** `ultrafast 0.2.3 (69806b0a7)`.
+
+**Different from 0.2.2**
+
+  * **Fast motion looks different, and more exact.** With motion blur, overlapping shapes that move fast no longer have pale ghost edges. One fast frame was off by up to 67 of 255 levels from an exact render; now it is off by 3. A video rendered again with 0.2.3 won't match its older render in those places.
+  * **Very large films start slower.** On a film with about 80,000 nodes at 4K, each command takes about 1 second longer to start (one frame: 2.8 s before, 3.7 s now). Exported frames take the same time as before, 0.120 s each.
+
+**Same as before**
+
+  * The document format, and the Python and TypeScript SDKs (0.1.3).
 
 0.2.2
 
-24 November 2026Latest
+24 November 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.2>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.1...v0.2.2>)

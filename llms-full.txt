@@ -5099,7 +5099,7 @@ The ultrafast MCP server gives your agent 20 tools to write a video, look at its
 
 macOS on Apple silicon and Linux x86_64. Every parameter is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>).
 
-ultrafast MCP server, v0.2.1
+ultrafast MCP server, v0.2.3
 
 tools over stdio, uf mcp
     20
@@ -5149,7 +5149,7 @@ The pottery teaser from the [examples](<https://ultrafast.mov/examples/>): its f
 
 ## 20 tools, in six groups.
 
-As `uf mcp` lists them in v0.2.1. The remote server has the 16 that don't read or write files on your machine.
+As `uf mcp` lists them in v0.2.3. The remote server has the 16 that don't read or write files on your machine.
 
 ### Write
 
@@ -5273,11 +5273,11 @@ claude mcp add --transport http ultrafast http://localhost:8080/mcp \
 ```
 io.github.ultrafastmov/ultrafast
 
-ultrafast-0.2.1-macos-arm64.mcpb
-ultrafast-0.2.1-linux-x86_64.mcpb
+ultrafast-0.2.3-macos-arm64.mcpb
+ultrafast-0.2.3-linux-x86_64.mcpb
 ``` 
 
-The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.2.1 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.1>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.1/ultrafast-0.2.1-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.1/ultrafast-0.2.1-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
+The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.2.3 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.3>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.3/ultrafast-0.2.3-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.3/ultrafast-0.2.3-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
 
 The server is also listed on [Glama](<https://glama.ai/mcp/servers/ultrafastmov/ultrafast>) and [mcpservers.org](<https://mcpservers.org/servers/ultrafastmov/ultrafast>).
 
@@ -7308,7 +7308,7 @@ Want it hosted? [Join the ultrafast Cloud waitlist](<https://ultrafast.mov/cloud
 
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.2.2, beats that keep to the music, SVGs as a browser shows them, and batches that catch typos.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.2.3, shared layers stay sharp, less GPU memory.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -7318,15 +7318,46 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  2. **0.2.1** Fixes found converting Lottie files
-  3. **0.2.0** Smaller files, sooner
-  4. **0.1.1** Every deliverable from one document
-  5. **0.1.0** The first release
+  1. **0.2.3** Shared layers stay sharp, less GPU memory
+  2. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  3. **0.2.1** Fixes found converting Lottie files
+  4. **0.2.0** Smaller files, sooner
+  5. **0.1.1** Every deliverable from one document
+  6. **0.1.0** The first release
+
+0.2.3
+
+2 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.3>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.2...v0.2.3>)
+
+## Shared layers stay sharp, less GPU memory
+
+Fixed: edges at the frame's sides. Shared layers stay sharp. Less GPU memory. Fast motion looks different, and more exact. Very large films start slower.
+
+**Fixed**
+
+  * **Edges at the frame's sides.** A long slanted edge that left the frame was bent at the border. This painted a wedge there, about 30 px wide at 1080p, that moved with the camera.
+  * **Shared layers stay sharp.** A vector layer used by two to eight cameras was drawn once and stretched, so zooms went soft. Each camera now draws its own copy.
+
+**Better**
+
+  * **Less GPU memory.** This applies to vector layers under a blur, bloom, camera or transition. Two 4K shots on an RTX 5090, one worker: 28.7 GB before and 12.9 GB now; 28.9 GB before and 13.5 GB now.
+  * **`uf --version` names the commit:** `ultrafast 0.2.3 (69806b0a7)`.
+
+**Different from 0.2.2**
+
+  * **Fast motion looks different, and more exact.** With motion blur, overlapping shapes that move fast no longer have pale ghost edges. One fast frame was off by up to 67 of 255 levels from an exact render; now it is off by 3. A video rendered again with 0.2.3 won't match its older render in those places.
+  * **Very large films start slower.** On a film with about 80,000 nodes at 4K, each command takes about 1 second longer to start (one frame: 2.8 s before, 3.7 s now). Exported frames take the same time as before, 0.120 s each.
+
+**Same as before**
+
+  * The document format, and the Python and TypeScript SDKs (0.1.3).
 
 0.2.2
 
-24 November 2026Latest
+24 November 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.2>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.1...v0.2.2>)
