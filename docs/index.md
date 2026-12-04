@@ -134,7 +134,7 @@ This is how an agent works, and how you should too:
 
 ## Connect an agent
 
-`uf mcp` serves all of this as 20 MCP tools over stdio. Frames and contact sheets come back as images, so the agent sees what it made.
+`uf mcp` serves all of this as 21 MCP tools over stdio. Frames and contact sheets come back as images, so the agent sees what it made.
 
 ```
 claude mcp add ultrafast -- uf mcp

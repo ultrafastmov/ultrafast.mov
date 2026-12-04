@@ -455,7 +455,7 @@ This is how an agent works, and how you should too:
 
 ## Connect an agent
 
-`uf mcp` serves all of this as 20 MCP tools over stdio. Frames and contact sheets come back as images, so the agent sees what it made.
+`uf mcp` serves all of this as 21 MCP tools over stdio. Frames and contact sheets come back as images, so the agent sees what it made.
 
 ```
 claude mcp add ultrafast -- uf mcp
@@ -1131,7 +1131,7 @@ A JSON document is a good thing for a coding agent to write: it is short, it can
 
 ```
 npx skills add ultrafastmov/ultrafast        # the skill
-claude mcp add ultrafast -- uf mcp           # 20 MCP tools, local
+claude mcp add ultrafast -- uf mcp           # 21 MCP tools, local
 ``` 
 
 Measured on the same 10-second short, the ultrafast document took about 1,234 output tokens, against 1,868 for the same video in Remotion and 1,680 in HyperFrames ([method](<https://github.com/ultrafastmov/benchmarks>)). More on the [video MCP server](<https://ultrafast.mov/mcp/>) page.
@@ -4460,7 +4460,7 @@ uf export film.json plates/ --alpha                           # PNG frames and a
   
 ## Serve
 
-`uf mcp`| 20 MCP tools over stdio. See [MCP server](<https://ultrafast.mov/docs/mcp/>).  
+`uf mcp`| 21 MCP tools over stdio. See [MCP server](<https://ultrafast.mov/docs/mcp/>).  
 ---|---  
 `uf serve [--port 8080]`| The render service on your GPU: the [HTTP API](<https://ultrafast.mov/docs/api/>) (renders, uploads, frames, sheets, check, review, estimate) and remote MCP at `/mcp`, with one API key and files on local disk. It listens on every IPv4 and IPv6 address; `--host localhost` keeps it to this machine. `uf serve key` prints a new key.  
 `uf batch`| With no document: export `<doc.json> <out.mp4>` per line of stdin with one warm renderer.  
@@ -5438,7 +5438,7 @@ Pick by where you already work and what the video has to hold.
 
 ## Make one with Claude Code.
 
-With ultrafast: install the engine, add the plugin, then ask. The plugin brings the ultrafast skill, which teaches Claude the document and the review loop, and the MCP server with 20 tools.
+With ultrafast: install the engine, add the plugin, then ask. The plugin brings the ultrafast skill, which teaches Claude the document and the review loop, and the MCP server with 21 tools.
 
 ```
 curl -fsSL https://ultrafast.mov/install.sh | sh          # the engine, as uf
@@ -5669,7 +5669,7 @@ Output tokens for a 10 s short| about 1,234| about 1,868| about 1,680
 Export, same machine ([benchmark](<https://github.com/ultrafastmov/benchmarks>))| 0.78 s for 10 s of captioned NASA footage, 1080×1920, end to end| 6.69 s at its fastest setting found; 8.53 s with its default command| 4.46 s at its fastest setting found; 5.05 s with its default command  
 GPU| renders on it| not used by default; none on Lambda| optional, for WebGL and hardware encoding  
 Agents check and review| `check` before rendering; `review` reads every frame for unreadable, clipped or too-brief text and flashing; `inspect` maps pixels to nodes| no built-in review| no built-in review  
-Agent surfaces| 20 MCP tools, local and remote; skills; ChatGPT and Claude apps coming soon| 13 Agent Skills; plugins for 5 coding agents; hosted MCP shut down in October 2026| 9 skills; plugins for 6 agents; Claude connector; ChatGPT Work plugin  
+Agent surfaces| 21 MCP tools, local and remote; skills; ChatGPT and Claude apps coming soon| 13 Agent Skills; plugins for 5 coding agents; hosted MCP shut down in October 2026| 9 skills; plugins for 6 agents; Claude connector; ChatGPT Work plugin  
 Same pixels on every machine| bundled fonts, the same kernels everywhere| frames must be pure functions of the frame number| fonts and Chrome versions can shift pixels; Docker pins them  
 Export| MP4 (H.264, HEVC, AV1), ProRes to 4444 XQ, transparent ProRes and WebM, GIF, PNG and EXR sequences, sound alone; any size, sharp; draft to master| H.264, H.265, VP8, VP9, AV1, ProRes, GIF, transparent video, image sequences, sound alone; `--scale`| H.264, H.265, ProRes, transparent WebM and MOV, GIF, PNG sequences, HLS, HDR10; 1080p or 4K  
 3D, simulation, shaders| in the same graph: 3D with image-based light and glass, raymarching, particles, fluid, feedback, Slang shaders| Three.js through React Three Fiber, shaders| Three.js, WebGPU, WebGL shader transitions  
@@ -5798,7 +5798,7 @@ Speed| 894 fps at 1080p with motion blur on one GPU; 11.6 s of 1080×1920 in abo
 Licence| Apache-2.0 or MIT, for everyone| source-available; a company licence from 4 people, counting all staff  
 Price to render| free on your GPU| $0.01 per render ($100/mo minimum) or $25 per seat per month, plus your AWS bill  
 Hosted rendering| ultrafast Cloud is coming soon ([waitlist](<https://ultrafast.mov/cloud/>)); `uf serve` on your own GPU today| none; Lambda in your own AWS account  
-For agents| 20 MCP tools (local and remote), a skill, ChatGPT and Claude apps coming soon; frames come back as images| 13 Agent Skills, plugins for 5 coding agents, Studio WebMCP; the hosted MCP closed on 26 October 2026  
+For agents| 21 MCP tools (local and remote), a skill, ChatGPT and Claude apps coming soon; frames come back as images| 13 Agent Skills, plugins for 5 coding agents, Studio WebMCP; the hosted MCP closed on 26 October 2026  
 Review of the result| `review` reads every frame: unreadable, clipped, overlapping or too-brief text, text under app buttons, flashing| no built-in review  
 Effects| 3D with image-based light and glass, raymarching, particles, fluid and feedback sims, Slang shaders, 19 blend modes| Three.js through React Three Fiber, shaders, Lottie, motion blur  
 Export| H.264, HEVC and AV1 MP4; ProRes proxy to 4444 XQ; transparent ProRes 4444 and VP9 WebM; GIF; PNG and EXR sequences; sound alone. Any size, rendered sharp, and any frame rate; four quality levels from draft to master| H.264, H.265, VP8, VP9, AV1, ProRes, GIF, transparent video, image sequences, sound alone; `--scale`; CRF and bitrate, no quality levels  
@@ -6015,7 +6015,7 @@ Output tokens for a 10 s short| about 1,234, measured| about 1,680, most of it w
 Export, same machine ([benchmark](<https://github.com/ultrafastmov/benchmarks>))| 0.66–0.78 s for three 10-second videos| 3.31–4.46 s at its fastest setting found; 3.71–5.05 s with its default command  
 Same pixels everywhere| bundled fonts, the same kernels on every machine| fonts and Chrome versions can shift pixels; `--docker` pins them  
 Install| one binary| Node 22+, FFmpeg, a managed Chrome  
-For agents| 20 MCP tools (local and remote) including `check`, `review` and `inspect`; frames returned as images; ChatGPT and Claude apps coming soon| 9 skills; plugins for 6 agents; a Claude connector with `compose` and `render_video`; a ChatGPT Work plugin  
+For agents| 21 MCP tools (local and remote) including `check`, `review` and `inspect`; frames returned as images; ChatGPT and Claude apps coming soon| 9 skills; plugins for 6 agents; a Claude connector with `compose` and `render_video`; a ChatGPT Work plugin  
 Review of the result| every frame read for unreadable, clipped or too-brief text and flashing| no built-in review  
 Effects| 3D with image-based light and glass, raymarching, particles, fluid and feedback sims, Slang shaders| Three.js, WebGPU, Lottie, WebGL shader transitions, motion blur  
 Export| H.264, HEVC and AV1 MP4; ProRes proxy to 4444 XQ; transparent ProRes 4444 and VP9 WebM; GIF; PNG and EXR sequences; sound alone. Any size and frame rate; draft, standard, high and master| H.264 and H.265 MP4, ProRes, transparent WebM and MOV, GIF, PNG sequences, HLS, HDR10; draft, standard and high; 1080p or 4K  
@@ -6524,7 +6524,7 @@ Measured on one RTX 5090 workstation, end to end: three 10-second videos (a titl
 
 ### Built for agents
 
-20 MCP tools over stdio with `uf mcp`, or 16 over HTTP from your own `uf serve`. A skill, and a Claude Code plugin with both. See the [MCP docs](<https://ultrafast.mov/docs/mcp/>).
+21 MCP tools over stdio with `uf mcp`, or 16 over HTTP from your own `uf serve`. A skill, and a Claude Code plugin with both. See the [MCP docs](<https://ultrafast.mov/docs/mcp/>).
 
 ### Where ultrafast doesn't fit
 
@@ -6881,7 +6881,7 @@ Measured on one RTX 5090 workstation, end to end: three 10-second videos (a titl
 
 ### Built for agents
 
-20 MCP tools over stdio with `uf mcp`, or 16 over HTTP from your own `uf serve`. A skill, and a Claude Code plugin with both. See the [video MCP server](<https://ultrafast.mov/mcp/>).
+21 MCP tools over stdio with `uf mcp`, or 16 over HTTP from your own `uf serve`. A skill, and a Claude Code plugin with both. See the [video MCP server](<https://ultrafast.mov/mcp/>).
 
 ### Where ultrafast doesn't fit
 
@@ -6989,7 +6989,7 @@ Lottie| as editable vector nodes ([guide](<https://ultrafast.mov/guides/lottie-t
 Output| H.264, HEVC and AV1 MP4; ProRes up to 4444 XQ; transparent ProRes and WebM; GIF; PNG and EXR sequences; sound alone| mp4, gif, mp3, jpg, png, bmp| MP4, and an MP3 audio track on paid plans| mp4, jpg, png, gif  
 Frame rate| any| 12 to 60 fps| “Currently every movie renders at 25 fps”| at most 60 fps  
 Largest size| any size; presets up to 4K on the short side| 3840 px a side| 3840 px a side, by plan| 3840 px a side  
-For agents| 20 MCP tools locally, 16 over HTTP; `check` before rendering, `review` of every frame after| hosted MCP with OAuth; a CLI and skill that validate edits offline| hosted and local MCP, 15 tools including `validate_movie`| hosted MCP with OAuth  
+For agents| 21 MCP tools locally, 16 over HTTP; `check` before rendering, `review` of every frame after| hosted MCP with OAuth; a CLI and skill that validate edits offline| hosted and local MCP, 15 tools including `validate_movie`| hosted MCP with OAuth  
 Output tokens for a 10 s short| about 1,234, measured| about 1,657, measured (validated, not rendered)| not measured| not measured  
 No-code| none; call the HTTP API| not checked for this page| Make, n8n, Zapier| Zapier, Make, n8n and about 30 more  
 Templates and editors| five starter documents (`uf new`); no visual editor| Studio editor and a templates API| visual editor and “dozens” of templates| template editor; embeddable Preview SDK  
@@ -7192,7 +7192,7 @@ What you make it in| a JSON document: nodes, keyframes and timing windows, usual
 Render without the app open| `uf export`, `uf batch` for one video per CSV row, `uf serve` for an HTTP API| `effectcraft-cli render`| no: “The CLI is not currently available in Cavalry 2.7 or above”| network render nodes, with no per-node fee  
 Runs on| a Mac with Apple silicon, or Linux or WSL2 with a Vulkan GPU| macOS, Windows, Linux and the browser; macOS is the most tested| macOS and Windows| Linux, macOS on Apple silicon, Windows  
 Price and licence| free; Apache-2.0 or MIT| free; Apache-2.0 (the README also says MIT)| free for individuals since April 2026; part of Canva; closed source| $295 once; the free DaVinci Resolve has a Fusion page  
-For agents| a skill and 20 MCP tools: `check` before rendering, contact sheets, `review` of every frame| `effectcraft-cli mcp`, headless| a local MCP server, with Cavalry running| Lua and Python scripts  
+For agents| a skill and 21 MCP tools: `check` before rendering, contact sheets, `review` of every frame| `effectcraft-cli mcp`, headless| a local MCP server, with Cavalry running| Lua and Python scripts  
 Lottie| imports it (below)| imports and exports it| not checked| not checked  
 Maturity| 0.2.1; first public release November 2026| first commit 1 October 2026; its README says it “isn't yet recommended for production client work”| version 2.8.1| version 21  
   

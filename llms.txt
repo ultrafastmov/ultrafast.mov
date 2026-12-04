@@ -38,7 +38,7 @@ Facts an agent needs:
 - [Make a launch video of a GitHub repo from its stats](https://ultrafast.mov/guides/github-repo-video/index.md): a 17-second film of any public GitHub repository from its stats: a Python script reads the GitHub API (star history per week, commits per month, languages, contributors) and writes a document of block nodes, rendered in about a second at 16:9 or 9:16; changing the look, a film per repository in an organization, other tools
 - [Op reference](https://ultrafast.mov/docs/ops/index.md): all 105 ops with ports, params, types and defaults
 - [CLI reference](https://ultrafast.mov/docs/cli/index.md): every command
-- [MCP server](https://ultrafast.mov/docs/mcp/index.md): the 20 MCP tools and client setup
+- [MCP server](https://ultrafast.mov/docs/mcp/index.md): the 21 MCP tools and client setup
 - [HTTP API](https://ultrafast.mov/docs/api/index.md): the HTTP API of uf serve
 - [Changelog](https://ultrafast.mov/changelog/index.md): every release and what it changed, newest first, with the numbers measured
 

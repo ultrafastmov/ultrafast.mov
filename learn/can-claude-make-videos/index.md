@@ -71,7 +71,7 @@ Pick by where you already work and what the video has to hold.
 
 ## Make one with Claude Code.
 
-With ultrafast: install the engine, add the plugin, then ask. The plugin brings the ultrafast skill, which teaches Claude the document and the review loop, and the MCP server with 20 tools.
+With ultrafast: install the engine, add the plugin, then ask. The plugin brings the ultrafast skill, which teaches Claude the document and the review loop, and the MCP server with 21 tools.
 
 ```
 curl -fsSL https://ultrafast.mov/install.sh | sh          # the engine, as uf

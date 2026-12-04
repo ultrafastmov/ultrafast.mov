@@ -93,7 +93,7 @@ What you make it in| a JSON document: nodes, keyframes and timing windows, usual
 Render without the app open| `uf export`, `uf batch` for one video per CSV row, `uf serve` for an HTTP API| `effectcraft-cli render`| no: “The CLI is not currently available in Cavalry 2.7 or above”| network render nodes, with no per-node fee  
 Runs on| a Mac with Apple silicon, or Linux or WSL2 with a Vulkan GPU| macOS, Windows, Linux and the browser; macOS is the most tested| macOS and Windows| Linux, macOS on Apple silicon, Windows  
 Price and licence| free; Apache-2.0 or MIT| free; Apache-2.0 (the README also says MIT)| free for individuals since April 2026; part of Canva; closed source| $295 once; the free DaVinci Resolve has a Fusion page  
-For agents| a skill and 20 MCP tools: `check` before rendering, contact sheets, `review` of every frame| `effectcraft-cli mcp`, headless| a local MCP server, with Cavalry running| Lua and Python scripts  
+For agents| a skill and 21 MCP tools: `check` before rendering, contact sheets, `review` of every frame| `effectcraft-cli mcp`, headless| a local MCP server, with Cavalry running| Lua and Python scripts  
 Lottie| imports it (below)| imports and exports it| not checked| not checked  
 Maturity| 0.2.1; first public release November 2026| first commit 1 October 2026; its README says it “isn't yet recommended for production client work”| version 2.8.1| version 21  
   

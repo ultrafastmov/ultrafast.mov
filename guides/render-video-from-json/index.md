@@ -193,7 +193,7 @@ A JSON document is a good thing for a coding agent to write: it is short, it can
 
 ```
 npx skills add ultrafastmov/ultrafast        # the skill
-claude mcp add ultrafast -- uf mcp           # 20 MCP tools, local
+claude mcp add ultrafast -- uf mcp           # 21 MCP tools, local
 ``` 
 
 Measured on the same 10-second short, the ultrafast document took about 1,234 output tokens, against 1,868 for the same video in Remotion and 1,680 in HyperFrames ([method](<https://github.com/ultrafastmov/benchmarks>)). More on the [video MCP server](<https://ultrafast.mov/mcp/>) page.

@@ -27,7 +27,7 @@ Lottie| as editable vector nodes ([guide](<https://ultrafast.mov/guides/lottie-t
 Output| H.264, HEVC and AV1 MP4; ProRes up to 4444 XQ; transparent ProRes and WebM; GIF; PNG and EXR sequences; sound alone| mp4, gif, mp3, jpg, png, bmp| MP4, and an MP3 audio track on paid plans| mp4, jpg, png, gif  
 Frame rate| any| 12 to 60 fps| “Currently every movie renders at 25 fps”| at most 60 fps  
 Largest size| any size; presets up to 4K on the short side| 3840 px a side| 3840 px a side, by plan| 3840 px a side  
-For agents| 20 MCP tools locally, 16 over HTTP; `check` before rendering, `review` of every frame after| hosted MCP with OAuth; a CLI and skill that validate edits offline| hosted and local MCP, 15 tools including `validate_movie`| hosted MCP with OAuth  
+For agents| 21 MCP tools locally, 16 over HTTP; `check` before rendering, `review` of every frame after| hosted MCP with OAuth; a CLI and skill that validate edits offline| hosted and local MCP, 15 tools including `validate_movie`| hosted MCP with OAuth  
 Output tokens for a 10 s short| about 1,234, measured| about 1,657, measured (validated, not rendered)| not measured| not measured  
 No-code| none; call the HTTP API| not checked for this page| Make, n8n, Zapier| Zapier, Make, n8n and about 30 more  
 Templates and editors| five starter documents (`uf new`); no visual editor| Studio editor and a templates API| visual editor and “dozens” of templates| template editor; embeddable Preview SDK  

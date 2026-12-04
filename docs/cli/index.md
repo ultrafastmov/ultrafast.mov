@@ -141,7 +141,7 @@ uf export film.json plates/ --alpha                           # PNG frames and a
   
 ## Serve
 
-`uf mcp`| 20 MCP tools over stdio. See [MCP server](<https://ultrafast.mov/docs/mcp/>).  
+`uf mcp`| 21 MCP tools over stdio. See [MCP server](<https://ultrafast.mov/docs/mcp/>).  
 ---|---  
 `uf serve [--port 8080]`| The render service on your GPU: the [HTTP API](<https://ultrafast.mov/docs/api/>) (renders, uploads, frames, sheets, check, review, estimate) and remote MCP at `/mcp`, with one API key and files on local disk. It listens on every IPv4 and IPv6 address; `--host localhost` keeps it to this machine. `uf serve key` prints a new key.  
 `uf batch`| With no document: export `<doc.json> <out.mp4>` per line of stdin with one warm renderer.  

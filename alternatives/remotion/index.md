@@ -142,7 +142,7 @@ Measured on one RTX 5090 workstation, end to end: three 10-second videos (a titl
 
 ### Built for agents
 
-20 MCP tools over stdio with `uf mcp`, or 16 over HTTP from your own `uf serve`. A skill, and a Claude Code plugin with both. See the [MCP docs](<https://ultrafast.mov/docs/mcp/>).
+21 MCP tools over stdio with `uf mcp`, or 16 over HTTP from your own `uf serve`. A skill, and a Claude Code plugin with both. See the [MCP docs](<https://ultrafast.mov/docs/mcp/>).
 
 ### Where ultrafast doesn't fit
 
