@@ -107,7 +107,7 @@ uf review card.json                                 # every frame read for unrea
 uf export card.json card.mp4                        # H.264 MP4; the container follows the file name
 ``` 
 
-`check` catches an unknown op or param, an input that points at no node, or a malformed colour before any GPU work, and names the node for each. `sheet` renders a few frames to one image, which is how an agent or a person sees the motion without watching it. `export` writes MP4 (H.264, HEVC or AV1), MOV (ProRes up to 4444 XQ, with alpha), WebM, GIF, PNG or EXR sequences, or the sound alone, at any size and frame rate:
+`check` catches an unknown op or param, an input that points at no node, a malformed colour, or a key a node or its timing doesn't take, before any GPU work, and names the node for each. `sheet` renders a few frames to one image, which is how an agent or a person sees the motion without watching it. `export` writes MP4 (H.264, HEVC or AV1), MOV (ProRes up to 4444 XQ, with alpha), WebM, GIF, PNG or EXR sequences, or the sound alone, at any size and frame rate:
 
 ```
 uf export card.json card.mov --codec prores --prores-profile 4444 --alpha   # a transparent master

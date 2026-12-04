@@ -1,4 +1,4 @@
-# MCP server · 20 tools · ultrafast docs
+# MCP server · 21 tools · ultrafast docs
 
 > ultrafast as MCP tools for Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI and any MCP client: local over stdio with uf mcp, or remote over Streamable HTTP from your own uf serve with an API key.
 
@@ -8,7 +8,7 @@ Docs
 
 # MCP server
 
-20 tools that let an agent write a video, look at it, fix it and export it, without a shell.
+21 tools that let an agent write a video, look at it, fix it and export it, without a shell.
 
 ## Start
 
@@ -85,7 +85,7 @@ agy plugin install https://github.com/ultrafastmov/ultrafast
 
 Since June 2026 Gemini CLI takes only paid Gemini API keys, Vertex AI and Code Assist Standard or Enterprise; personal Google accounts use Antigravity CLI.
 
-Documents stay plain JSON files. The server keeps a renderer per document, so repeated frames are fast, and reloads a file when it changes, whether the agent edits it with `ultrafast_edit` or writes it directly.
+Documents stay plain JSON files. The server keeps a renderer per document, so repeated frames are fast, and reloads a file when it changes, whether the agent edits it with `ultrafast_edit` or writes it directly. Paths in tool calls are absolute, or relative to the project folder, which the server asks the client for (MCP roots; Claude Code and Antigravity CLI answer), and results name files by their absolute path. Without roots, paths resolve against the folder the server runs in, unless that is a plugin's own folder: then the call fails and asks for an absolute path.
 
 ## Remote, over HTTP
 
@@ -93,7 +93,7 @@ Documents stay plain JSON files. The server keeps a renderer per document, so re
 
 ```
 claude mcp add --transport http ultrafast http://localhost:8080/mcp \
-  --header "Authorization: Bearer $ULTRAFAST_API_KEY"
+  --header 'Authorization: Bearer ${ULTRAFAST_API_KEY}'
 ``` 
 
 A hosted server with OAuth sign-in, for the ChatGPT app and the Claude connector, comes with [ultrafast Cloud](<https://ultrafast.mov/cloud/>).
@@ -102,10 +102,11 @@ A hosted server with OAuth sign-in, for the ChatGPT app and the Claude connector
 
 tool| does  
 ---|---  
-`ultrafast_ops`| The op vocabulary: ports, params, types, defaults, docs.  
-`ultrafast_new`| Write a template (`vertical`, `title`, `square`, `promo`, `explainer`, `product`) to a path.  
+`ultrafast_ops`| Every op on one line, or the params, types, defaults and docs of named ops.  
+`ultrafast_new`| Write a template (`vertical`, `title`, `square`, `promo`, `explainer`, `product`, `illustrated`) to a path.  
 `ultrafast_check`| Problems in a document, static and render-time.  
-`ultrafast_frame`| One exact frame, returned as an image.  
+`ultrafast_frame`| One exact frame, returned as an image as the export shows it: black where nothing is drawn. `alpha: true` shows what is see-through as a grey checkerboard.  
+`ultrafast_look`| Check the film and see it in one call: a frame of every shot on labelled sheets, a shot from start to end, moments, a movement frame by frame, a part of the frame close up, or with `changed` only what looks different since the last look, before and after. Local only.  
 `ultrafast_sheet`| A labelled contact sheet of frames, returned as an image.  
 `ultrafast_review`| Renders the film and reports unreadable, too-brief, clipped, overlapping or tiny text, unsafe areas and seizure-risk flashing.  
 `ultrafast_inspect`| What is on screen at a time: each element's node, bounds and words.  
@@ -134,5 +135,7 @@ tool| does
 The [MCP server overview](<https://ultrafast.mov/mcp/>) shows this loop on a real film, with the clients tested and how it differs from other video MCP servers.
 
 The ultrafast skill teaches agents the document and this loop: `npx skills add ultrafastmov/ultrafast`. In Claude Code, the plugin brings the skill and `uf mcp` together: `claude plugin marketplace add ultrafastmov/ultrafast`, then `claude plugin install ultrafast@ultrafast`.
+
+Since 0.3.0 the server also serves the skill: clients that load skills from MCP servers (fast-agent, and Claude Code as its rollout reaches accounts) get it from `uf mcp` or a remote server with nothing to add, and every other client can read it as the resource `skill://ultrafast/SKILL.md`. `ULTRAFAST_MCP_SKILL=0` in the server's `env` turns it off; the plugins set that, since they ship the skill themselves.
 
 Agents that read docs can start from [llms.txt](<https://ultrafast.mov/llms.txt>); every page here is also available as Markdown at `index.md`.

@@ -44,7 +44,7 @@ clay.json · excerpt
 
 **1.68 s** to export these 10 seconds at 1080×1920.
 
-Rust · Vulkan on Linux and WSL2 · Metal on macOS · 70 ops · 20 MCP tools · a live player
+Rust · Vulkan on Linux and WSL2 · Metal on macOS · 105 ops · 21 MCP tools · a live player
 
 Use cases
 
@@ -219,7 +219,7 @@ Integrations
 
 [All integrations](<https://ultrafast.mov/integrations/>)
 
-  * [**MCP server**`uf mcp`local · 20 tools _Available_](<https://ultrafast.mov/docs/mcp/>)
+  * [**MCP server**`uf mcp`local · 21 tools _Available_](<https://ultrafast.mov/docs/mcp/>)
   * [**Coding agents** Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI _Available_](<https://ultrafast.mov/integrations/#coding-agents>)
   * [**Skill and plugin**`npx skills add``ultrafastmov/ultrafast` _Available_](<https://ultrafast.mov/integrations/#coding-agents>)
   * [**Remote MCP**`uf serve`/mcp on your server, one key _Available_](<https://ultrafast.mov/integrations/#remote-mcp>)
@@ -245,7 +245,7 @@ licence
 runs on
     Metal on macOS (Apple silicon) · Vulkan on Linux and Windows (WSL2)
 in the box
-    70 ops · 20 MCP tools · the live player · the render service
+    105 ops · 21 MCP tools · the live player · the render service
 costs
     nothing, at any scale
 

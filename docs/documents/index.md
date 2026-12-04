@@ -120,6 +120,7 @@ Any param can be a constant or animated:
   * `in`, `out`: when the node is on screen. Outside its window a composite passes its background through and an effect passes its source; neither costs anything.
   * `offset`: where the node's local time zero sits in its parent's time. `speed`: local seconds per parent second (negative plays backwards). `loop`: local time wraps at this duration.
   * Windows compose through nesting. For cuts between shots, prefer `transition` nodes (crossfade, dip, wipe, push, slide, iris, zoom, dissolve, glitch, blur); each shot renders only while it is on screen.
+  * A node has only `op`, `params`, `inputs` and `timing`, and `timing` only these five keys. Anything else is ignored, and `uf check` warns about it with what to write instead: `"timing": {"offset": 0.2, "duration": 3.3}` gives the node no window, so the warning asks for `in` and `out`.
 
 ## components
 

@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.2.3, shared layers stay sharp, less GPU memory.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.3.0, illustrated films, and exports that go on.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,16 +10,60 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.2.3** Shared layers stay sharp, less GPU memory
-  2. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  3. **0.2.1** Fixes found converting Lottie files
-  4. **0.2.0** Smaller files, sooner
-  5. **0.1.1** Every deliverable from one document
-  6. **0.1.0** The first release
+  1. **0.3.0** Illustrated films, and exports that go on
+  2. **0.2.3** Shared layers stay sharp, less GPU memory
+  3. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  4. **0.2.1** Fixes found converting Lottie files
+  5. **0.2.0** Smaller files, sooner
+  6. **0.1.1** Every deliverable from one document
+  7. **0.1.0** The first release
+
+0.3.0
+
+4 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.3.0>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.3...v0.3.0>)
+
+## Illustrated films, and exports that go on
+
+Illustrated films. Things stuck to things. uf look and uf preview. Exports go on where they stopped. The skill comes with the MCP server. Shorter documents.
+
+**New**
+
+  * **Illustrated films.** Ops for flat, drawn films: toon light, light pools and cast shadows, textured fills and rough outlines, skies, weather, fire and water, crowds, particles, flat 3D, and figures with bones that walk, reach, take, carry and throw things. `uf new illustrated` starts one.
+  * **Things stuck to things.** A node can follow another's transform, a limb's reach, a param or a camera. `uf check` says where points that should touch don't, without a GPU.
+  * **`uf look`** checks a film and shows it: a frame of every shot, chosen moments, or a movement frame by frame. `--changed` shows only what changed since the last look.
+  * **`uf preview`** renders the whole film small and quick. After an edit it renders only the shots that changed.
+  * **Exports go on where they stopped.** A stopped or crashed export keeps its frames, and the same command goes on from them, rendering only what is missing or changed (`--fresh` starts over). `--background`, `uf jobs`, `uf wait` and `uf stop` run and follow long commands.
+  * **Several jobs can share a GPU.** With `--wait` (or `ULTRAFAST_GPU_LOCK`), they run one at a time.
+  * **`--max-bitrate`** holds an export under a peak bitrate.
+  * **The skill comes with the MCP server.** `uf mcp` and `uf serve` serve the ultrafast skill, through the `io.modelcontextprotocol/skills` extension and as `skill://` resources. `ULTRAFAST_MCP_SKILL=0` serves the tools alone.
+  * **Shorter documents.** An `over` takes its layers as one list, keys can be written `[t, v]` or `[t, v, ease]`, and the `set_inputs` edit sets a node's inputs at once.
+  * **`ultrafast_ops` starts with an index** of every op on one line, and `ops: [...]` returns only those ops' params. On the command line: `uf ops --index` and `uf ops text captions`.
+  * **`clip_camera`** cuts between cameras in one room and finds the speaker in a two-shot and faces turned to the side. Its face detector is now YuNet.
+
+**Better**
+
+  * Out of GPU memory is an error, not a crash, and a parallel export goes on with fewer workers.
+  * Motion blur and vector layers use less GPU work: only the lines that can reach the region being drawn go to the GPU.
+
+**Different from 0.2.3**
+
+  * `check` calls a value its param can't take an error, and a text size below 0. `uf check` exits with 1, `uf serve` answers `400 invalid_document`, and `uf batch` stops at that row.
+  * `ultrafast_ops` with `ops` answers in Markdown, not JSON. For JSON, use `uf ops` or `uf schema`.
+  * A frame with nothing see-through is an RGB PNG, not RGBA. With `--alpha` it stays RGBA.
+  * H.264 exports through NVENC have no B-frames.
+  * Motion blur is drawn differently and more exactly, so a re-export may not match a 0.2.3 render.
+  * New size limits: a chart takes at most 10,000 values, a 3D scene 2,000,000 triangles, and a round solid 256 rings. A shape larger than a billion px is refused.
+
+**SDKs**
+
+  * Python and TypeScript go to 0.1.5, with types for an over's list of layers, keys as `[t, v, ease]`, and `max_bitrate`.
 
 0.2.3
 
-2 December 2026Latest
+2 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.3>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.2...v0.2.3>)

@@ -127,7 +127,7 @@ The whole vocabulary is in [the op reference](<https://ultrafast.mov/docs/ops/>)
 This is how an agent works, and how you should too:
 
   1. **Start** from `uf new` or a copy of an example.
-  2. **Check** : `uf check` reports unknown ops, misspelled params (with suggestions), wrongly shaped values, broken shaders and missing files, without rendering.
+  2. **Check** : `uf check` reports unknown ops, misspelled params (with suggestions), keys a node or its timing doesn't take (such as `timing.duration`, with what to write instead), wrongly shaped values, broken shaders and missing files, without rendering.
   3. **Look** : `uf sheet` for motion at a glance, `uf render --at 2.5` for one exact frame, `uf inspect --at 2.5` for which node drew what.
   4. **Review** : `uf review` renders the film and reports unreadable, clipped, overlapping, tiny or too-brief text, text under social app buttons, and flashing faster than three times a second.
   5. **Export** : `uf export`, hardware-encoded with sound and motion blur.
@@ -159,6 +159,6 @@ The requests are in [HTTP API](<https://ultrafast.mov/docs/api/>). A hosted vers
 ## Next
 
   * [The document](<https://ultrafast.mov/docs/documents/>): format, nodes, animation, timing and components.
-  * [Op reference](<https://ultrafast.mov/docs/ops/>): all 70 ops with their params.
+  * [Op reference](<https://ultrafast.mov/docs/ops/>): all 105 ops with their params.
   * [CLI](<https://ultrafast.mov/docs/cli/>) and [HTTP API](<https://ultrafast.mov/docs/api/>).
   * [Examples](<https://ultrafast.mov/examples/>): every video there links to its document.

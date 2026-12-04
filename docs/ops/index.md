@@ -1,4 +1,4 @@
-# Op reference · all 70 ops · ultrafast docs
+# Op reference · all 105 ops · ultrafast docs
 
 > Every ultrafast op with its ports, params, types and defaults: text, paths, video, captions, blocks, 3D, particles, fluid, shaders, transitions and looks.
 
@@ -6,7 +6,7 @@ URL: https://ultrafast.mov/docs/ops/
 
 Docs
 
-# 70 ops
+# 105 ops
 
 Every op with its ports, params, types and defaults. `uf ops` prints the same as JSON.
 
@@ -58,7 +58,11 @@ Every op with its ports, params, types and defaults. `uf ops` prints the same as
   7. Footage, sound and captions (4)
   8. Blocks (1)
   9. Shaders (1)
-  10. Looks (17)
+  10. Scenes, shots and cameras (6)
+  11. Things stuck to things (2)
+  12. Figures and light (5)
+  13. Sky, weather, fire and water (22)
+  14. Looks (17)
 
 Params marked animatable take a constant, `{"keys": [...]}`, `{"expr": "..."}` or a driver (see [params and animation](<https://ultrafast.mov/docs/documents/#params>)). Ports are the node's `inputs`.
 
@@ -86,6 +90,7 @@ end| vec2| linear: end point px · default `[0,h]`
 center| vec2| radial/conic center px · default `frame center`  
 radius| number| radial radius px · default `max(w,h)/2`  
 angle| number| conic start angle, degrees · default `0`  
+steps| number| 2+: that many flat bands instead of a smooth blend · default `0`  
   
 ### shape
 
@@ -102,6 +107,11 @@ scale| number | vec2| scale about the center (size, corners and stroke) · defau
 opacity| number| 0..1, fades the shape · default `1`  
 stroke| number| outline width px; 0 fills · default `0`  
 softness| number| edge softness in output pixels · default `1`  
+tones| text| under `toon`: its own base, shade and lit colors instead of the mood's, "#a5543d #62304a #ffaa6e"  
+toon| bool| false: no light falls on it · default `true`  
+limb| text| under `toon`: paths with one name are shaded as one outline, so joints show no seams  
+lit_width| number| under `toon`: width of its lit edge px · default `the light's`  
+shade_width| number| under `toon`: width of its shaded edge px · default `the light's`  
   
 ### checker
 
@@ -152,9 +162,9 @@ speed| number| playback rate · default `1`
 loop| bool| wrap at the clip's end (else hold the last frame) · default `false`  
 time| number| explicit source time (animate for time remapping)  
   
-### path
+### path (fill)
 
-vector path (SVG data or preset), GPU exact-coverage raster
+vector path (SVG data or preset), GPU exact-coverage raster; `fill` paints it with any node, in the path's own space
 
 to| text| SVG path data to morph toward; several separated by | to morph through each in turn  
 ---|---|---  
@@ -171,6 +181,15 @@ opacity| number| 0..1, fades the whole node (animate for fades) · default `1`
 fill_rule| enum(nonzero | evenodd)| fill rule · default `nonzero`  
 trim_start| number| 0..1 of length · default `0`  
 trim_end| number| 0..1 of length (animate for draw-on) · default `1`  
+stroke_color| color| with `stroke`: fill with `color` and outline in this  
+rough| vec2 | number| an uneven, hand-cut edge: [how far px, how long each unevenness is px] · default `0`  
+boil| number| times a second a rough edge is drawn anew · default `0`  
+feather| number| softens the edge px · default `0`  
+texture| enum(none | paper | grain | brush | hatch | stipple | mottle | weave | fur | halftone)| marks that shade the paint and move, turn and zoom with the shape · default `none`  
+texture_amount| number| 0..1, how strong · default `0.35`  
+texture_scale| number| size of the marks · default `1`  
+texture_angle| number| degrees: which way strokes, threads and hairs run · default `0`  
+texture_color| color| color of the marks (else darker and lighter paint)  
 stroke| number| stroke width px; 0 fills · default `0`  
 join| enum(miter | round | bevel)| stroke joins · default `miter`  
 cap| enum(butt | round | square)| stroke caps · default `butt`  
@@ -180,6 +199,11 @@ position| vec2| where the anchor lands, px · default `[0,0]`
 anchor| vec2| pivot in the node's own space, px · default `[0,0]`  
 scale| vec2 | number| scale around the anchor · default `[1,1]`  
 rotation| number| degrees, clockwise · default `0`  
+tones| text| under `toon`: its own base, shade and lit colors instead of the mood's, "#a5543d #62304a #ffaa6e"  
+toon| bool| false: no light falls on it · default `true`  
+limb| text| under `toon`: paths with one name are shaded as one outline, so joints show no seams  
+lit_width| number| under `toon`: width of its lit edge px · default `the light's`  
+shade_width| number| under `toon`: width of its shaded edge px · default `the light's`  
   
 ### text
 
@@ -316,7 +340,7 @@ travel| number| default `0.0`
 
 ### over (fg, bg)
 
-fg over bg (Porter-Duff)
+fg over bg (Porter-Duff); or `inputs` as a list of layers, bottom first, each over the ones before it
 
 opacity| number| fg opacity · default `1`  
 ---|---|---  
@@ -391,7 +415,7 @@ ease| text | number[]| progress easing: a name (in_out_cubic) or [x1, y1, x2, y2
 
 ### adjust (source)
 
-exposure, contrast, saturation, hue, brightness, gamma
+exposure, contrast, saturation, hue, brightness, gamma; keeps light past white, and glows
 
 exposure| number| stops (linear light) · default `0`  
 ---|---|---  
@@ -403,7 +427,7 @@ gamma| number| gamma · default `1`
   
 ### levels (source)
 
-input/output levels with gamma
+input/output levels with gamma; keeps light past white, and glows
 
 in_black| number| default `0`  
 ---|---|---  
@@ -533,9 +557,9 @@ radius| number| sigma px · default `8`
 
 ### mesh (texture)
 
-3D mesh (scene object for render3d)
+3D mesh (scene object for render3d); with items, thousands of blocks in one (buildings, roofs, columns)
 
-primitive| enum(cube | plane | sphere | cylinder | cone | torus | text | path)| unit-sized primitive, or extruded text / SVG path · default `cube`  
+primitive| enum(cube | plane | sphere | cylinder | cone | torus | text | path)| unit-sized primitive, or extruded text / SVG path; with items, what each is unless it says · default `cube`  
 ---|---|---  
 text| text| primitive text: content  
 font| text| primitive text: family or file · default `Helvetica Neue`  
@@ -583,6 +607,9 @@ position| vec3| default `[0,0,5]`
 ---|---|---  
 orbit| vec3| [azimuth, elevation, distance] around target (overrides position)  
 target| vec3| default `[0,0,0]`  
+projection| enum(perspective | orthographic)| orthographic: no perspective, what is far is as large as what is near · default `perspective (orthographic with `view`)`  
+view| enum(isometric | dimetric | top | front | side)| look from a usual side; `orbit` still turns it  
+height| number| orthographic: world units the frame's height shows (animate it to zoom) · default `10`  
 up| vec3| default `[0,1,0]`  
 fov| number| vertical, degrees · default `45`  
 near| number| default `0.1`  
@@ -592,8 +619,15 @@ far| number| default `1000`
 
 renders connected meshes/lights/camera (any port names; camera on `camera`)
 
-ambient| number| hemisphere light intensity · default `0.35`  
+shading| enum(standard | toon)| toon: three flat tones by the first light, the moods of `toon`, flat shadows · default `standard`  
 ---|---|---  
+mood| enum(day | morning | golden | dusk | fire | cave | night | flat)| toon: how a color splits into base, lit and shade · default `day`  
+mood_b| enum(day | morning | golden | dusk | fire | cave | night | flat)| toon: the mood `mood_mix` blends toward · default `day`  
+mood_mix| number| toon: 0 = mood, 1 = mood_b; animate it to relight · default `0`  
+lit_above| number| toon: faces turned to the light this much are lit (cosine of the angle) · default `0.5`  
+shade_below| number| toon: and turned less than this are in shade · default `0.1`  
+shadow_color| color| toon: color of shadows, its alpha their strength · default `#33264280`  
+ambient| number| hemisphere light intensity · default `0.35`  
 sky| color| ambient from above · default `#e6f2ff`  
 ground| color| ambient from below · default `#5a4d47`  
 background| color| clear color · default `transparent`  
@@ -670,11 +704,13 @@ deterministic particle system (closed form: scrub anywhere), drawn as sprites
 
 seed| number| random seed · default `1`  
 ---|---|---  
-rate| number| particles emitted per second · default `60`  
+rate| number| particles emitted per second; key it for bursts · default `60`  
 max| number| cap on particles alive · default `5000`  
 life| vec2| lifetime range, s · default `[1.5,2.5]`  
-position| vec2| emitter center px · default `[960,540]`  
+position| vec2| emitter center px; as it moves, what it threw stays behind · default `[960,540]`  
 emitter_size| vec2| emitter rectangle px · default `[0,0]`  
+emitter| text| SVG path data to emit along instead (moved by `position`: set that to [0,0] to use it as drawn)  
+emitter_fill| bool| emit inside `emitter`, not along it · default `false`  
 direction| number| degrees (-90 = up) · default `-90`  
 spread| number| cone angle, degrees · default `30`  
 speed| vec2| initial speed range, px/s · default `[200,400]`  
@@ -692,6 +728,9 @@ stretch| number| spark stretch along velocity · default `0`
 blend| enum(over | add)| how particles combine · default `over`  
 emit_start| number| emission start, s (negative pre-warms) · default `0`  
 emit_end| number| emission end, s · default `forever`  
+ground| number| y where particles land, px  
+landing| enum(stop | bounce | vanish | splash)| what they do at `ground`; splash throws up droplets · default `stop`  
+bounce| number| 0..1, speed kept by a bounce · default `0.45`  
   
 ### fluid (dye, stir)
 
@@ -779,6 +818,11 @@ gain| number| linear, animatable · default `1`
 from| number| local seconds the sound starts at (silent before) · default `0`  
 duration| number| seconds it plays from `from` (0: until the source ends) · default `0`  
 rate| number| playback speed with the pitch kept (time stretched) · default `1`  
+at| number| the same as `from`; seconds, or a word cue · default `0`  
+gain_db| number| dB louder or softer, animatable · default `0`  
+fade_in| number| seconds it rises over · default `0`  
+fade_out| number| seconds it falls over, to where it ends · default `0`  
+bus| text| the group of the document's `mix` it belongs to  
   
 ### chroma_key (source)
 
@@ -855,6 +899,492 @@ code| text| Slang source defining shade(); `static const` tables of 64+ numbers 
 u| number[]| up to 16 values, param(i)  
 u0| number| u0..u15 individually (animatable)  
 motion_blur| bool| true: the format's motion blur samples its clock and animated u values (a shader that moves things); otherwise it holds at the frame's time · default `false`  
+  
+## Scenes, shots and cameras
+
+### scene2d
+
+a world of flat layers at different depths, listed back to front, for `camera2d` to look at
+
+### camera2d (scene)
+
+a camera over a `scene2d`: layers slide and zoom by their depth, paths stay sharp, shaders follow; a cut-in is one more camera on the same scene
+
+look| vec2| the world point at the frame's center px · default `frame center`  
+---|---|---  
+zoom| number| keys of it move by ratio, so a push feels even · default `1`  
+roll| number| degrees · default `0`  
+drift| number| slow wander px, keeps a still shot alive · default `0`  
+shake| number| handheld or impact shake px; animate it down to 0 · default `0`  
+seed| number| another drift and shake · default `1`  
+haze| color| air: layers farther than the subject fade toward it  
+haze_amount| number| 0..1, how far the farthest fades · default `0.35`  
+focus| number| the depth that is sharp · default `1`  
+aperture| number| blur px per unit of depth away from `focus` · default `0`  
+  
+### sequence
+
+shots one after another, each on a clock that starts at 0: moving a shot moves all of it, sounds too; cuts land on whole frames
+
+### group (source)
+
+part of a picture on its own clock: its `timing` (window, offset, speed, loop) reaches everything under it
+
+### pin3d (source, scene)
+
+a 2D layer pinned to a point of a 3D `scene`: a label that follows a building, a drawn figure that stands in a street
+
+at| vec3| the point it is pinned to · default `[0,0,0]`  
+---|---|---  
+anchor| vec2| the layer's point that lies there (a figure's feet) px · default `[0,0]`  
+offset| vec2| px it is moved by in the frame · default `[0,0]`  
+units| number| px of the layer that are one world unit, so it is as large as what is around it; 0 keeps its size · default `0`  
+behind| bool| what of the scene stands in front of it hides it (a person behind a house); a label isn't hidden · default `true when it has `units``  
+  
+### instances (source, behind)
+
+many copies of a layer: crowds, herds, grass, stars, streets. One still path is merged into one drawing; anything else is stamped from a few moments of it. Copies lower down are drawn in front; `behind` hides them where it is
+
+scatter| vec4| [x,y,w,h] px: `count` copies spread over it  
+---|---|---  
+inside| text| SVG path data: `count` copies inside it  
+grid| vec2| [columns, rows], `spacing` apart from `position`  
+along| text| SVG path data: copies `spacing` apart along it, moving at `speed`  
+points| number[]| [x0,y0,x1,y1,...] places of your own  
+count| number| copies · default `40 (along: as many as fit)`  
+spacing| vec2 | number| grid, along: px between copies · default `100`  
+position| vec2| grid: the first copy px · default `[0,0]`  
+speed| number| along: px/s; round again at its end · default `0`  
+face| bool| along: copies face the way they go · default `true`  
+turn| bool| along: copies turn with the line · default `false`  
+anchor| vec2| the source's point that lands on each place (its feet) px · default `[0,0]`  
+jitter| vec2 | number| px each is moved at random · default `0`  
+scale| vec2 | number| size, or [least, most] · default `1`  
+depth| number[]| [y far, scale there, y near, scale there]: copies farther up are smaller  
+rotation| vec2 | number| degrees, or [least, most] · default `0`  
+flip| number| 0..1, share that face the other way · default `0`  
+clock| vec2 | number| [least, most] s each copy is ahead, so they don't move as one · default `0`  
+moments| number| how many different starts there are (fewer when they don't fit) · default `8`  
+colors| text| "#eadcc0 #b44a3e": each copy is multiplied by one of them  
+opacity| number| 0..1 · default `1`  
+sort| bool| draw by height, the lowest in front · default `true`  
+box| vec4| [x,y,w,h] px: the part of the source to copy · default `all of it`  
+seed| number| another arrangement · default `1`  
+  
+## Things stuck to things
+
+### snap
+
+things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera's look on a hoof) through any camera, depth and blur; nothing reads it
+
+### touch
+
+points that should meet, a line each: moves nothing, `check` says where and when one misses and by how many px; nothing reads it
+
+## Figures and light
+
+### rig
+
+a person or animal with bones, drawn once at rest around its feet at (0, 0), facing right: poses, joints, steps that don't slide, hands that reach, things it does (sits, picks up, throws, climbs), cloth, breath, blinks, speech. Items are its bones, back to front, its poses, and what it does
+
+position| vec2| where it stands px · default `[0,0]`  
+---|---|---  
+scale| number| size · default `1`  
+flip| bool| it faces left · default `false`  
+gait| enum(none | idle | walk | run | trot | gallop)| how its legs step as it travels; idle: feet stay where they stand; none: legs are joints like any others · default `none`  
+travel| number| px it has gone the way it faces; animate it, and feet stay where they land · default `0`  
+in_place| bool| it steps, and `travel` does not move it · default `false`  
+stride| number| px a stride takes it, before `scale` · default `by its gait and legs`  
+lift| number| px feet lift · default `by its gait and legs`  
+planted| number| 0..1, how much feet keep to the ground (0: legs as posed) · default `1`  
+pose_*| number| pose_<name>: 0..1, how much of a pose; several add up · default `0`  
+turn_*| number| turn_<bone>: degrees on top of its poses · default `0`  
+move_*| vec2| move_<bone>: px, with all it holds · default `[0,0]`  
+reach_*| vec2| reach_<bone>: the point of the scene the arm or leg that starts with it reaches, px  
+reach_mix_*| number| reach_mix_<bone>: 0..1, how much it reaches · default `1`  
+reach_at_*| vec2| reach_at_<bone>: the point of the limb that gets there, px as drawn at rest; on its last bone, or the one named · default `where the limb ends`  
+lean| number| 0..1, how much its body leans, and its knees bend, when a hand reaches further than its arm · default `1`  
+grip_*| number| grip_<bone>: 1 shows its `with`, 0 its own art; by itself while something is stuck to it · default `by itself`  
+look| vec2| the point of the scene its head and eyes turn to, px  
+look_amount| number| 0..1 · default `1`  
+breathe| number| how much it breathes; 1 is calm · default `0`  
+blink| number| 1: it blinks now and then · default `0`  
+talk| number| 0..1, how much its mouth chatters · default `0`  
+mouth| number| 0..1, how open its mouth is; drive it with {"audio": ...} to follow a voice · default `0`  
+seed| number| other blinks and chatter · default `1`  
+  
+### toon (source)
+
+flat light on every path and shape under it: a base, a lit edge toward the light and a shaded edge away from it, right as shapes turn; the nearest one to a shape lights it
+
+kind| enum(direction | point)| light from far away, or from a point · default `direction`  
+---|---|---  
+angle| number| direction: where the light comes from, degrees (-90 above, 0 right) · default `-120`  
+light| vec2| point: where the light is, px · default `frame center`  
+reach| number| point: the lit edges fade out by this far from it, px; 0 = never · default `0`  
+flicker| number| 0..1, how much the lit edges waver · default `0`  
+mood| enum(day | morning | golden | dusk | fire | cave | night | flat)| how a color splits into base, lit and shade · default `day`  
+mood_b| enum(day | morning | golden | dusk | fire | cave | night | flat)| the mood `mood_mix` blends toward · default `day`  
+mood_mix| number| 0 = mood, 1 = mood_b; animate it to relight · default `0`  
+lit_width| number| width of lit edges px, in each shape's own space · default `6.5`  
+shade_width| number| width of shaded edges px · default `12`  
+lit| number| 0..1, strength of the lit edges · default `1`  
+shade| number| 0..1, strength of the shaded edges · default `1`  
+  
+### relight (source)
+
+everything under it fades toward a color, as a scene does at night; its darks and lights stay apart
+
+color| color| the color it fades toward · default `#1c2456`  
+---|---|---  
+amount| number| 0 = as it was, 1 = all that color; animate it · default `0.5`  
+  
+### light_pool
+
+light on the ground in flat bands, brightest in the middle
+
+center| vec2| its middle px · default `frame center`  
+---|---|---  
+radius| number| its outer edge px · default `400`  
+steps| number| bands, 1..16 · default `5`  
+squash| number| height over width: 1 a circle, less lies flatter on the ground · default `0.31`  
+color| color| the light's color; its alpha is the middle's strength · default `#ff9a4a`  
+flicker| number| 0..1, how much its size wavers · default `0`  
+  
+### cast_shadow (source)
+
+the flat shadow its source casts on the ground (the shadow alone: lay it under the source)
+
+foot| vec2| where the source stands px: the shadow starts there · default `[w/2, 0.8h]`  
+---|---|---  
+light| vec2| the light on screen px: the shadow falls away from it · default `[w/4, 0.6h]`  
+length| number| shadow length over the source's height · default `0.5`  
+color| color| shadow color, its alpha the strength · default `#1b0d2080`  
+  
+## Sky, weather, fire and water
+
+### sky
+
+a sky in smooth bands of color, by palette or your own colors, with a sun in flat steps; animate `mix` to turn day to night
+
+palette| enum(day | morning | dawn | predawn | sunset | dusk | night | deep_night | winter_night | winter_day | city_night | overcast | storm)| its colors · default `day`  
+---|---|---  
+palette_b| enum(day | morning | dawn | predawn | sunset | dusk | night | deep_night | winter_night | winter_day | city_night | overcast | storm)| the palette `mix` blends toward · default `palette`  
+mix| number| 0 = palette, 1 = palette_b · default `0`  
+colors| text| your own colors in place of `palette`, top to horizon: "#0c081e #6a3f5a #ffae68"  
+horizon| number| y where the last color sits px · default `0.62h`  
+sun| vec2| the sun's center px · default `[0.7w, 0.45h]`  
+sun_radius| number| the sun's size px; 0 = no sun · default `0`  
+sun_color| color| the sun · default `#fff8e2`  
+sun_glow| color| the light around it · default `#ffd292`  
+grain| number| 0..1, a faint mottle that hides banding · default `0.02`  
+  
+### clouds
+
+flat drawn clouds that drift, lit from above, in three rows
+
+top| number| y of the highest row px · default `0.06h`  
+---|---|---  
+bottom| number| y of the lowest row px · default `0.3h`  
+size| number| 1: about 250 px wide · default `1`  
+density| number| 0..1, how many · default `0.6`  
+speed| number| drift of the nearest row, px/s · default `12`  
+color| color| lit side · default `#fffaf2`  
+shade| color| underside · default `#d9cfe0`  
+opacity| number| 0..1 · default `0.95`  
+seed| number| another sky of clouds · default `1`  
+shade_width| number| how much of each is shade · default `1`  
+  
+### stars
+
+a still starry sky on nothing, to lay over a `sky`: three sizes, twinkling
+
+opacity| number| 0..1 · default `1`  
+---|---|---  
+density| number| 0..1, how many · default `1`  
+size| number| of each star · default `1`  
+twinkle| number| 0..1 · default `0.6`  
+turn| number| degrees turned about `pole`; animate it as the night passes · default `0`  
+pole| vec2| what they turn about px · default `[0.5w, -0.8h]`  
+horizon| number| y they fade toward px; 0 = none · default `0`  
+seed| number| another pattern · default `0`  
+  
+### moon
+
+a flat moon with a phase and two rings of light, on nothing
+
+center| vec2| px · default `[0.25w, 0.2h]`  
+---|---|---  
+radius| number| px · default `40`  
+phase| number| 0 full, 0.5 half, 1 new · default `0`  
+tilt| number| degrees its lit side is turned · default `-20`  
+color| color| moon color · default `#faecd0`  
+halo| number| 0..1, rings of light around it · default `1`  
+opacity| number| 0..1 · default `1`  
+  
+### milky_way
+
+the band of the milky way with dust lanes: adds light to the `sky` under it
+
+center| vec2| px · default `[0.62w, 0.12h]`  
+---|---|---  
+angle| number| degrees · default `31`  
+width| number| px · default `170`  
+strength| number| how bright · default `1`  
+color| color| faint parts · default `#463c78`  
+color_bright| color| bright parts · default `#aa96c8`  
+horizon| number| y it fades toward px; 0 = none · default `0`  
+turn| number| degrees turned about `pole`, as `stars` · default `0`  
+pole| vec2| what it turns about px · default `[0.5w, -0.8h]`  
+  
+### aurora
+
+curtains of northern lights in flat steps: adds light to the `sky` under it
+
+y| number| y of its lower edge px · default `0.35h`  
+---|---|---  
+height| number| px · default `170`  
+strength| number| how bright; animate it · default `1`  
+speed| number| how fast it moves · default `1`  
+color| color| low color · default `#6effbe`  
+color_mid| color| middle color · default `#3cd6c4`  
+color_top| color| high color · default `#8c64e2`  
+steps| number| flat levels; 0 = smooth · default `6`  
+seed| number| another pattern · default `0`  
+  
+### rain
+
+one depth of rain: streaks with fading tails. Use two or three nodes between the layers of a scene
+
+angle| number| degrees from straight down · default `12`  
+---|---|---  
+speed| number| px/s · default `1450`  
+density| number| 0..1 · default `0.5`  
+length| number| of a streak px · default `78`  
+thickness| number| of a streak px · default `2.1`  
+opacity| number| 0..1; animate it as rain starts and stops · default `0.42`  
+color| color| streak color · default `#c9e3f0`  
+spacing| number| px between columns of streaks · default `22`  
+seed| number| another pattern · default `0`  
+  
+### snowfall
+
+one depth of falling snow, already in the air
+
+size| number| largest flakes px · default `6`  
+---|---|---  
+speed| number| px/s · default `90`  
+density| number| 0..1 · default `0.5`  
+wind| number| px/s to the right · default `40`  
+sway| number| px each flake wanders · default `10`  
+color| color| flake color · default `#e6eeff`  
+opacity| number| 0..1 · default `0.9`  
+spacing| number| px between flakes · default `70`  
+softness| number| 0..1, of their edges · default `0.2`  
+seed| number| another pattern · default `0`  
+  
+### spindrift
+
+snow blown along the ground in streaks
+
+top| number| y where it begins px · default `0.65h`  
+---|---|---  
+bottom| number| y where it ends px · default `0.85h`  
+speed| number| px/s to the right · default `420`  
+color| color| snow color · default `#c8dcff`  
+opacity| number| 0..1 · default `0.5`  
+steps| number| flat levels; 0 = smooth · default `4`  
+seed| number| another pattern · default `0`  
+  
+### lightning
+
+forked bolts at given times, each with a weaker flicker after it, a glow and a flash
+
+at| number | number[]| when, s: one time or several · default `0`  
+---|---|---  
+start| vec2| where it starts px · default `[0.55w, 0]`  
+end| vec2| where it strikes px · default `[0.5w, 0.7h]`  
+forks| number| branches · default `4`  
+thickness| number| px at its start · default `8`  
+flash| number| 0..1, how much the whole frame lights up · default `0.35`  
+color| color| bolt color · default `#f4f7ff`  
+glow_color| color| color of its glow and the flash · default `#9fb6ff`  
+seed| number| another bolt · default `1`  
+  
+### mist
+
+a band of drifting mist in flat levels
+
+top| number| y where it begins px · default `0.5h`  
+---|---|---  
+bottom| number| y where it ends px · default `0.8h`  
+color| color| mist color · default `#9fb8c8`  
+opacity| number| 0..1 · default `0.25`  
+speed| number| drift · default `18`  
+steps| number| flat levels; 0 = smooth · default `3`  
+seed| number| another pattern · default `0`  
+  
+### frost
+
+ice that grows in from the edges of the frame, corners first
+
+amount| number| 0..1, how far it has grown; animate it · default `1`  
+---|---|---  
+reach| number| px it grows in · default `260`  
+color| color| ice color · default `#e4f0ff`  
+opacity| number| 0..1 · default `0.9`  
+seed| number| another pattern · default `0`  
+  
+### fire
+
+flat flames in four colors that stand on `position`, with light around them
+
+position| vec2| the foot of the flames px · default `[0.5w, 0.75h]`  
+---|---|---  
+height| number| how high they burn: 0.3 embers, 1.2 flaring; animate it · default `1`  
+size| number| 1: about 130 px wide and 250 px high · default `1`  
+seed| number| another pattern · default `0`  
+color| color| outer flame · default `#ed5429`  
+color_mid| color| middle · default `#ff9429`  
+color_inner| color| inner · default `#ffd64d`  
+color_core| color| core · default `#fffae0`  
+glow| number| light around it; 0 = none · default `1`  
+glow_color| color| color of that light · default `#ff7333`  
+lean| number| -1..1, wind · default `0`  
+  
+### torch
+
+one small flame: a torch, lamp or candle, with light around it
+
+position| vec2| the foot of the flame px · default `[0.5w, 0.6h]`  
+---|---|---  
+height| number| px · default `60`  
+sway| number| how much it flickers · default `1`  
+lean| number| -1..1, wind, or the way it is carried · default `0`  
+color| color| outer flame · default `#fa7329`  
+color_inner| color| inner · default `#ffc74d`  
+color_core| color| core · default `#fff7d9`  
+glow| number| light around it; 0 = none · default `1`  
+glow_color| color| color of that light · default `#ff7333`  
+seed| number| another pattern · default `0`  
+  
+### embers
+
+sparks that rise from a fire and die
+
+position| vec2| where they rise from px; as it moves they stay behind · default `[0.5w, 0.7h]`  
+---|---|---  
+rate| number| sparks per second · default `22`  
+size| number| of the sparks and how far they go · default `1`  
+lean| number| degrees from straight up · default `0`  
+color| color| at birth · default `#fff1b0`  
+color_end| color| at death · default `#ff5a24`  
+seed| number| another pattern · default `4`  
+  
+### smoke
+
+flat puffs that rise from `position`, spread and fade
+
+position| vec2| where it rises from px · default `[0.5w, 0.7h]`  
+---|---|---  
+size| number| of the puffs and how far they go · default `1`  
+lean| number| px to the side by the time they fade · default `150`  
+rise| number| px up by the time they fade · default `430`  
+color| color| smoke color · default `#78578c`  
+opacity| number| 0..1 · default `0.16`  
+warm| number| 0..1, lit from below near its foot · default `0`  
+warm_color| color| color of that light · default `#ffb06e`  
+speed| number| how fast it rises · default `1`  
+seed| number| another pattern · default `0`  
+puffs| number| 1..24 · default `9`  
+  
+### steam
+
+light puffs over a pot, a bath or breath on a window
+
+position| vec2| where it rises from px · default `[0.5w, 0.6h]`  
+---|---|---  
+size| number| of the puffs and how far they go · default `0.5`  
+lean| number| px to the side by the time they fade · default `40`  
+rise| number| px up by the time they fade · default `300`  
+color| color| steam color · default `#fff6ea`  
+opacity| number| 0..1 · default `0.3`  
+warm| number| 0..1, lit from below near its foot · default `0`  
+warm_color| color| color of that light · default `#ffd9a0`  
+speed| number| how fast it rises · default `1.3`  
+seed| number| another pattern · default `0`  
+puffs| number| 1..24 · default `7`  
+  
+### breath
+
+steam from a mouth or muzzle in the cold
+
+position| vec2| the mouth px; as it moves the puffs stay behind · default `[0.5w, 0.4h]`  
+---|---|---  
+direction| number| degrees (-90 = up) · default `-20`  
+rate| number| puffs per second; animate it to breathe · default `7`  
+size| number| of the puffs · default `1`  
+color| color| steam color · default `#dfe8ff`  
+opacity| number| 0..1 · default `0.44`  
+seed| number| another pattern · default `3`  
+  
+### water
+
+a flat drawn water surface from `horizon` down: marks of light and dark that flow, larger toward the viewer. Mask it, or use it as a path's `fill`
+
+horizon| number| y of its far edge px · default `0.5h`  
+---|---|---  
+color| color| far color · default `#7fb6c8`  
+color_near| color| near color · default `#2c6a8c`  
+light| color| light marks · default `#e8f6f4`  
+dark| color| dark marks · default `#1d4a6b`  
+chop| number| how rough; 0 = calm · default `1`  
+flow| number| px/s to the left, for a river · default `30`  
+view| number| px below the horizon where marks are a tenth of their size near the viewer; more looks down on it · default `60`  
+sparkle| number| 0..1, strength of the light marks · default `0.85`  
+seed| number| another pattern · default `0`  
+sun_x| number| x of the sun or moon whose path lies on it px · default `0`  
+sun_width| number| how wide that path is px; 0 = none · default `0`  
+  
+### ripples
+
+rings that spread on a water surface (mask it to the water's shape, or use it as a path's `fill`)
+
+spacing| number| px between drops · default `60`  
+---|---|---  
+squash| number| height over width of the rings · default `0.3`  
+radius| number| of a ring at its largest px · default `26`  
+rate| number| rings per second at each place · default `1.2`  
+thickness| number| px · default `2`  
+color| color| ring color · default `#d8eef6`  
+opacity| number| 0..1 · default `0.55`  
+seed| number| another pattern · default `0`  
+  
+### splashes
+
+droplets that jump off a line where rain lands
+
+start| vec2| one end of the line px · default `[0, 0.8h]`  
+---|---|---  
+end| vec2| the other end px · default `[w, 0.8h]`  
+depth| number| px the line is thick · default `6`  
+rate| number| droplets per second · default `260`  
+height| number| how high they jump · default `1`  
+size| number| px · default `3.2`  
+color| color| droplet color · default `#d6ecf5`  
+seed| number| another pattern · default `1`  
+  
+### drip_curtain
+
+water that pours off an edge (a cave's lip, a roof) and splashes on the ground
+
+d| text| SVG path data of the edge  
+---|---|---  
+ground| number| y where it lands px · default `0.8h`  
+rate| number| drops per second for each px of the edge · default `1.6`  
+size| number| px · default `4.2`  
+color| color| drop color · default `#cfe6f2`  
+seed| number| another pattern · default `3`  
   
 ## Looks
 

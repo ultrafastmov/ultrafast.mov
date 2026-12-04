@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video MCP server for agents · Shot on the GPU · ultrafast</title>
-<meta name="description" content="A video MCP server for Claude Code, Cursor and any MCP client: 20 tools to write, look at, review and export video, rendered on your GPU. Open source.">
+<meta name="description" content="A video MCP server for Claude Code, Cursor and any MCP client: 21 tools to write, look at, review and export video, rendered on your GPU. Open source.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://ultrafast.mov/mcp/">
 <link rel="alternate" type="text/markdown" href="/mcp/index.md" title="Video MCP server for agents · Shot on the GPU · ultrafast (Markdown)">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ultrafast">
 <meta property="og:title" content="Video MCP server">
-<meta property="og:description" content="A video MCP server for Claude Code, Cursor and any MCP client: 20 tools to write, look at, review and export video, rendered on your GPU. Open source.">
+<meta property="og:description" content="A video MCP server for Claude Code, Cursor and any MCP client: 21 tools to write, look at, review and export video, rendered on your GPU. Open source.">
 <meta property="og:url" content="https://ultrafast.mov/mcp/">
 <meta property="og:image" content="https://ultrafast.mov/og/mcp.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 <meta property="og:image:alt" content="Video MCP server · ultrafast">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Video MCP server">
-<meta name="twitter:description" content="A video MCP server for Claude Code, Cursor and any MCP client: 20 tools to write, look at, review and export video, rendered on your GPU. Open source.">
+<meta name="twitter:description" content="A video MCP server for Claude Code, Cursor and any MCP client: 21 tools to write, look at, review and export video, rendered on your GPU. Open source.">
 <meta name="twitter:image" content="https://ultrafast.mov/og/mcp.jpg">
 <link rel="preload" href="/fonts/Anybody-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/InstrumentSans-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/CourierPrime-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=c898dbcc">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ultrafast.mov/#org","name":"ultrafast","url":"https://ultrafast.mov/","logo":"https://ultrafast.mov/img/mark-512.png","sameAs":["https://github.com/ultrafastmov","https://www.reddit.com/user/ultrafastmov/","https://news.ycombinator.com/user?id=ultrafastmov","https://github.com/ultrafastmov/ultrafast","https://crates.io/crates/ultrafast","https://pypi.org/project/ultrafastmov/","https://www.npmjs.com/package/ultrafastmov"]},{"@type":"WebSite","@id":"https://ultrafast.mov/#site","name":"ultrafast","url":"https://ultrafast.mov/","description":"ultrafast is an open-source GPU video engine for agents. Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU at hundreds of frames a second, with no browser in the loop. Your agent checks and reviews every frame before it exports.","publisher":{"@id":"https://ultrafast.mov/#org"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ultrafast","item":"https://ultrafast.mov/"},{"@type":"ListItem","position":2,"name":"MCP server","item":"https://ultrafast.mov/mcp/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Claude make videos with an MCP server?","acceptedAnswer":{"@type":"Answer","text":"Yes. With ultrafast connected, Claude Code writes the video as a document, looks at its frames, reviews them and exports the file on your GPU. In a test with the ultrafast skill, it went from a one-line request to an exported video with 0 review findings. Add it with claude mcp add ultrafast -- uf mcp or the plugin. There is also a .mcpb bundle for Claude Desktop. The Claude connector comes with ultrafast Cloud."}},{"@type":"Question","name":"Which MCP clients does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any client that starts a local server over stdio or connects over Streamable HTTP. Tested: Claude Code used it over stdio and HTTP, Codex made a video from a one-line request, Cursor CLI and Antigravity CLI listed all 20 tools, and Gemini CLI connected over stdio and HTTP. The config for Claude Desktop is in the MCP reference; it hasn't been tested yet."}},{"@type":"Question","name":"Can it edit videos I already have?","acceptedAnswer":{"@type":"Answer","text":"Yes, as footage in a document: cut, trim, speed-ramp, reframe, grade, key and caption clips, and put the cuts on the beat with ultrafast_beats. ultrafast_decompose turns a finished motion-graphics video into an editable document. It is not an FFmpeg wrapper: ultrafast renders every frame on the GPU."}},{"@type":"Question","name":"Do I need a GPU?","acceptedAnswer":{"@type":"Answer","text":"A GPU is the fast path: a Mac with Apple silicon, or a Linux x86_64 machine with a Vulkan GPU. There is no prebuilt Windows or Intel Mac build. No GPU? The Docker image renders on the CPU through Mesa's software Vulkan driver: frames in under a second, and a 6-second 1080×1920 export in about 17 seconds on 4 cores of a fast desktop CPU. Heavy 3D or particle work is much slower. An agent can also connect to a server that has a GPU: uf serve answers MCP at /mcp with its API key. Hosted GPUs come with ultrafast Cloud, which has a waitlist."}},{"@type":"Question","name":"Is there a hosted MCP server?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The server runs on your machine (uf mcp) or on your own server (/mcp on uf serve, with its API key). A hosted server with OAuth sign-in comes with ultrafast Cloud. Join the waitlist for one email when it opens."}}]},{"@type":"WebPage","@id":"https://ultrafast.mov/mcp/#page","name":"Video MCP server for agents · Shot on the GPU · ultrafast","description":"A video MCP server for Claude Code, Cursor and any MCP client: 20 tools to write, look at, review and export video, rendered on your GPU. Open source.","url":"https://ultrafast.mov/mcp/","isPartOf":{"@id":"https://ultrafast.mov/#site"},"primaryImageOfPage":"https://ultrafast.mov/og/mcp.jpg","inLanguage":"en","datePublished":"2026-11-22T00:01:37+00:00","dateModified":"2026-12-03T00:27:14+00:00"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ultrafast.mov/#org","name":"ultrafast","url":"https://ultrafast.mov/","logo":"https://ultrafast.mov/img/mark-512.png","sameAs":["https://github.com/ultrafastmov","https://www.reddit.com/user/ultrafastmov/","https://news.ycombinator.com/user?id=ultrafastmov","https://github.com/ultrafastmov/ultrafast","https://crates.io/crates/ultrafast","https://pypi.org/project/ultrafastmov/","https://www.npmjs.com/package/ultrafastmov"]},{"@type":"WebSite","@id":"https://ultrafast.mov/#site","name":"ultrafast","url":"https://ultrafast.mov/","description":"ultrafast is an open-source GPU video engine for agents. Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU at hundreds of frames a second, with no browser in the loop. Your agent checks and reviews every frame before it exports.","publisher":{"@id":"https://ultrafast.mov/#org"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ultrafast","item":"https://ultrafast.mov/"},{"@type":"ListItem","position":2,"name":"MCP server","item":"https://ultrafast.mov/mcp/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Claude make videos with an MCP server?","acceptedAnswer":{"@type":"Answer","text":"Yes. With ultrafast connected, Claude Code writes the video as a document, looks at its frames, reviews them and exports the file on your GPU. In a test with the ultrafast skill, it went from a one-line request to an exported video with 0 review findings. Add it with claude mcp add ultrafast -- uf mcp or the plugin. There is also a .mcpb bundle for Claude Desktop. The Claude connector comes with ultrafast Cloud."}},{"@type":"Question","name":"Which MCP clients does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any client that starts a local server over stdio or connects over Streamable HTTP. Tested: Claude Code used it over stdio and HTTP, Codex and Antigravity CLI each made a video from a one-line request, Cursor CLI listed all 20 tools, and Gemini CLI connected over stdio and HTTP. The config for Claude Desktop is in the MCP reference; it hasn't been tested yet."}},{"@type":"Question","name":"Can it edit videos I already have?","acceptedAnswer":{"@type":"Answer","text":"Yes, as footage in a document: cut, trim, speed-ramp, reframe, grade, key and caption clips, and put the cuts on the beat with ultrafast_beats. ultrafast_decompose turns a finished motion-graphics video into an editable document. It is not an FFmpeg wrapper: ultrafast renders every frame on the GPU."}},{"@type":"Question","name":"Do I need a GPU?","acceptedAnswer":{"@type":"Answer","text":"A GPU is the fast path: a Mac with Apple silicon, or a Linux x86_64 machine with a Vulkan GPU. There is no prebuilt Windows or Intel Mac build. No GPU? The Docker image renders on the CPU through Mesa's software Vulkan driver: frames in under a second, and a 6-second 1080×1920 export in about 17 seconds on 4 cores of a fast desktop CPU. Heavy 3D or particle work is much slower. An agent can also connect to a server that has a GPU: uf serve answers MCP at /mcp with its API key. Hosted GPUs come with ultrafast Cloud, which has a waitlist."}},{"@type":"Question","name":"Is there a hosted MCP server?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The server runs on your machine (uf mcp) or on your own server (/mcp on uf serve, with its API key). A hosted server with OAuth sign-in comes with ultrafast Cloud. Join the waitlist for one email when it opens."}}]},{"@type":"WebPage","@id":"https://ultrafast.mov/mcp/#page","name":"Video MCP server for agents · Shot on the GPU · ultrafast","description":"A video MCP server for Claude Code, Cursor and any MCP client: 21 tools to write, look at, review and export video, rendered on your GPU. Open source.","url":"https://ultrafast.mov/mcp/","isPartOf":{"@id":"https://ultrafast.mov/#site"},"primaryImageOfPage":"https://ultrafast.mov/og/mcp.jpg","inLanguage":"en","datePublished":"2026-11-22T00:01:37+00:00","dateModified":"2026-12-04T22:58:06+00:00"}]}</script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -89,7 +89,7 @@
 
       <h1 class="pr h1" data-plates="pink black"><span class="ln">Shot on</span> <span class="ln">the GPU.</span></h1>
       <p class="lede">Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU. Open source.</p>
-      <p class="sub">The ultrafast MCP server gives your agent 20 tools to write a video, look at its frames, review them and export the file, on your own GPU.</p>
+      <p class="sub">The ultrafast MCP server gives your agent 21 tools to write a video, look at its frames, review them and export the file, on your own GPU.</p>
       <div class="actions">
         <button class="chip big" data-copy="curl -fsSL https://ultrafast.mov/install.sh | sh" type="button"><code>curl -fsSL https://ultrafast.mov/install.sh | sh</code><span class="tick" aria-hidden="true">copied</span></button>
         <a class="btn big" href="#setup">Set up your client</a>
@@ -98,9 +98,9 @@
     </div>
     <div>
       <div class="receipt" aria-label="The ultrafast MCP server in brief">
-        <p class="rh">ultrafast MCP server, v0.2.3</p>
+        <p class="rh">ultrafast MCP server, v0.3.0</p>
         <dl>
-          <dt>tools over stdio, uf mcp</dt><dd>20</dd>
+          <dt>tools over stdio, uf mcp</dt><dd>21</dd>
           <dt>tools over HTTP, /mcp</dt><dd>16</dd>
           <dt>frames and sheets</dt><dd>images</dd>
           <dt>review reads</dt><dd>every frame</dd>
@@ -163,22 +163,23 @@
 <section class="band stock-newsprint" id="tools">
   <div class="wrap">
     <div class="head">
-      <h2 class="pr " data-plates="blue black"><span class="ln">20 tools,</span> <span class="ln">in six groups.</span></h2>
-      <p class="sub">As <code>uf mcp</code> lists them in v0.2.3. The remote server has the 16 that don't read or write files on your machine.</p>
+      <h2 class="pr " data-plates="blue black"><span class="ln">21 tools,</span> <span class="ln">in six groups.</span></h2>
+      <p class="sub">As <code>uf mcp</code> lists them in v0.3.0. The remote server has the 16 that don't read or write files on your machine.</p>
     </div>
     <div class="feats">
       <div class="verdict" id="write">
         <h3>Write</h3>
         <ul>
-          <li><code>ultrafast_ops</code>: the op vocabulary, with every port, param, type and default.</li>
-          <li><code>ultrafast_new</code>: a template to start from: vertical, title, square, promo, explainer or product.</li>
+          <li><code>ultrafast_ops</code>: every op on one line, then the params, types and defaults of the ones the agent uses.</li>
+          <li><code>ultrafast_new</code>: a template to start from: vertical, title, square, promo, explainer, product or illustrated.</li>
           <li><code>ultrafast_edit</code>: an edit batch applied to the document, atomically.</li>
         </ul>
       </div>
       <div class="verdict" id="look">
         <h3>Look</h3>
         <ul>
-          <li><code>ultrafast_frame</code>: one exact frame, as an image.</li>
+          <li><code>ultrafast_frame</code>: one exact frame, as an image, the way the export shows it.</li>
+          <li><code>ultrafast_look</code>: checks the film and shows it in one call: a frame of every shot on labelled sheets, chosen moments, a movement frame by frame, or only what changed since the last look.</li>
           <li><code>ultrafast_sheet</code>: a labelled contact sheet of frames, as one image.</li>
           <li><code>ultrafast_inspect</code>: what is on screen at a time, with each element's node, bounds and words.</li>
         </ul>
@@ -186,7 +187,7 @@
       <div class="verdict" id="review">
         <h3>Check and review</h3>
         <ul>
-          <li><code>ultrafast_check</code>: problems before rendering: unknown ops, misspelled params, broken shaders, missing files or fonts.</li>
+          <li><code>ultrafast_check</code>: problems before rendering: unknown ops, misspelled params, keys a node or its timing doesn't take, broken shaders, missing files or fonts.</li>
           <li><code>ultrafast_review</code>: renders the film and reports what a viewer would trip over, with the node and a fix.</li>
         </ul>
       </div>
@@ -271,14 +272,14 @@ claude<span class="w"> </span>plugin<span class="w"> </span>install<span class="
         <h3 class="sr">Remote, from your own uf serve</h3>
 <div class="code"><div class="cbar"><span>Remote · /mcp on your uf serve</span><button class="copy" type="button">copy</button></div><pre><code class="hl">uf<span class="w"> </span>serve<span class="w">    </span><span class="c1"># on the machine with the GPU; prints an API key on first start</span>
 claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>http<span class="w"> </span>ultrafast<span class="w"> </span>http://localhost:8080/mcp<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--header<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$ULTRAFAST_API_KEY</span><span class="s2">&quot;</span></code></pre></div>        <p class="credit">16 tools over Streamable HTTP, with the server's API key as a bearer token. Documents travel inline; exports come back as download links. Tested with Claude Code over HTTP, and with MCP Inspector, which called all 16 tools.</p>
+<span class="w">  </span>--header<span class="w"> </span><span class="s1">&#39;Authorization: Bearer ${ULTRAFAST_API_KEY}&#39;</span></code></pre></div>        <p class="credit">16 tools over Streamable HTTP, with the server's API key as a bearer token. Documents travel inline; exports come back as download links. Tested with Claude Code over HTTP, and with MCP Inspector, which called all 16 tools.</p>
       </div>
       <div id="registry">
         <h3 class="sr">The MCP Registry and the MCP bundles</h3>
 <div class="code"><div class="cbar"><span>MCP Registry · MCP Bundles</span><button class="copy" type="button">copy</button></div><pre><code class="hl">io.github.ultrafastmov/ultrafast
 
-ultrafast-0.2.3-macos-arm64.mcpb
-ultrafast-0.2.3-linux-x86_64.mcpb</code></pre></div>        <p class="credit">The name in the <a class="alink" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast">official MCP Registry</a>, which points to the two bundles on the <a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.3">v0.2.3 release</a>, the <code>ultrafast</code> crate and the Docker image. The bundles are for Claude Desktop, one for a <a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.3/ultrafast-0.2.3-macos-arm64.mcpb">Mac with Apple silicon</a> and one for <a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.3/ultrafast-0.2.3-linux-x86_64.mcpb">Linux x86_64</a>. Each carries the binary and asks for one setting: the folder for documents and videos, <code>~/ultrafast</code> by default.</p>
+ultrafast-0.3.0-macos-arm64.mcpb
+ultrafast-0.3.0-linux-x86_64.mcpb</code></pre></div>        <p class="credit">The name in the <a class="alink" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast">official MCP Registry</a>, which points to the two bundles on the <a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases/tag/v0.3.0">v0.3.0 release</a>, the <code>ultrafast</code> crate and the Docker image. The bundles are for Claude Desktop, one for a <a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases/download/v0.3.0/ultrafast-0.3.0-macos-arm64.mcpb">Mac with Apple silicon</a> and one for <a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases/download/v0.3.0/ultrafast-0.3.0-linux-x86_64.mcpb">Linux x86_64</a>. Each carries the binary and asks for one setting: the folder for documents and videos, <code>~/ultrafast</code> by default.</p>
         <p class="credit">The server is also listed on <a class="alink" href="https://glama.ai/mcp/servers/ultrafastmov/ultrafast">Glama</a> and <a class="alink" href="https://mcpservers.org/servers/ultrafastmov/ultrafast">mcpservers.org</a>.</p>
       </div>
     </div>
@@ -355,7 +356,7 @@ ultrafast-0.2.3-linux-x86_64.mcpb</code></pre></div>        <p class="credit">Th
   </details>
   <details>
     <summary>Which MCP clients does it work with?</summary>
-    <div class="ans"><p>Any client that starts a local server over stdio or connects over Streamable HTTP. Tested: Claude Code used it over stdio and HTTP, Codex made a video from a one-line request, Cursor CLI and Antigravity CLI listed all 20 tools, and Gemini CLI connected over stdio and HTTP. The config for Claude Desktop is in the <a href="/docs/mcp/">MCP reference</a>; it hasn't been tested yet.</p></div>
+    <div class="ans"><p>Any client that starts a local server over stdio or connects over Streamable HTTP. Tested: Claude Code used it over stdio and HTTP, Codex and Antigravity CLI each made a video from a one-line request, Cursor CLI listed all 20 tools, and Gemini CLI connected over stdio and HTTP. The config for Claude Desktop is in the <a href="/docs/mcp/">MCP reference</a>; it hasn't been tested yet.</p></div>
   </details>
   <details>
     <summary>Can it edit videos I already have?</summary>

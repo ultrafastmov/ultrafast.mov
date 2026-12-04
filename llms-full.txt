@@ -48,7 +48,7 @@ clay.json · excerpt
 
 **1.68 s** to export these 10 seconds at 1080×1920.
 
-Rust · Vulkan on Linux and WSL2 · Metal on macOS · 70 ops · 20 MCP tools · a live player
+Rust · Vulkan on Linux and WSL2 · Metal on macOS · 105 ops · 21 MCP tools · a live player
 
 Use cases
 
@@ -223,7 +223,7 @@ Integrations
 
 [All integrations](<https://ultrafast.mov/integrations/>)
 
-  * [**MCP server**`uf mcp`local · 20 tools _Available_](<https://ultrafast.mov/docs/mcp/>)
+  * [**MCP server**`uf mcp`local · 21 tools _Available_](<https://ultrafast.mov/docs/mcp/>)
   * [**Coding agents** Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI _Available_](<https://ultrafast.mov/integrations/#coding-agents>)
   * [**Skill and plugin**`npx skills add``ultrafastmov/ultrafast` _Available_](<https://ultrafast.mov/integrations/#coding-agents>)
   * [**Remote MCP**`uf serve`/mcp on your server, one key _Available_](<https://ultrafast.mov/integrations/#remote-mcp>)
@@ -249,7 +249,7 @@ licence
 runs on
     Metal on macOS (Apple silicon) · Vulkan on Linux and Windows (WSL2)
 in the box
-    70 ops · 20 MCP tools · the live player · the render service
+    105 ops · 21 MCP tools · the live player · the render service
 costs
     nothing, at any scale
 
@@ -448,7 +448,7 @@ The whole vocabulary is in [the op reference](<https://ultrafast.mov/docs/ops/>)
 This is how an agent works, and how you should too:
 
   1. **Start** from `uf new` or a copy of an example.
-  2. **Check** : `uf check` reports unknown ops, misspelled params (with suggestions), wrongly shaped values, broken shaders and missing files, without rendering.
+  2. **Check** : `uf check` reports unknown ops, misspelled params (with suggestions), keys a node or its timing doesn't take (such as `timing.duration`, with what to write instead), wrongly shaped values, broken shaders and missing files, without rendering.
   3. **Look** : `uf sheet` for motion at a glance, `uf render --at 2.5` for one exact frame, `uf inspect --at 2.5` for which node drew what.
   4. **Review** : `uf review` renders the film and reports unreadable, clipped, overlapping, tiny or too-brief text, text under social app buttons, and flashing faster than three times a second.
   5. **Export** : `uf export`, hardware-encoded with sound and motion blur.
@@ -480,7 +480,7 @@ The requests are in [HTTP API](<https://ultrafast.mov/docs/api/>). A hosted vers
 ## Next
 
   * [The document](<https://ultrafast.mov/docs/documents/>): format, nodes, animation, timing and components.
-  * [Op reference](<https://ultrafast.mov/docs/ops/>): all 70 ops with their params.
+  * [Op reference](<https://ultrafast.mov/docs/ops/>): all 105 ops with their params.
   * [CLI](<https://ultrafast.mov/docs/cli/>) and [HTTP API](<https://ultrafast.mov/docs/api/>).
   * [Examples](<https://ultrafast.mov/examples/>): every video there links to its document.
 
@@ -609,6 +609,7 @@ Any param can be a constant or animated:
   * `in`, `out`: when the node is on screen. Outside its window a composite passes its background through and an effect passes its source; neither costs anything.
   * `offset`: where the node's local time zero sits in its parent's time. `speed`: local seconds per parent second (negative plays backwards). `loop`: local time wraps at this duration.
   * Windows compose through nesting. For cuts between shots, prefer `transition` nodes (crossfade, dip, wipe, push, slide, iris, zoom, dissolve, glitch, blur); each shot renders only while it is on screen.
+  * A node has only `op`, `params`, `inputs` and `timing`, and `timing` only these five keys. Anything else is ignored, and `uf check` warns about it with what to write instead: `"timing": {"offset": 0.2, "duration": 3.3}` gives the node no window, so the warning asks for `in` and `out`.
 
 ## components
 
@@ -1044,7 +1045,7 @@ uf review card.json                                 # every frame read for unrea
 uf export card.json card.mp4                        # H.264 MP4; the container follows the file name
 ``` 
 
-`check` catches an unknown op or param, an input that points at no node, or a malformed colour before any GPU work, and names the node for each. `sheet` renders a few frames to one image, which is how an agent or a person sees the motion without watching it. `export` writes MP4 (H.264, HEVC or AV1), MOV (ProRes up to 4444 XQ, with alpha), WebM, GIF, PNG or EXR sequences, or the sound alone, at any size and frame rate:
+`check` catches an unknown op or param, an input that points at no node, a malformed colour, or a key a node or its timing doesn't take, before any GPU work, and names the node for each. `sheet` renders a few frames to one image, which is how an agent or a person sees the motion without watching it. `export` writes MP4 (H.264, HEVC or AV1), MOV (ProRes up to 4444 XQ, with alpha), WebM, GIF, PNG or EXR sequences, or the sound alone, at any size and frame rate:
 
 ```
 uf export card.json card.mov --codec prores --prores-profile 4444 --alpha   # a transparent master
@@ -1274,7 +1275,7 @@ uf batch card.json --data rows.csv --out 'out/{name}.mp4' --docs docs/   # docs/
 for f in docs/*.json; do uf check "$f"; done
 ``` 
 
-`check` reports two levels. A missing file is an error (`"severity": "error"`) and stops a batch. A value of the wrong type, such as text in a number column, is a warning: the batch still runs, so read the warnings when a sheet comes from somewhere new. `uf batch` prints them itself, once each with the first row that has it: `warning: row 1: node `line2`: param `size`: expected number, got "abc"`.
+`check` reports two levels. An error (`"severity": "error"`) stops a batch before anything renders: a missing file, or a value its param can't take, such as text in a number column: `Error: row 1: node `line2`: param `size`: expected number, got "abc"`. A warning lets the batch run, so read the warnings when a sheet comes from somewhere new; `uf batch` prints each one once, with the first row that has it.
 
 ## Long names
 
@@ -1457,7 +1458,7 @@ Everything on this page was run with n8n 2.49.5 installed from npm and ultrafast
 
 ```
 curl -fsSL https://ultrafast.mov/install.sh | sh        # or: brew install ultrafastmov/tap/ultrafast
-uf serve                                                # 0.0.0.0:8080; --port and --host to change
+uf serve                                                # port 8080 on every address, IPv4 and IPv6; --port and --host to change
 ``` 
 
 On its first start it makes an API key, saves it, and prints it:
@@ -1471,6 +1472,8 @@ Set ULTRAFAST_API_KEY to choose your own, or ULTRAFAST_AUTH=none to turn auth of
 ========================================================================
 {"message":"ultrafast serve ready (NVIDIA GeForce RTX 5090, vulkan) in 0.11 s","severity":"INFO"}
 ``` 
+
+If you start `uf serve` with authentication off (`ULTRAFAST_AUTH=none`), add `--host localhost`: from ultrafast 0.3.0 it listens on every address, IPv6 ones included, and it warns at start when anyone who can reach the machine could render on it.
 
 It also runs from the Docker image, `docker run --gpus all -p 8080:8080 -v ultrafast:/data ghcr.io/ultrafastmov/ultrafast:latest serve`. The settings are in [SELF_HOST.md](<https://github.com/ultrafastmov/ultrafast/blob/main/docs/service/SELF_HOST.md>), and every endpoint is in the [HTTP API reference](<https://ultrafast.mov/docs/api/>).
 
@@ -1540,7 +1543,7 @@ Column line3.text: the template has no node "line3"
 Column line1.txt: "line1" has no param "txt" (it has text, font, size, color, valign, tracking, position)
 ``` 
 
-That second check matters: the engine ignores a param it doesn't know, so without it a misspelled column renders the template's own words with no error. `POST /v1/check` reports it as a warning if you want to check documents another way.
+That second check matters: the engine ignores a param it doesn't know, so without it a misspelled column renders the template's own words with no error. From ultrafast 0.3.0 the render says so too: the receipt's `warnings` carry `node `line1`: `text` has no param `txt` (did you mean `text`?); it is ignored` (with `inline: true`, the receipt is the `X-Ultrafast-Receipt` header), and `"strict": true` next to `document` refuses such a document with `400 invalid_document` before anything renders. `POST /v1/check` reports it as a warning as well.
 
 ## Your own design
 
@@ -1550,13 +1553,13 @@ The [CSV guide](<https://ultrafast.mov/guides/personalized-videos-from-csv/>) us
 
 ## Why one at a time
 
-`uf serve` renders one request at a time on its GPU. Others wait their turn, and once 16 are waiting (`ULTRAFAST_QUEUE`) it answers `429 busy`. n8n's HTTP Request node sends every item at once, so a first try at 100 rows without the loop failed with:
+`uf serve` renders one request at a time on its GPU. Others wait their turn, and once 128 are waiting (`ULTRAFAST_QUEUE`) it answers `429 busy`, with a `Retry-After` of about as long as those need. n8n's HTTP Request node sends every item at once. ultrafast 0.2.1, which this page was tested with, queued 16, so a first try at 100 rows without the loop failed with:
 
 ```
 The service is receiving too many requests from you
 ``` 
 
-**One at a time** (Loop Over Items, batch size 1) sends the next request when the last MP4 is saved. The GPU still never waits: the 100-row run below spent 18.3 of its 18.8 s rendering. The HTTP Request node's own **Batching** option spaces out when requests start, but they still overlap.
+**One at a time** (Loop Over Items, batch size 1) sends the next request when the last MP4 is saved. The GPU still never waits: the 100-row run below spent 18.3 of its 18.8 s rendering. The HTTP Request node's own **Batching** option spaces out when requests start, but they still overlap. From 0.3.0 the same 100 rows sent at once all render. Keep the loop for longer sheets: past 128 waiting, the rest get a `429`.
 
 ## How long it takes
 
@@ -1565,13 +1568,13 @@ The service is receiving too many requests from you
 Whole run| 0.99 s| 18.8 s  
 Render node, all rows| 0.56 s| 18.3 s  
 Per video| 0.19 s| 0.18 s  
-Output| MP4, H.264, 1080×1920, 30 fps, 6 s; 0.21 to 0.28 MB each  
+Output| MP4, H.264, 1080×1920, 30 fps, 6 s; 0.20 to 0.26 MB each  
   
 Medians of five runs (three for 100 rows) with the RTX 5090 otherwise idle, timed from n8n's own start and stop times for the run, so n8n's start-up isn't counted. The first run after starting `uf serve` took 1.13 s for the three, while it set up the GPU. That's about the same per video as `uf batch` on the command line (0.17 to 0.18 s a row in the [CSV guide](<https://ultrafast.mov/guides/personalized-videos-from-csv/>)), so n8n adds very little.
 
 ## If it doesn't work
 
-  * **"The service refused the connection - perhaps it is offline"** with `uf serve` running: use `127.0.0.1` in the URLs, as the workflow does, not `localhost`. n8n's HTTP Request node tried the IPv6 address for `localhost` first, and `uf serve` listens on IPv4.
+  * **"The service refused the connection - perhaps it is offline"** with `uf serve` running: check the host and port in the URLs. Up to ultrafast 0.2.3, `uf serve` listened on IPv4 alone, and n8n's HTTP Request node tries the IPv6 address for `localhost` first, so use `127.0.0.1` with those versions, as the workflow does. From 0.3.0 it answers on both, unless it was started with `--host 0.0.0.0`, which is IPv4 alone.
   * **"Access to the file is not allowed"** at Save MP4: n8n 2 only reads and writes files inside `~/.n8n-files` (the `N8N_RESTRICT_FILE_ACCESS_TO` setting). The workflow's `folder` is the Docker image's, `/home/node/.n8n-files`; for an npm install, write your home folder's full path (`~` isn't expanded).
   * **n8n in Docker** (not tested here): inside the container, `127.0.0.1` is the container. Reach a `uf serve` on the host through `host.docker.internal` (on Linux, start the container with `--add-host=host.docker.internal:host-gateway`), and mount a volume at `/home/node/.n8n-files` to get the MP4s out.
   * **401** : the credential's value is `Bearer`, a space, then the key.
@@ -1601,11 +1604,11 @@ Yes. Put the sheet's node in place of the Rows node and name its columns `node.p
 
 Why does the workflow loop over items one at a time?
 
-`uf serve` renders one request at a time and queues up to 16, then answers 429. n8n's HTTP Request node sends every item at once, so 100 rows without the loop were refused. Looping one at a time keeps the GPU busy without overfilling the queue: 18.3 of the 18.8 s for 100 rows was rendering.
+`uf serve` renders one request at a time, and n8n's HTTP Request node sends every item at once. Up to ultrafast 0.2.3 the server queued 16 and answered the rest with 429, so 100 rows without the loop were refused. From 0.3.0 it queues 128 and the same 100 all render, but a longer sheet still overfills the queue. Looping one at a time keeps the GPU busy without that: 18.3 of the 18.8 s for 100 rows was rendering.
 
 Why 127.0.0.1 and not localhost?
 
-With `localhost`, n8n's HTTP Request node tried the IPv6 address first and got "The service refused the connection", because `uf serve` listens on IPv4. `127.0.0.1` works.
+Up to ultrafast 0.2.3, `uf serve` listened on IPv4 alone, so with `localhost` n8n's HTTP Request node tried the IPv6 address first and got "The service refused the connection". From 0.3.0 it listens on both, and either works. `127.0.0.1` works with every version, so the workflow uses it.
 
 
 ---
@@ -1935,7 +1938,7 @@ Without that line, `codex exec` can't ask anyone, so it refuses. A run of the sa
 MCP tool call requires approval, but approval policy is never
 ``` 
 
-Codex then changed the document with Python, and when the export was refused it drew the text with FFmpeg instead. It said so in its summary, but that video wasn't made by ultrafast and was never reviewed. Add the line, or approve the calls yourself in an interactive session.
+Codex then changed the document with Python, and when the export was refused it drew the text with FFmpeg instead. It said so in its summary, but that video wasn't made by ultrafast and was never reviewed. Add the line, or approve the calls yourself in an interactive session. From 0.3.0 the skill says a refused tool call ends the job: the agent says which one was refused and why, and stops instead of making the video another way.
 
 ## The prompt
 
@@ -1983,7 +1986,7 @@ Codex's note: "the review caught long opacity ramps that made several captions f
 
 Codex never called `ultrafast_edit`. It changed the document with short Python scripts that load the JSON, set a few values and save it. Either works: the document is a plain file, and every tool reads it again on the next call.
 
-![Contact sheet of nine frames of the first draft from 0.67 to 11.33 seconds: the large word gullwing and 2.0 is out are drawn on top of the feature list and its headline in every frame.](https://ultrafast.mov/img/guides/codex-sheet-1.webp) The first contact sheet Codex looked at. The review didn't flag the overlapping text in this draft or the next (a gap in `uf review` 0.2.1, now reported); the sheet showed it, and Codex fixed it. ![Contact sheet of the final draft, nine frames from 0.67 to 11.33 seconds: gullwing and 2.0 is out, then the feature list building line by line beside a green rule, then the closing card.](https://ultrafast.mov/img/guides/codex-sheet-2.webp) The last sheet before the export: one thing on screen at a time.
+![Contact sheet of nine frames of the first draft from 0.67 to 11.33 seconds: the large word gullwing and 2.0 is out are drawn on top of the feature list and its headline in every frame.](https://ultrafast.mov/img/guides/codex-sheet-1.webp) The first contact sheet Codex looked at. The review didn't flag the overlapping text in this draft or the next, a gap in `uf review` from 0.2.1 to 0.2.3. From 0.3.0 it reports three overlaps in this draft and four in the next. The sheet showed it, and Codex fixed it. ![Contact sheet of the final draft, nine frames from 0.67 to 11.33 seconds: gullwing and 2.0 is out, then the feature list building line by line beside a green rule, then the closing card.](https://ultrafast.mov/img/guides/codex-sheet-2.webp) The last sheet before the export: one thing on screen at a time.
 
 ## Changing it by asking
 
@@ -2017,7 +2020,7 @@ Codex CLI 0.169 with its default model, GPT-6-Luna, and ultrafast 0.2.1; every e
 ## If it doesn't work
 
   * **`MCP tool call requires approval, but approval policy is never`** : add `default_tools_approval_mode = "approve"` to the server's entry (above), or run Codex interactively and approve the calls.
-  * **Exports take seconds instead of a fraction of one** , or `uf` prints `NVENC unavailable (cuInit: CUDA error 100)`: Codex ran `uf` as a shell command inside its sandbox. On Linux the sandbox hides the GPU, so `uf info` reports `llvmpipe`, a Vulkan driver that draws on the CPU. The vertical template took 4.44 s to export that way and 0.16 s on the GPU. Codex starts MCP servers outside the sandbox, so the ultrafast tools render on the GPU: ask Codex to use them instead of the `uf` command.
+  * **Exports take seconds instead of a fraction of one** , or `uf` prints `NVENC unavailable (cuInit: CUDA error 100)`: Codex ran `uf` as a shell command inside its sandbox. On Linux the sandbox hides the GPU, so `uf info` reports `llvmpipe`, a Vulkan driver that draws on the CPU, and from 0.3.0 it says so on stderr: `ultrafast: rendering on llvmpipe (...), a driver that runs on the CPU, so renders take many times longer`. The vertical template took 4.44 s to export that way and 0.16 s on the GPU. Codex starts MCP servers outside the sandbox, so the ultrafast tools render on the GPU: ask Codex to use them instead of the `uf` command. From 0.3.0 the skill tells it to, even with a shell at hand.
   * **Codex doesn't use the skill.** `npx skills add ultrafastmov/ultrafast -a codex` puts it in `.agents/skills/ultrafast` in the folder you run it from. Start Codex in that folder, or name it in the prompt: "use the ultrafast skill".
   * **Which GPU will it use?** `uf info` names the GPU it will render on. ultrafast needs one: Apple silicon on a Mac, or a Vulkan GPU on Linux.
   * **Fonts.** The session used JetBrains Mono by name. Fonts named in a document may be downloaded by name the first time they're used, so the first render with a new font needs a network connection.
@@ -2048,11 +2051,11 @@ In this session, 10,390 output tokens for the first 12-second video (4,275 of th
 
 Does Codex see the video it makes?
 
-It sees frames. `ultrafast_sheet` returns several frames on one image, and Codex looks at it. In this session the contact sheet showed text drawn over other text that the review had missed, and Codex fixed the timing before exporting. `ultrafast_review` reads every frame for clipped, low-contrast, too-small or too-brief text.
+It sees frames. `ultrafast_sheet` returns several frames on one image, and Codex looks at it. In this session the contact sheet showed text drawn over other text that the review, in ultrafast 0.2.1, had missed, and Codex fixed the timing before exporting. `ultrafast_review` reads every frame for clipped, low-contrast, too-small or too-brief text, and from 0.3.0 it reports text drawn over other text too.
 
 Why is uf slow when Codex runs it?
 
-On Linux, Codex's sandbox hides the GPU from shell commands, so `uf` falls back to llvmpipe, a Vulkan driver that draws on the CPU: 4.44 s for an export that takes 0.16 s on the GPU. The MCP tools run outside the sandbox and use the GPU, so ask Codex to use them.
+On Linux, Codex's sandbox hides the GPU from shell commands, so `uf` falls back to llvmpipe, a Vulkan driver that draws on the CPU: 4.44 s for an export that takes 0.16 s on the GPU. From 0.3.0, `uf` says so on stderr ("rendering on llvmpipe (...), a driver that runs on the CPU"). The MCP tools run outside the sandbox and use the GPU, so ask Codex to use them; from 0.3.0 the skill tells it to.
 
 
 ---
@@ -2231,7 +2234,7 @@ Antigravity CLI 1.5.17 with its default model, Gemini 4 Hydrogen (High), on a pe
 ## If it doesn't work
 
   * **`agy -p` answers with nothing**, and stderr says a tool required the "mcp" permission: add the allow rule (above), or run Antigravity interactively and approve the calls.
-  * **A file the agent made isn't in your project.** Antigravity starts a plugin's MCP server in the plugin's own folder, so a relative path such as `./video.json` lands in `~/.gemini/config/plugins/ultrafast/`, while the agent reports it as written. In a test run the agent said `wrote ./t.json` and linked a file in the project that wasn't there. Ask for full paths, or add the server with `agy mcp add ultrafast uf mcp`, which starts it in the folder you run `agy` from. The session on this page used full paths throughout.
+  * **A file the agent made isn't in your project** (ultrafast 0.2.3 and older). Antigravity starts a plugin's MCP server in the plugin's own folder, and those versions wrote a relative path such as `./video.json` there, in `~/.gemini/config/plugins/ultrafast/`, while the agent reported it as written. In a test run the agent said `wrote ./t.json` and linked a file in the project that wasn't there. From 0.3.0, `uf mcp` asks Antigravity for the project folder, puts relative paths there and names every file by its absolute path: upgrade with the `curl` line above, or `brew upgrade ultrafast`. On an older version, ask for full paths, or add the server with `agy mcp add ultrafast uf mcp`, which starts it in the folder you run `agy` from. The session on this page used full paths throughout.
   * **The plugin installs the skill but no tools.** `agy plugin list` should say `1 skill, 1 MCP server`. Antigravity reads a plugin's servers from `mcp_config.json`; plugins without one install only their skills. ultrafast's has one since 26 November 2026, so install again with `agy plugin install https://github.com/ultrafastmov/ultrafast`.
   * **Which GPU will it use?** `uf info` names the GPU it will render on. ultrafast needs one: Apple silicon on a Mac, or a Vulkan GPU on Linux.
 
@@ -2370,15 +2373,15 @@ From pressing Enter to a finished file took 0.51 s warm, of which 0.15 s was the
 
 ## Every format from the same document
 
-The output format follows the file name; flags set the codec, size and transparency. Times are wall clock from the command to the file, warm, on one RTX 5090 workstation with the published 0.2.1 binary. The first four rows export `logo.json` from above (5.967 s). The rest export `logo2.json`, the same document pointed at `lottie-logo-2.json` (12.6 s), whose background is transparent.
+The output format follows the file name; flags set the codec, size and transparency. Times are wall clock from the command to the file, warm, on one RTX 5090 workstation with the published 0.2.1 binary; the H.264 file sizes are from the published 0.3.0, whose H.264 encoding changed. The first four rows export `logo.json` from above (5.967 s). The rest export `logo2.json`, the same document pointed at `lottie-logo-2.json` (12.6 s), whose background is transparent.
 
 Output| Command| Time| File  
 ---|---|---|---  
-MP4, H.264, 1080×1920| `uf export logo.json logo.mp4`| 0.51–0.54 s| 118 KB  
+MP4, H.264, 1080×1920| `uf export logo.json logo.mp4`| 0.51–0.54 s| 101 KB  
 MP4, HEVC| `uf export logo.json logo.mp4 --codec hevc`| 0.48–0.51 s| 88 KB  
-MP4, 4K (2160×3840)| `uf export logo.json logo-4k.mp4 --size 4k`| 0.9 s| 255 KB  
+MP4, 4K (2160×3840)| `uf export logo.json logo-4k.mp4 --size 4k`| 0.9 s| 219 KB  
 GIF, 540×960| `uf export logo.json logo.gif --size 540x960`| 1.3 s| 104 KB  
-MP4, H.264, 12.6 s| `uf export logo2.json logo2.mp4`| 0.61–0.69 s| 1.5 MB  
+MP4, H.264, 12.6 s| `uf export logo2.json logo2.mp4`| 0.61–0.69 s| 1.2 MB  
 ProRes 4444 with alpha| `uf export logo2.json logo2.mov --codec prores --alpha`| 3.3–3.4 s| 124 MB  
 WebM (VP9) with alpha| `uf export logo2.json logo2.webm --alpha`| 6.1 s| 1.4 MB  
 PNG frames with alpha| `uf export logo2.json 'frames/{frame:05}.png' --alpha`| 1.5 s| 378 files  
@@ -2464,7 +2467,7 @@ A `lottie` node is a layer like any other. Give it a `position`, `scale` or `opa
 "o1": { "op": "over", "inputs": { "fg": "p1", "bg": "bg" } }
 ``` 
 
-[Captions](<https://ultrafast.mov/guides/animated-captions/>), music, a voiceover, grain and the rest of the engine's 70 ops work around it in the same render. The document format is in [The document](<https://ultrafast.mov/docs/documents/>).
+[Captions](<https://ultrafast.mov/guides/animated-captions/>), music, a voiceover, grain and the rest of the engine's 105 ops work around it in the same render. The document format is in [The document](<https://ultrafast.mov/docs/documents/>).
 
 ## How close it is to lottie-web
 
@@ -3638,20 +3641,20 @@ The output format follows the file name, and flags set the codec, size and trans
 jq '.output = "placed"' reveal.json > reveal-alpha.json
 ``` 
 
-Times are wall clock from the command to the file, warm, on one RTX 5090 workstation with the published 0.2.1 binary, three runs each. Every file is the 3.5 s reveal.
+Times are wall clock from the command to the file, warm, on one RTX 5090 workstation with the published 0.2.1 binary, three runs each. File sizes are from the published 0.3.0. Every file is the 3.5 s reveal.
 
 Output| Command| Time| File  
 ---|---|---|---  
-MP4, H.264, 1920×1080| `uf export reveal.json reveal.mp4`| 0.62–0.64 s| 261 KB  
-MP4, 4K (3840×2160)| `uf export reveal.json reveal-4k.mp4 --size 4k`| 1.0 s| 600 KB  
+MP4, H.264, 1920×1080| `uf export reveal.json reveal.mp4`| 0.62–0.64 s| 293 KB  
+MP4, 4K (3840×2160)| `uf export reveal.json reveal-4k.mp4 --size 4k`| 1.0 s| 614 KB  
 ProRes 4444 with alpha| `uf export reveal-alpha.json reveal.mov --codec prores --alpha`| 1.36–1.39 s| 21 MB  
-WebM (VP9) with alpha| `uf export reveal-alpha.json reveal.webm --alpha`| 2.1 s| 273 KB  
-GIF, 960×540| `uf export reveal.json reveal.gif --size 960x540`| 1.0 s| 918 KB  
+WebM (VP9) with alpha| `uf export reveal-alpha.json reveal.webm --alpha`| 2.1 s| 270 KB  
+GIF, 960×540| `uf export reveal.json reveal.gif --size 960x540`| 1.0 s| 929 KB  
   
   * H.264 is encoded on the GPU straight from the rendered frames. ProRes, VP9 and GIF are encoded on the CPU, which is why they take longer.
   * The transparent files are really transparent: the ProRes is 4444 with 12-bit alpha (`yuva444p12le`), and the WebM carries VP9's alpha channel. In a frame decoded from each at 3 s, near the end of the reveal, over 91 % of the pixels are fully transparent. The ProRes drops into Premiere Pro, Final Cut Pro, DaVinci Resolve or After Effects as a logo layer over footage, and the WebM plays over a web page in Chrome and Firefox.
   * 4K is drawn at 3840×2160 from the vector paths, not scaled up from the 1080p frames.
-  * A GIF for a README or an email is better small: `--size 960x540` keeps it to 918 KB.
+  * A GIF for a README or an email is better small: `--size 960x540` keeps it to 929 KB.
   * `--fps 60` renders more frames for smoother motion, and `--from` and `--to` export part of the timeline. The full list is in the [CLI reference](<https://ultrafast.mov/docs/cli/>).
 
 ## Prepare the SVG
@@ -3718,7 +3721,7 @@ No. It reads an SVG as a still image and doesn't play SMIL or CSS animation. A t
 
 Why is the text in my SVG missing?
 
-SVG text is drawn only when its font is installed on the machine that renders it. In ultrafast 0.2.1 a font that isn't installed draws nothing, with no warning. Convert the text to outlines in Figma, Illustrator or Inkscape before exporting the SVG.
+Before 0.2.2, SVG text was drawn only when its font was installed on the machine that rendered it, and a font that wasn't drew nothing, with no warning. Since 0.2.2 it is set in the fonts the `text` op finds: installed ones, ultrafast's own, and Google Fonts, fetched the first time. A font none of them has is replaced, with a warning that names the face used. For the exact letterforms, convert the text to outlines in Figma, Illustrator or Inkscape before exporting the SVG.
 
 
 ---
@@ -4169,7 +4172,7 @@ All read on 24 November 2026.
 
 ---
 
-# MCP server · 20 tools · ultrafast docs
+# MCP server · 21 tools · ultrafast docs
 
 > ultrafast as MCP tools for Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI and any MCP client: local over stdio with uf mcp, or remote over Streamable HTTP from your own uf serve with an API key.
 
@@ -4179,7 +4182,7 @@ Docs
 
 # MCP server
 
-20 tools that let an agent write a video, look at it, fix it and export it, without a shell.
+21 tools that let an agent write a video, look at it, fix it and export it, without a shell.
 
 ## Start
 
@@ -4256,7 +4259,7 @@ agy plugin install https://github.com/ultrafastmov/ultrafast
 
 Since June 2026 Gemini CLI takes only paid Gemini API keys, Vertex AI and Code Assist Standard or Enterprise; personal Google accounts use Antigravity CLI.
 
-Documents stay plain JSON files. The server keeps a renderer per document, so repeated frames are fast, and reloads a file when it changes, whether the agent edits it with `ultrafast_edit` or writes it directly.
+Documents stay plain JSON files. The server keeps a renderer per document, so repeated frames are fast, and reloads a file when it changes, whether the agent edits it with `ultrafast_edit` or writes it directly. Paths in tool calls are absolute, or relative to the project folder, which the server asks the client for (MCP roots; Claude Code and Antigravity CLI answer), and results name files by their absolute path. Without roots, paths resolve against the folder the server runs in, unless that is a plugin's own folder: then the call fails and asks for an absolute path.
 
 ## Remote, over HTTP
 
@@ -4264,7 +4267,7 @@ Documents stay plain JSON files. The server keeps a renderer per document, so re
 
 ```
 claude mcp add --transport http ultrafast http://localhost:8080/mcp \
-  --header "Authorization: Bearer $ULTRAFAST_API_KEY"
+  --header 'Authorization: Bearer ${ULTRAFAST_API_KEY}'
 ``` 
 
 A hosted server with OAuth sign-in, for the ChatGPT app and the Claude connector, comes with [ultrafast Cloud](<https://ultrafast.mov/cloud/>).
@@ -4273,10 +4276,11 @@ A hosted server with OAuth sign-in, for the ChatGPT app and the Claude connector
 
 tool| does  
 ---|---  
-`ultrafast_ops`| The op vocabulary: ports, params, types, defaults, docs.  
-`ultrafast_new`| Write a template (`vertical`, `title`, `square`, `promo`, `explainer`, `product`) to a path.  
+`ultrafast_ops`| Every op on one line, or the params, types, defaults and docs of named ops.  
+`ultrafast_new`| Write a template (`vertical`, `title`, `square`, `promo`, `explainer`, `product`, `illustrated`) to a path.  
 `ultrafast_check`| Problems in a document, static and render-time.  
-`ultrafast_frame`| One exact frame, returned as an image.  
+`ultrafast_frame`| One exact frame, returned as an image as the export shows it: black where nothing is drawn. `alpha: true` shows what is see-through as a grey checkerboard.  
+`ultrafast_look`| Check the film and see it in one call: a frame of every shot on labelled sheets, a shot from start to end, moments, a movement frame by frame, a part of the frame close up, or with `changed` only what looks different since the last look, before and after. Local only.  
 `ultrafast_sheet`| A labelled contact sheet of frames, returned as an image.  
 `ultrafast_review`| Renders the film and reports unreadable, too-brief, clipped, overlapping or tiny text, unsafe areas and seizure-risk flashing.  
 `ultrafast_inspect`| What is on screen at a time: each element's node, bounds and words.  
@@ -4305,6 +4309,8 @@ tool| does
 The [MCP server overview](<https://ultrafast.mov/mcp/>) shows this loop on a real film, with the clients tested and how it differs from other video MCP servers.
 
 The ultrafast skill teaches agents the document and this loop: `npx skills add ultrafastmov/ultrafast`. In Claude Code, the plugin brings the skill and `uf mcp` together: `claude plugin marketplace add ultrafastmov/ultrafast`, then `claude plugin install ultrafast@ultrafast`.
+
+Since 0.3.0 the server also serves the skill: clients that load skills from MCP servers (fast-agent, and Claude Code as its rollout reaches accounts) get it from `uf mcp` or a remote server with nothing to add, and every other client can read it as the resource `skill://ultrafast/SKILL.md`. `ULTRAFAST_MCP_SKILL=0` in the server's `env` turns it off; the plugins set that, since they ship the skill themselves.
 
 Agents that read docs can start from [llms.txt](<https://ultrafast.mov/llms.txt>); every page here is also available as Markdown at `index.md`.
 
@@ -4376,7 +4382,7 @@ Docs
 
 `uf new <template> <out.json>`| Start from a template: `vertical`, `title`, `square`, `promo`, `explainer`, `product` ([all six](<https://ultrafast.mov/templates/>)).  
 ---|---  
-`uf check <doc.json>`| Problems without rendering: unknown ops, misspelled params, bad values, broken shaders, missing files.  
+`uf check <doc.json>`| Problems without rendering: unknown ops, misspelled params, keys a node or its timing doesn't take, bad values, broken shaders, missing files.  
 `uf edit <doc.json> <edits.json>`| Apply an edit batch; prints what kind of change it was.  
 `uf live <doc.json> [--port 7878]`| A realtime player and JSON-lines edit server; reloads the file when it changes. `--compare ref.mp4` shows a reference split against it.  
 `uf send '<json>'`| Send one request to a live session.  
@@ -4413,8 +4419,8 @@ uf export film.json plates/ --alpha                           # PNG frames and a
 
 `uf sheet <doc> [--count N]`| A labelled contact sheet of frames: motion at a glance.  
 ---|---  
-`uf render <doc> --at 2.5 --out f.png`| One exact frame; `--size 4k` or `--scale 2` renders it larger.  
-`uf frames <doc> --out-dir DIR`| Every frame (or every Nth) as PNG.  
+`uf render <doc> --at 2.5 --out f.png`| One exact frame, as the export shows it: black where nothing is drawn. `--alpha` keeps transparency; `--size 4k` or `--scale 2` renders it larger.  
+`uf frames <doc> --out-dir DIR`| Every frame (or every Nth) as PNG, as `uf render` draws them; `--alpha` keeps transparency.  
 `uf inspect <doc> --at T [--point X,Y]`| What is on screen at a time: each element's node, bounds and words; with `--point`, the topmost element there.  
 `uf review <doc> [--safe margin|social]`| Render the film and report what viewers would trip over: unreadable, too-brief, clipped, overlapping or tiny text; text under social app buttons; flashing faster than 3 per second.  
   
@@ -4456,7 +4462,7 @@ uf export film.json plates/ --alpha                           # PNG frames and a
 
 `uf mcp`| 20 MCP tools over stdio. See [MCP server](<https://ultrafast.mov/docs/mcp/>).  
 ---|---  
-`uf serve [--port 8080]`| The render service on your GPU: the [HTTP API](<https://ultrafast.mov/docs/api/>) (renders, uploads, frames, sheets, check, review, estimate) and remote MCP at `/mcp`, with one API key and files on local disk. `uf serve key` prints a new key.  
+`uf serve [--port 8080]`| The render service on your GPU: the [HTTP API](<https://ultrafast.mov/docs/api/>) (renders, uploads, frames, sheets, check, review, estimate) and remote MCP at `/mcp`, with one API key and files on local disk. It listens on every IPv4 and IPv6 address; `--host localhost` keeps it to this machine. `uf serve key` prints a new key.  
 `uf batch`| With no document: export `<doc.json> <out.mp4>` per line of stdin with one warm renderer.  
   
 ## Cloud
@@ -4529,7 +4535,7 @@ Render documents over HTTP from `uf serve` on your own GPU, with one API key and
 
 ## Authentication
 
-Start the server with `uf serve` (or the [Docker image](<https://ultrafast.mov/integrations/#self-host>)); the base URL is `http://localhost:8080` unless you pass `--port` or `--host`. Send its API key as a bearer token: with none set, it makes one at first start and prints it, and `uf serve key` prints a new one. The SDKs read `ULTRAFAST_BASE_URL` and `ULTRAFAST_API_KEY`.
+Start the server with `uf serve` (or the [Docker image](<https://ultrafast.mov/integrations/#self-host>)); the base URL is `http://localhost:8080` unless you pass `--port` or `--host`. It listens on every IPv4 and IPv6 address (IPv4 alone on a system without IPv6), so `localhost` finds it whichever address a client tries first; `--host localhost` keeps it to this machine, and `--host 0.0.0.0` is IPv4 alone. Send its API key as a bearer token: with none set, it makes one at first start and prints it, and `uf serve key` prints a new one. With authentication off (`ULTRAFAST_AUTH=none`), pass `--host localhost`: the default answers on a public IPv6 address too, and the server warns at start when it would. The SDKs read `ULTRAFAST_BASE_URL` and `ULTRAFAST_API_KEY`.
 
 ```
 Authorization: Bearer uf_live_...
@@ -4559,6 +4565,7 @@ A document in, a video out: MP4, MOV, WebM, a GIF, a PNG or EXR sequence, or sou
   * `output.quality`: `draft` (a fast preview without motion blur), `standard` (default), `high` or `master`. `crf` or `bitrate` (`"8M"`) override its encoder setting.
   * `output.size`: `720p`, `1080p`, `1440p`, `4k` or `"WxH"`, rendered at that size, sharp, not scaled up; or `scale`. `output.fps`: another frame rate; the film plays at the same speed. Minutes count the size you render.
   * `audio`, `audio_codec`, `audio_bitrate`; `loops` for GIFs; `output.range`: `[from, to]` seconds. Settings that don't go together are a `400` before anything renders.
+  * `strict: true`, next to `document` and `output`: refuse a document that `check` warns about (a param its node doesn't take, a value of the wrong type) with `400 invalid_document` and the warnings as `issues`, before anything is fetched or rendered. Without it the render goes ahead and the receipt lists the warnings.
   * `output.uri` (Cloud only): write to your own bucket (`s3://`, `gs://`, `r2://`) instead, create-only, so a retry never overwrites a finished video.
 
 ```
@@ -4571,9 +4578,12 @@ A document in, a video out: MP4, MOV, WebM, a GIF, a PNG or EXR sequence, or sou
   "sha256": "2b7e...",
   "video": { "width": 1080, "height": 1920, "fps": 30, "format": "mp4", "codec": "h264", "quality": "standard" },
   "minutes": 0.19,
+  "warnings": [],
   "timings": { "plan_s": 0.03, "render_s": 1.71, "encode_s": 0.22, "total_s": 2.2 }
 }
 ``` 
+
+The receipt's `warnings` list what didn't stop the render, one `node `id`: message` line each: what `POST /v1/check` warns about (a param its node doesn't take is ignored, so the film shows the node's default), then what the renderer found (an image it could not read, text that never shows in full). Inline renders, frames and sheets send their receipt, warnings included, in the `X-Ultrafast-Receipt` header.
 
 ## Jobs and webhooks
 
@@ -4593,7 +4603,7 @@ What a document will cost before it renders: rendered minutes, GPU seconds and t
 
 ## POST /v1/frame
 
-One frame as PNG or JPEG: `{"document": {...}, "at": 2.5, "format": "png"}`. `POST /v1/sheet` returns a labelled contact sheet the same way.
+One frame as PNG or JPEG: `{"document": {...}, "at": 2.5, "format": "png"}`, as a render without alpha shows it: black wherever the document draws nothing. `"alpha": true` keeps transparency (PNG only; with JPEG it is a `400`). `POST /v1/sheet` returns a labelled contact sheet the same way, each frame over black.
 
 ## Check and review
 
@@ -4617,12 +4627,12 @@ Errors come back as `{"error": {"status", "code", "message", "retry"}}`.
 
 status| meaning  
 ---|---  
-`400`| The document doesn't pass `check`. The body lists the issues, the same as `uf check`.  
+`400`| The document doesn't pass `check`, or the request is `strict` and check warns about it. The body lists the issues, the same as `uf check`.  
 `401`| Missing or wrong API key.  
 `403`| The document reads a local path, or a host the server doesn't allow.  
 `413`| Inline output over 32 MiB: leave out `inline` to store it and get a receipt.  
 `422`| An input couldn't be fetched.  
-`429`| The queue is full: the server renders one request at a time, and 16 more can wait.  
+`429`| The queue is full: the server renders one request at a time, and 128 more can wait (`ULTRAFAST_QUEUE`). The body says how many are waiting and about how long they need; `retry_after_s` and the `Retry-After` header follow how long requests have been taking.  
 `501`| `cloud_only`: jobs, `output.uri` and bucket inputs are planned for ultrafast Cloud.  
   
 A render stops after 10 minutes of work. The limits on output length, input size and the queue are settings; see [SELF_HOST.md](<https://github.com/ultrafastmov/ultrafast/blob/main/docs/service/SELF_HOST.md>).
@@ -4856,7 +4866,7 @@ Integrations
 
 Coding agents, any MCP client, Python and TypeScript, an HTTP API and Docker, all on your own GPU today. The ChatGPT app and the Claude connector come with ultrafast Cloud.
 
-  * [**MCP server**`uf mcp`local · 20 tools _Available_](<https://ultrafast.mov/docs/mcp/>)
+  * [**MCP server**`uf mcp`local · 21 tools _Available_](<https://ultrafast.mov/docs/mcp/>)
   * [**Coding agents** Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI _Available_](<https://ultrafast.mov/integrations/#coding-agents>)
   * [**Skill and plugin**`npx skills add``ultrafastmov/ultrafast` _Available_](<https://ultrafast.mov/integrations/#coding-agents>)
   * [**Remote MCP**`uf serve`/mcp on your server, one key _Available_](<https://ultrafast.mov/integrations/#remote-mcp>)
@@ -4871,7 +4881,7 @@ Coding agents
 
 ## Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI.
 
-Run `uf mcp` on your machine and the agent gets 20 tools: it writes the document, looks at frames and contact sheets, fixes what `review` finds and exports. The [MCP server page](<https://ultrafast.mov/mcp/>) shows that loop on a real film.
+Run `uf mcp` on your machine and the agent gets 21 tools: it writes the document, looks at frames and contact sheets, fixes what `review` finds and exports. The [MCP server page](<https://ultrafast.mov/mcp/>) shows that loop on a real film.
 
 ### Claude Code, with the plugin
 
@@ -4922,7 +4932,7 @@ agy plugin install https://github.com/ultrafastmov/ultrafast
 }
 ``` 
 
-Each agent also gets the ultrafast skill: `npx skills add ultrafastmov/ultrafast`. The Claude Code and Antigravity CLI plugins bring the skill and the server together. Since June 2026 Gemini CLI takes only paid Gemini API keys, Vertex AI and Code Assist Standard or Enterprise; personal Google accounts use Antigravity CLI. Recorded sessions from prompt to MP4: [Claude Code](<https://ultrafast.mov/guides/claude-code/>), [Codex](<https://ultrafast.mov/guides/codex/>) and [Antigravity CLI](<https://ultrafast.mov/guides/antigravity/>).
+Each agent also gets the ultrafast skill: `npx skills add ultrafastmov/ultrafast`. Clients that load skills from MCP servers get it from `uf mcp` itself. The Claude Code and Antigravity CLI plugins bring the skill and the server together. Since June 2026 Gemini CLI takes only paid Gemini API keys, Vertex AI and Code Assist Standard or Enterprise; personal Google accounts use Antigravity CLI. Recorded sessions from prompt to MP4: [Claude Code](<https://ultrafast.mov/guides/claude-code/>), [Codex](<https://ultrafast.mov/guides/codex/>) and [Antigravity CLI](<https://ultrafast.mov/guides/antigravity/>).
 
 Remote MCP
 
@@ -4937,7 +4947,7 @@ A hosted server with OAuth sign-in comes with [ultrafast Cloud](<https://ultrafa
 ```
 claude mcp add --transport http ultrafast \
   http://localhost:8080/mcp \
-  --header "Authorization: Bearer $ULTRAFAST_API_KEY"
+  --header 'Authorization: Bearer ${ULTRAFAST_API_KEY}'
 ``` 
 
 ```
@@ -5040,7 +5050,7 @@ CLI and live player
 
 ## And a shell.
 
-`uf live film.json` plays a document while you or an agent edit it; parameter edits show on the next frame.
+`uf live film.json` plays a document while you or an agent edit it; edits to params and timing show on the next frame.
 
 [CLI reference](<https://ultrafast.mov/docs/cli/>)
 
@@ -5085,7 +5095,7 @@ Want it hosted? [Join the ultrafast Cloud waitlist](<https://ultrafast.mov/cloud
 
 # Video MCP server for agents · Shot on the GPU · ultrafast
 
-> A video MCP server for Claude Code, Cursor and any MCP client: 20 tools to write, look at, review and export video, rendered on your GPU. Open source.
+> A video MCP server for Claude Code, Cursor and any MCP client: 21 tools to write, look at, review and export video, rendered on your GPU. Open source.
 
 URL: https://ultrafast.mov/mcp/
 
@@ -5093,16 +5103,16 @@ URL: https://ultrafast.mov/mcp/
 
 Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU. Open source.
 
-The ultrafast MCP server gives your agent 20 tools to write a video, look at its frames, review them and export the file, on your own GPU.
+The ultrafast MCP server gives your agent 21 tools to write a video, look at its frames, review them and export the file, on your own GPU.
 
 `curl -fsSL https://ultrafast.mov/install.sh | sh` Set up your client
 
 macOS on Apple silicon and Linux x86_64. Every parameter is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>).
 
-ultrafast MCP server, v0.2.3
+ultrafast MCP server, v0.3.0
 
 tools over stdio, uf mcp
-    20
+    21
 tools over HTTP, /mcp
     16
 frames and sheets
@@ -5147,25 +5157,26 @@ Frames and contact sheets come back as images. The review comes back as findings
 
 The pottery teaser from the [examples](<https://ultrafast.mov/examples/>): its first draft and its second, at the same four moments. The review read all 300 frames in 4.7 s. These sheets and reviews came from the CLI (`uf sheet`, `uf review --safe social`), which runs the same code as the tools. The second version's document is [clay-v1.json](<https://ultrafast.mov/examples/clay-v1.json>).
 
-## 20 tools, in six groups.
+## 21 tools, in six groups.
 
-As `uf mcp` lists them in v0.2.3. The remote server has the 16 that don't read or write files on your machine.
+As `uf mcp` lists them in v0.3.0. The remote server has the 16 that don't read or write files on your machine.
 
 ### Write
 
-  * `ultrafast_ops`: the op vocabulary, with every port, param, type and default.
-  * `ultrafast_new`: a template to start from: vertical, title, square, promo, explainer or product.
+  * `ultrafast_ops`: every op on one line, then the params, types and defaults of the ones the agent uses.
+  * `ultrafast_new`: a template to start from: vertical, title, square, promo, explainer, product or illustrated.
   * `ultrafast_edit`: an edit batch applied to the document, atomically.
 
 ### Look
 
-  * `ultrafast_frame`: one exact frame, as an image.
+  * `ultrafast_frame`: one exact frame, as an image, the way the export shows it.
+  * `ultrafast_look`: checks the film and shows it in one call: a frame of every shot on labelled sheets, chosen moments, a movement frame by frame, or only what changed since the last look.
   * `ultrafast_sheet`: a labelled contact sheet of frames, as one image.
   * `ultrafast_inspect`: what is on screen at a time, with each element's node, bounds and words.
 
 ### Check and review
 
-  * `ultrafast_check`: problems before rendering: unknown ops, misspelled params, broken shaders, missing files or fonts.
+  * `ultrafast_check`: problems before rendering: unknown ops, misspelled params, keys a node or its timing doesn't take, broken shaders, missing files or fonts.
   * `ultrafast_review`: renders the film and reports what a viewer would trip over, with the node and a fix.
 
 ### Render and export
@@ -5263,7 +5274,7 @@ Tested with Gemini CLI 0.70: connected over stdio, and over HTTP with `httpUrl` 
 ```
 uf serve    # on the machine with the GPU; prints an API key on first start
 claude mcp add --transport http ultrafast http://localhost:8080/mcp \
-  --header "Authorization: Bearer $ULTRAFAST_API_KEY"
+  --header 'Authorization: Bearer ${ULTRAFAST_API_KEY}'
 ``` 
 
 16 tools over Streamable HTTP, with the server's API key as a bearer token. Documents travel inline; exports come back as download links. Tested with Claude Code over HTTP, and with MCP Inspector, which called all 16 tools.
@@ -5273,11 +5284,11 @@ claude mcp add --transport http ultrafast http://localhost:8080/mcp \
 ```
 io.github.ultrafastmov/ultrafast
 
-ultrafast-0.2.3-macos-arm64.mcpb
-ultrafast-0.2.3-linux-x86_64.mcpb
+ultrafast-0.3.0-macos-arm64.mcpb
+ultrafast-0.3.0-linux-x86_64.mcpb
 ``` 
 
-The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.2.3 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.3>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.3/ultrafast-0.2.3-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.3/ultrafast-0.2.3-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
+The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.3.0 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.3.0>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.3.0/ultrafast-0.3.0-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.3.0/ultrafast-0.3.0-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
 
 The server is also listed on [Glama](<https://glama.ai/mcp/servers/ultrafastmov/ultrafast>) and [mcpservers.org](<https://mcpservers.org/servers/ultrafastmov/ultrafast>).
 
@@ -5329,7 +5340,7 @@ Yes. With ultrafast connected, Claude Code writes the video as a document, looks
 
 Which MCP clients does it work with?
 
-Any client that starts a local server over stdio or connects over Streamable HTTP. Tested: Claude Code used it over stdio and HTTP, Codex made a video from a one-line request, Cursor CLI and Antigravity CLI listed all 20 tools, and Gemini CLI connected over stdio and HTTP. The config for Claude Desktop is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>); it hasn't been tested yet.
+Any client that starts a local server over stdio or connects over Streamable HTTP. Tested: Claude Code used it over stdio and HTTP, Codex and Antigravity CLI each made a video from a one-line request, Cursor CLI listed all 20 tools, and Gemini CLI connected over stdio and HTTP. The config for Claude Desktop is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>); it hasn't been tested yet.
 
 Can it edit videos I already have?
 
@@ -7308,7 +7319,7 @@ Want it hosted? [Join the ultrafast Cloud waitlist](<https://ultrafast.mov/cloud
 
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.2.3, shared layers stay sharp, less GPU memory.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.3.0, illustrated films, and exports that go on.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -7318,16 +7329,60 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.2.3** Shared layers stay sharp, less GPU memory
-  2. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  3. **0.2.1** Fixes found converting Lottie files
-  4. **0.2.0** Smaller files, sooner
-  5. **0.1.1** Every deliverable from one document
-  6. **0.1.0** The first release
+  1. **0.3.0** Illustrated films, and exports that go on
+  2. **0.2.3** Shared layers stay sharp, less GPU memory
+  3. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  4. **0.2.1** Fixes found converting Lottie files
+  5. **0.2.0** Smaller files, sooner
+  6. **0.1.1** Every deliverable from one document
+  7. **0.1.0** The first release
+
+0.3.0
+
+4 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.3.0>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.3...v0.3.0>)
+
+## Illustrated films, and exports that go on
+
+Illustrated films. Things stuck to things. uf look and uf preview. Exports go on where they stopped. The skill comes with the MCP server. Shorter documents.
+
+**New**
+
+  * **Illustrated films.** Ops for flat, drawn films: toon light, light pools and cast shadows, textured fills and rough outlines, skies, weather, fire and water, crowds, particles, flat 3D, and figures with bones that walk, reach, take, carry and throw things. `uf new illustrated` starts one.
+  * **Things stuck to things.** A node can follow another's transform, a limb's reach, a param or a camera. `uf check` says where points that should touch don't, without a GPU.
+  * **`uf look`** checks a film and shows it: a frame of every shot, chosen moments, or a movement frame by frame. `--changed` shows only what changed since the last look.
+  * **`uf preview`** renders the whole film small and quick. After an edit it renders only the shots that changed.
+  * **Exports go on where they stopped.** A stopped or crashed export keeps its frames, and the same command goes on from them, rendering only what is missing or changed (`--fresh` starts over). `--background`, `uf jobs`, `uf wait` and `uf stop` run and follow long commands.
+  * **Several jobs can share a GPU.** With `--wait` (or `ULTRAFAST_GPU_LOCK`), they run one at a time.
+  * **`--max-bitrate`** holds an export under a peak bitrate.
+  * **The skill comes with the MCP server.** `uf mcp` and `uf serve` serve the ultrafast skill, through the `io.modelcontextprotocol/skills` extension and as `skill://` resources. `ULTRAFAST_MCP_SKILL=0` serves the tools alone.
+  * **Shorter documents.** An `over` takes its layers as one list, keys can be written `[t, v]` or `[t, v, ease]`, and the `set_inputs` edit sets a node's inputs at once.
+  * **`ultrafast_ops` starts with an index** of every op on one line, and `ops: [...]` returns only those ops' params. On the command line: `uf ops --index` and `uf ops text captions`.
+  * **`clip_camera`** cuts between cameras in one room and finds the speaker in a two-shot and faces turned to the side. Its face detector is now YuNet.
+
+**Better**
+
+  * Out of GPU memory is an error, not a crash, and a parallel export goes on with fewer workers.
+  * Motion blur and vector layers use less GPU work: only the lines that can reach the region being drawn go to the GPU.
+
+**Different from 0.2.3**
+
+  * `check` calls a value its param can't take an error, and a text size below 0. `uf check` exits with 1, `uf serve` answers `400 invalid_document`, and `uf batch` stops at that row.
+  * `ultrafast_ops` with `ops` answers in Markdown, not JSON. For JSON, use `uf ops` or `uf schema`.
+  * A frame with nothing see-through is an RGB PNG, not RGBA. With `--alpha` it stays RGBA.
+  * H.264 exports through NVENC have no B-frames.
+  * Motion blur is drawn differently and more exactly, so a re-export may not match a 0.2.3 render.
+  * New size limits: a chart takes at most 10,000 values, a 3D scene 2,000,000 triangles, and a round solid 256 rings. A shape larger than a billion px is refused.
+
+**SDKs**
+
+  * Python and TypeScript go to 0.1.5, with types for an over's list of layers, keys as `[t, v, ease]`, and `max_bitrate`.
 
 0.2.3
 
-2 December 2026Latest
+2 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.3>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.2...v0.2.3>)
@@ -8583,7 +8638,7 @@ Want it hosted? [Join the ultrafast Cloud waitlist](<https://ultrafast.mov/cloud
 
 ---
 
-# Op reference · all 70 ops · ultrafast docs
+# Op reference · all 105 ops · ultrafast docs
 
 > Every ultrafast op with its ports, params, types and defaults: text, paths, video, captions, blocks, 3D, particles, fluid, shaders, transitions and looks.
 
@@ -8591,7 +8646,7 @@ URL: https://ultrafast.mov/docs/ops/
 
 Docs
 
-# 70 ops
+# 105 ops
 
 Every op with its ports, params, types and defaults. `uf ops` prints the same as JSON.
 
@@ -8643,7 +8698,11 @@ Every op with its ports, params, types and defaults. `uf ops` prints the same as
   7. Footage, sound and captions (4)
   8. Blocks (1)
   9. Shaders (1)
-  10. Looks (17)
+  10. Scenes, shots and cameras (6)
+  11. Things stuck to things (2)
+  12. Figures and light (5)
+  13. Sky, weather, fire and water (22)
+  14. Looks (17)
 
 Params marked animatable take a constant, `{"keys": [...]}`, `{"expr": "..."}` or a driver (see [params and animation](<https://ultrafast.mov/docs/documents/#params>)). Ports are the node's `inputs`.
 
@@ -8671,6 +8730,7 @@ end| vec2| linear: end point px · default `[0,h]`
 center| vec2| radial/conic center px · default `frame center`  
 radius| number| radial radius px · default `max(w,h)/2`  
 angle| number| conic start angle, degrees · default `0`  
+steps| number| 2+: that many flat bands instead of a smooth blend · default `0`  
   
 ### shape
 
@@ -8687,6 +8747,11 @@ scale| number | vec2| scale about the center (size, corners and stroke) · defau
 opacity| number| 0..1, fades the shape · default `1`  
 stroke| number| outline width px; 0 fills · default `0`  
 softness| number| edge softness in output pixels · default `1`  
+tones| text| under `toon`: its own base, shade and lit colors instead of the mood's, "#a5543d #62304a #ffaa6e"  
+toon| bool| false: no light falls on it · default `true`  
+limb| text| under `toon`: paths with one name are shaded as one outline, so joints show no seams  
+lit_width| number| under `toon`: width of its lit edge px · default `the light's`  
+shade_width| number| under `toon`: width of its shaded edge px · default `the light's`  
   
 ### checker
 
@@ -8737,9 +8802,9 @@ speed| number| playback rate · default `1`
 loop| bool| wrap at the clip's end (else hold the last frame) · default `false`  
 time| number| explicit source time (animate for time remapping)  
   
-### path
+### path (fill)
 
-vector path (SVG data or preset), GPU exact-coverage raster
+vector path (SVG data or preset), GPU exact-coverage raster; `fill` paints it with any node, in the path's own space
 
 to| text| SVG path data to morph toward; several separated by | to morph through each in turn  
 ---|---|---  
@@ -8756,6 +8821,15 @@ opacity| number| 0..1, fades the whole node (animate for fades) · default `1`
 fill_rule| enum(nonzero | evenodd)| fill rule · default `nonzero`  
 trim_start| number| 0..1 of length · default `0`  
 trim_end| number| 0..1 of length (animate for draw-on) · default `1`  
+stroke_color| color| with `stroke`: fill with `color` and outline in this  
+rough| vec2 | number| an uneven, hand-cut edge: [how far px, how long each unevenness is px] · default `0`  
+boil| number| times a second a rough edge is drawn anew · default `0`  
+feather| number| softens the edge px · default `0`  
+texture| enum(none | paper | grain | brush | hatch | stipple | mottle | weave | fur | halftone)| marks that shade the paint and move, turn and zoom with the shape · default `none`  
+texture_amount| number| 0..1, how strong · default `0.35`  
+texture_scale| number| size of the marks · default `1`  
+texture_angle| number| degrees: which way strokes, threads and hairs run · default `0`  
+texture_color| color| color of the marks (else darker and lighter paint)  
 stroke| number| stroke width px; 0 fills · default `0`  
 join| enum(miter | round | bevel)| stroke joins · default `miter`  
 cap| enum(butt | round | square)| stroke caps · default `butt`  
@@ -8765,6 +8839,11 @@ position| vec2| where the anchor lands, px · default `[0,0]`
 anchor| vec2| pivot in the node's own space, px · default `[0,0]`  
 scale| vec2 | number| scale around the anchor · default `[1,1]`  
 rotation| number| degrees, clockwise · default `0`  
+tones| text| under `toon`: its own base, shade and lit colors instead of the mood's, "#a5543d #62304a #ffaa6e"  
+toon| bool| false: no light falls on it · default `true`  
+limb| text| under `toon`: paths with one name are shaded as one outline, so joints show no seams  
+lit_width| number| under `toon`: width of its lit edge px · default `the light's`  
+shade_width| number| under `toon`: width of its shaded edge px · default `the light's`  
   
 ### text
 
@@ -8901,7 +8980,7 @@ travel| number| default `0.0`
 
 ### over (fg, bg)
 
-fg over bg (Porter-Duff)
+fg over bg (Porter-Duff); or `inputs` as a list of layers, bottom first, each over the ones before it
 
 opacity| number| fg opacity · default `1`  
 ---|---|---  
@@ -8976,7 +9055,7 @@ ease| text | number[]| progress easing: a name (in_out_cubic) or [x1, y1, x2, y2
 
 ### adjust (source)
 
-exposure, contrast, saturation, hue, brightness, gamma
+exposure, contrast, saturation, hue, brightness, gamma; keeps light past white, and glows
 
 exposure| number| stops (linear light) · default `0`  
 ---|---|---  
@@ -8988,7 +9067,7 @@ gamma| number| gamma · default `1`
   
 ### levels (source)
 
-input/output levels with gamma
+input/output levels with gamma; keeps light past white, and glows
 
 in_black| number| default `0`  
 ---|---|---  
@@ -9118,9 +9197,9 @@ radius| number| sigma px · default `8`
 
 ### mesh (texture)
 
-3D mesh (scene object for render3d)
+3D mesh (scene object for render3d); with items, thousands of blocks in one (buildings, roofs, columns)
 
-primitive| enum(cube | plane | sphere | cylinder | cone | torus | text | path)| unit-sized primitive, or extruded text / SVG path · default `cube`  
+primitive| enum(cube | plane | sphere | cylinder | cone | torus | text | path)| unit-sized primitive, or extruded text / SVG path; with items, what each is unless it says · default `cube`  
 ---|---|---  
 text| text| primitive text: content  
 font| text| primitive text: family or file · default `Helvetica Neue`  
@@ -9168,6 +9247,9 @@ position| vec3| default `[0,0,5]`
 ---|---|---  
 orbit| vec3| [azimuth, elevation, distance] around target (overrides position)  
 target| vec3| default `[0,0,0]`  
+projection| enum(perspective | orthographic)| orthographic: no perspective, what is far is as large as what is near · default `perspective (orthographic with `view`)`  
+view| enum(isometric | dimetric | top | front | side)| look from a usual side; `orbit` still turns it  
+height| number| orthographic: world units the frame's height shows (animate it to zoom) · default `10`  
 up| vec3| default `[0,1,0]`  
 fov| number| vertical, degrees · default `45`  
 near| number| default `0.1`  
@@ -9177,8 +9259,15 @@ far| number| default `1000`
 
 renders connected meshes/lights/camera (any port names; camera on `camera`)
 
-ambient| number| hemisphere light intensity · default `0.35`  
+shading| enum(standard | toon)| toon: three flat tones by the first light, the moods of `toon`, flat shadows · default `standard`  
 ---|---|---  
+mood| enum(day | morning | golden | dusk | fire | cave | night | flat)| toon: how a color splits into base, lit and shade · default `day`  
+mood_b| enum(day | morning | golden | dusk | fire | cave | night | flat)| toon: the mood `mood_mix` blends toward · default `day`  
+mood_mix| number| toon: 0 = mood, 1 = mood_b; animate it to relight · default `0`  
+lit_above| number| toon: faces turned to the light this much are lit (cosine of the angle) · default `0.5`  
+shade_below| number| toon: and turned less than this are in shade · default `0.1`  
+shadow_color| color| toon: color of shadows, its alpha their strength · default `#33264280`  
+ambient| number| hemisphere light intensity · default `0.35`  
 sky| color| ambient from above · default `#e6f2ff`  
 ground| color| ambient from below · default `#5a4d47`  
 background| color| clear color · default `transparent`  
@@ -9255,11 +9344,13 @@ deterministic particle system (closed form: scrub anywhere), drawn as sprites
 
 seed| number| random seed · default `1`  
 ---|---|---  
-rate| number| particles emitted per second · default `60`  
+rate| number| particles emitted per second; key it for bursts · default `60`  
 max| number| cap on particles alive · default `5000`  
 life| vec2| lifetime range, s · default `[1.5,2.5]`  
-position| vec2| emitter center px · default `[960,540]`  
+position| vec2| emitter center px; as it moves, what it threw stays behind · default `[960,540]`  
 emitter_size| vec2| emitter rectangle px · default `[0,0]`  
+emitter| text| SVG path data to emit along instead (moved by `position`: set that to [0,0] to use it as drawn)  
+emitter_fill| bool| emit inside `emitter`, not along it · default `false`  
 direction| number| degrees (-90 = up) · default `-90`  
 spread| number| cone angle, degrees · default `30`  
 speed| vec2| initial speed range, px/s · default `[200,400]`  
@@ -9277,6 +9368,9 @@ stretch| number| spark stretch along velocity · default `0`
 blend| enum(over | add)| how particles combine · default `over`  
 emit_start| number| emission start, s (negative pre-warms) · default `0`  
 emit_end| number| emission end, s · default `forever`  
+ground| number| y where particles land, px  
+landing| enum(stop | bounce | vanish | splash)| what they do at `ground`; splash throws up droplets · default `stop`  
+bounce| number| 0..1, speed kept by a bounce · default `0.45`  
   
 ### fluid (dye, stir)
 
@@ -9364,6 +9458,11 @@ gain| number| linear, animatable · default `1`
 from| number| local seconds the sound starts at (silent before) · default `0`  
 duration| number| seconds it plays from `from` (0: until the source ends) · default `0`  
 rate| number| playback speed with the pitch kept (time stretched) · default `1`  
+at| number| the same as `from`; seconds, or a word cue · default `0`  
+gain_db| number| dB louder or softer, animatable · default `0`  
+fade_in| number| seconds it rises over · default `0`  
+fade_out| number| seconds it falls over, to where it ends · default `0`  
+bus| text| the group of the document's `mix` it belongs to  
   
 ### chroma_key (source)
 
@@ -9440,6 +9539,492 @@ code| text| Slang source defining shade(); `static const` tables of 64+ numbers 
 u| number[]| up to 16 values, param(i)  
 u0| number| u0..u15 individually (animatable)  
 motion_blur| bool| true: the format's motion blur samples its clock and animated u values (a shader that moves things); otherwise it holds at the frame's time · default `false`  
+  
+## Scenes, shots and cameras
+
+### scene2d
+
+a world of flat layers at different depths, listed back to front, for `camera2d` to look at
+
+### camera2d (scene)
+
+a camera over a `scene2d`: layers slide and zoom by their depth, paths stay sharp, shaders follow; a cut-in is one more camera on the same scene
+
+look| vec2| the world point at the frame's center px · default `frame center`  
+---|---|---  
+zoom| number| keys of it move by ratio, so a push feels even · default `1`  
+roll| number| degrees · default `0`  
+drift| number| slow wander px, keeps a still shot alive · default `0`  
+shake| number| handheld or impact shake px; animate it down to 0 · default `0`  
+seed| number| another drift and shake · default `1`  
+haze| color| air: layers farther than the subject fade toward it  
+haze_amount| number| 0..1, how far the farthest fades · default `0.35`  
+focus| number| the depth that is sharp · default `1`  
+aperture| number| blur px per unit of depth away from `focus` · default `0`  
+  
+### sequence
+
+shots one after another, each on a clock that starts at 0: moving a shot moves all of it, sounds too; cuts land on whole frames
+
+### group (source)
+
+part of a picture on its own clock: its `timing` (window, offset, speed, loop) reaches everything under it
+
+### pin3d (source, scene)
+
+a 2D layer pinned to a point of a 3D `scene`: a label that follows a building, a drawn figure that stands in a street
+
+at| vec3| the point it is pinned to · default `[0,0,0]`  
+---|---|---  
+anchor| vec2| the layer's point that lies there (a figure's feet) px · default `[0,0]`  
+offset| vec2| px it is moved by in the frame · default `[0,0]`  
+units| number| px of the layer that are one world unit, so it is as large as what is around it; 0 keeps its size · default `0`  
+behind| bool| what of the scene stands in front of it hides it (a person behind a house); a label isn't hidden · default `true when it has `units``  
+  
+### instances (source, behind)
+
+many copies of a layer: crowds, herds, grass, stars, streets. One still path is merged into one drawing; anything else is stamped from a few moments of it. Copies lower down are drawn in front; `behind` hides them where it is
+
+scatter| vec4| [x,y,w,h] px: `count` copies spread over it  
+---|---|---  
+inside| text| SVG path data: `count` copies inside it  
+grid| vec2| [columns, rows], `spacing` apart from `position`  
+along| text| SVG path data: copies `spacing` apart along it, moving at `speed`  
+points| number[]| [x0,y0,x1,y1,...] places of your own  
+count| number| copies · default `40 (along: as many as fit)`  
+spacing| vec2 | number| grid, along: px between copies · default `100`  
+position| vec2| grid: the first copy px · default `[0,0]`  
+speed| number| along: px/s; round again at its end · default `0`  
+face| bool| along: copies face the way they go · default `true`  
+turn| bool| along: copies turn with the line · default `false`  
+anchor| vec2| the source's point that lands on each place (its feet) px · default `[0,0]`  
+jitter| vec2 | number| px each is moved at random · default `0`  
+scale| vec2 | number| size, or [least, most] · default `1`  
+depth| number[]| [y far, scale there, y near, scale there]: copies farther up are smaller  
+rotation| vec2 | number| degrees, or [least, most] · default `0`  
+flip| number| 0..1, share that face the other way · default `0`  
+clock| vec2 | number| [least, most] s each copy is ahead, so they don't move as one · default `0`  
+moments| number| how many different starts there are (fewer when they don't fit) · default `8`  
+colors| text| "#eadcc0 #b44a3e": each copy is multiplied by one of them  
+opacity| number| 0..1 · default `1`  
+sort| bool| draw by height, the lowest in front · default `true`  
+box| vec4| [x,y,w,h] px: the part of the source to copy · default `all of it`  
+seed| number| another arrangement · default `1`  
+  
+## Things stuck to things
+
+### snap
+
+things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera's look on a hoof) through any camera, depth and blur; nothing reads it
+
+### touch
+
+points that should meet, a line each: moves nothing, `check` says where and when one misses and by how many px; nothing reads it
+
+## Figures and light
+
+### rig
+
+a person or animal with bones, drawn once at rest around its feet at (0, 0), facing right: poses, joints, steps that don't slide, hands that reach, things it does (sits, picks up, throws, climbs), cloth, breath, blinks, speech. Items are its bones, back to front, its poses, and what it does
+
+position| vec2| where it stands px · default `[0,0]`  
+---|---|---  
+scale| number| size · default `1`  
+flip| bool| it faces left · default `false`  
+gait| enum(none | idle | walk | run | trot | gallop)| how its legs step as it travels; idle: feet stay where they stand; none: legs are joints like any others · default `none`  
+travel| number| px it has gone the way it faces; animate it, and feet stay where they land · default `0`  
+in_place| bool| it steps, and `travel` does not move it · default `false`  
+stride| number| px a stride takes it, before `scale` · default `by its gait and legs`  
+lift| number| px feet lift · default `by its gait and legs`  
+planted| number| 0..1, how much feet keep to the ground (0: legs as posed) · default `1`  
+pose_*| number| pose_<name>: 0..1, how much of a pose; several add up · default `0`  
+turn_*| number| turn_<bone>: degrees on top of its poses · default `0`  
+move_*| vec2| move_<bone>: px, with all it holds · default `[0,0]`  
+reach_*| vec2| reach_<bone>: the point of the scene the arm or leg that starts with it reaches, px  
+reach_mix_*| number| reach_mix_<bone>: 0..1, how much it reaches · default `1`  
+reach_at_*| vec2| reach_at_<bone>: the point of the limb that gets there, px as drawn at rest; on its last bone, or the one named · default `where the limb ends`  
+lean| number| 0..1, how much its body leans, and its knees bend, when a hand reaches further than its arm · default `1`  
+grip_*| number| grip_<bone>: 1 shows its `with`, 0 its own art; by itself while something is stuck to it · default `by itself`  
+look| vec2| the point of the scene its head and eyes turn to, px  
+look_amount| number| 0..1 · default `1`  
+breathe| number| how much it breathes; 1 is calm · default `0`  
+blink| number| 1: it blinks now and then · default `0`  
+talk| number| 0..1, how much its mouth chatters · default `0`  
+mouth| number| 0..1, how open its mouth is; drive it with {"audio": ...} to follow a voice · default `0`  
+seed| number| other blinks and chatter · default `1`  
+  
+### toon (source)
+
+flat light on every path and shape under it: a base, a lit edge toward the light and a shaded edge away from it, right as shapes turn; the nearest one to a shape lights it
+
+kind| enum(direction | point)| light from far away, or from a point · default `direction`  
+---|---|---  
+angle| number| direction: where the light comes from, degrees (-90 above, 0 right) · default `-120`  
+light| vec2| point: where the light is, px · default `frame center`  
+reach| number| point: the lit edges fade out by this far from it, px; 0 = never · default `0`  
+flicker| number| 0..1, how much the lit edges waver · default `0`  
+mood| enum(day | morning | golden | dusk | fire | cave | night | flat)| how a color splits into base, lit and shade · default `day`  
+mood_b| enum(day | morning | golden | dusk | fire | cave | night | flat)| the mood `mood_mix` blends toward · default `day`  
+mood_mix| number| 0 = mood, 1 = mood_b; animate it to relight · default `0`  
+lit_width| number| width of lit edges px, in each shape's own space · default `6.5`  
+shade_width| number| width of shaded edges px · default `12`  
+lit| number| 0..1, strength of the lit edges · default `1`  
+shade| number| 0..1, strength of the shaded edges · default `1`  
+  
+### relight (source)
+
+everything under it fades toward a color, as a scene does at night; its darks and lights stay apart
+
+color| color| the color it fades toward · default `#1c2456`  
+---|---|---  
+amount| number| 0 = as it was, 1 = all that color; animate it · default `0.5`  
+  
+### light_pool
+
+light on the ground in flat bands, brightest in the middle
+
+center| vec2| its middle px · default `frame center`  
+---|---|---  
+radius| number| its outer edge px · default `400`  
+steps| number| bands, 1..16 · default `5`  
+squash| number| height over width: 1 a circle, less lies flatter on the ground · default `0.31`  
+color| color| the light's color; its alpha is the middle's strength · default `#ff9a4a`  
+flicker| number| 0..1, how much its size wavers · default `0`  
+  
+### cast_shadow (source)
+
+the flat shadow its source casts on the ground (the shadow alone: lay it under the source)
+
+foot| vec2| where the source stands px: the shadow starts there · default `[w/2, 0.8h]`  
+---|---|---  
+light| vec2| the light on screen px: the shadow falls away from it · default `[w/4, 0.6h]`  
+length| number| shadow length over the source's height · default `0.5`  
+color| color| shadow color, its alpha the strength · default `#1b0d2080`  
+  
+## Sky, weather, fire and water
+
+### sky
+
+a sky in smooth bands of color, by palette or your own colors, with a sun in flat steps; animate `mix` to turn day to night
+
+palette| enum(day | morning | dawn | predawn | sunset | dusk | night | deep_night | winter_night | winter_day | city_night | overcast | storm)| its colors · default `day`  
+---|---|---  
+palette_b| enum(day | morning | dawn | predawn | sunset | dusk | night | deep_night | winter_night | winter_day | city_night | overcast | storm)| the palette `mix` blends toward · default `palette`  
+mix| number| 0 = palette, 1 = palette_b · default `0`  
+colors| text| your own colors in place of `palette`, top to horizon: "#0c081e #6a3f5a #ffae68"  
+horizon| number| y where the last color sits px · default `0.62h`  
+sun| vec2| the sun's center px · default `[0.7w, 0.45h]`  
+sun_radius| number| the sun's size px; 0 = no sun · default `0`  
+sun_color| color| the sun · default `#fff8e2`  
+sun_glow| color| the light around it · default `#ffd292`  
+grain| number| 0..1, a faint mottle that hides banding · default `0.02`  
+  
+### clouds
+
+flat drawn clouds that drift, lit from above, in three rows
+
+top| number| y of the highest row px · default `0.06h`  
+---|---|---  
+bottom| number| y of the lowest row px · default `0.3h`  
+size| number| 1: about 250 px wide · default `1`  
+density| number| 0..1, how many · default `0.6`  
+speed| number| drift of the nearest row, px/s · default `12`  
+color| color| lit side · default `#fffaf2`  
+shade| color| underside · default `#d9cfe0`  
+opacity| number| 0..1 · default `0.95`  
+seed| number| another sky of clouds · default `1`  
+shade_width| number| how much of each is shade · default `1`  
+  
+### stars
+
+a still starry sky on nothing, to lay over a `sky`: three sizes, twinkling
+
+opacity| number| 0..1 · default `1`  
+---|---|---  
+density| number| 0..1, how many · default `1`  
+size| number| of each star · default `1`  
+twinkle| number| 0..1 · default `0.6`  
+turn| number| degrees turned about `pole`; animate it as the night passes · default `0`  
+pole| vec2| what they turn about px · default `[0.5w, -0.8h]`  
+horizon| number| y they fade toward px; 0 = none · default `0`  
+seed| number| another pattern · default `0`  
+  
+### moon
+
+a flat moon with a phase and two rings of light, on nothing
+
+center| vec2| px · default `[0.25w, 0.2h]`  
+---|---|---  
+radius| number| px · default `40`  
+phase| number| 0 full, 0.5 half, 1 new · default `0`  
+tilt| number| degrees its lit side is turned · default `-20`  
+color| color| moon color · default `#faecd0`  
+halo| number| 0..1, rings of light around it · default `1`  
+opacity| number| 0..1 · default `1`  
+  
+### milky_way
+
+the band of the milky way with dust lanes: adds light to the `sky` under it
+
+center| vec2| px · default `[0.62w, 0.12h]`  
+---|---|---  
+angle| number| degrees · default `31`  
+width| number| px · default `170`  
+strength| number| how bright · default `1`  
+color| color| faint parts · default `#463c78`  
+color_bright| color| bright parts · default `#aa96c8`  
+horizon| number| y it fades toward px; 0 = none · default `0`  
+turn| number| degrees turned about `pole`, as `stars` · default `0`  
+pole| vec2| what it turns about px · default `[0.5w, -0.8h]`  
+  
+### aurora
+
+curtains of northern lights in flat steps: adds light to the `sky` under it
+
+y| number| y of its lower edge px · default `0.35h`  
+---|---|---  
+height| number| px · default `170`  
+strength| number| how bright; animate it · default `1`  
+speed| number| how fast it moves · default `1`  
+color| color| low color · default `#6effbe`  
+color_mid| color| middle color · default `#3cd6c4`  
+color_top| color| high color · default `#8c64e2`  
+steps| number| flat levels; 0 = smooth · default `6`  
+seed| number| another pattern · default `0`  
+  
+### rain
+
+one depth of rain: streaks with fading tails. Use two or three nodes between the layers of a scene
+
+angle| number| degrees from straight down · default `12`  
+---|---|---  
+speed| number| px/s · default `1450`  
+density| number| 0..1 · default `0.5`  
+length| number| of a streak px · default `78`  
+thickness| number| of a streak px · default `2.1`  
+opacity| number| 0..1; animate it as rain starts and stops · default `0.42`  
+color| color| streak color · default `#c9e3f0`  
+spacing| number| px between columns of streaks · default `22`  
+seed| number| another pattern · default `0`  
+  
+### snowfall
+
+one depth of falling snow, already in the air
+
+size| number| largest flakes px · default `6`  
+---|---|---  
+speed| number| px/s · default `90`  
+density| number| 0..1 · default `0.5`  
+wind| number| px/s to the right · default `40`  
+sway| number| px each flake wanders · default `10`  
+color| color| flake color · default `#e6eeff`  
+opacity| number| 0..1 · default `0.9`  
+spacing| number| px between flakes · default `70`  
+softness| number| 0..1, of their edges · default `0.2`  
+seed| number| another pattern · default `0`  
+  
+### spindrift
+
+snow blown along the ground in streaks
+
+top| number| y where it begins px · default `0.65h`  
+---|---|---  
+bottom| number| y where it ends px · default `0.85h`  
+speed| number| px/s to the right · default `420`  
+color| color| snow color · default `#c8dcff`  
+opacity| number| 0..1 · default `0.5`  
+steps| number| flat levels; 0 = smooth · default `4`  
+seed| number| another pattern · default `0`  
+  
+### lightning
+
+forked bolts at given times, each with a weaker flicker after it, a glow and a flash
+
+at| number | number[]| when, s: one time or several · default `0`  
+---|---|---  
+start| vec2| where it starts px · default `[0.55w, 0]`  
+end| vec2| where it strikes px · default `[0.5w, 0.7h]`  
+forks| number| branches · default `4`  
+thickness| number| px at its start · default `8`  
+flash| number| 0..1, how much the whole frame lights up · default `0.35`  
+color| color| bolt color · default `#f4f7ff`  
+glow_color| color| color of its glow and the flash · default `#9fb6ff`  
+seed| number| another bolt · default `1`  
+  
+### mist
+
+a band of drifting mist in flat levels
+
+top| number| y where it begins px · default `0.5h`  
+---|---|---  
+bottom| number| y where it ends px · default `0.8h`  
+color| color| mist color · default `#9fb8c8`  
+opacity| number| 0..1 · default `0.25`  
+speed| number| drift · default `18`  
+steps| number| flat levels; 0 = smooth · default `3`  
+seed| number| another pattern · default `0`  
+  
+### frost
+
+ice that grows in from the edges of the frame, corners first
+
+amount| number| 0..1, how far it has grown; animate it · default `1`  
+---|---|---  
+reach| number| px it grows in · default `260`  
+color| color| ice color · default `#e4f0ff`  
+opacity| number| 0..1 · default `0.9`  
+seed| number| another pattern · default `0`  
+  
+### fire
+
+flat flames in four colors that stand on `position`, with light around them
+
+position| vec2| the foot of the flames px · default `[0.5w, 0.75h]`  
+---|---|---  
+height| number| how high they burn: 0.3 embers, 1.2 flaring; animate it · default `1`  
+size| number| 1: about 130 px wide and 250 px high · default `1`  
+seed| number| another pattern · default `0`  
+color| color| outer flame · default `#ed5429`  
+color_mid| color| middle · default `#ff9429`  
+color_inner| color| inner · default `#ffd64d`  
+color_core| color| core · default `#fffae0`  
+glow| number| light around it; 0 = none · default `1`  
+glow_color| color| color of that light · default `#ff7333`  
+lean| number| -1..1, wind · default `0`  
+  
+### torch
+
+one small flame: a torch, lamp or candle, with light around it
+
+position| vec2| the foot of the flame px · default `[0.5w, 0.6h]`  
+---|---|---  
+height| number| px · default `60`  
+sway| number| how much it flickers · default `1`  
+lean| number| -1..1, wind, or the way it is carried · default `0`  
+color| color| outer flame · default `#fa7329`  
+color_inner| color| inner · default `#ffc74d`  
+color_core| color| core · default `#fff7d9`  
+glow| number| light around it; 0 = none · default `1`  
+glow_color| color| color of that light · default `#ff7333`  
+seed| number| another pattern · default `0`  
+  
+### embers
+
+sparks that rise from a fire and die
+
+position| vec2| where they rise from px; as it moves they stay behind · default `[0.5w, 0.7h]`  
+---|---|---  
+rate| number| sparks per second · default `22`  
+size| number| of the sparks and how far they go · default `1`  
+lean| number| degrees from straight up · default `0`  
+color| color| at birth · default `#fff1b0`  
+color_end| color| at death · default `#ff5a24`  
+seed| number| another pattern · default `4`  
+  
+### smoke
+
+flat puffs that rise from `position`, spread and fade
+
+position| vec2| where it rises from px · default `[0.5w, 0.7h]`  
+---|---|---  
+size| number| of the puffs and how far they go · default `1`  
+lean| number| px to the side by the time they fade · default `150`  
+rise| number| px up by the time they fade · default `430`  
+color| color| smoke color · default `#78578c`  
+opacity| number| 0..1 · default `0.16`  
+warm| number| 0..1, lit from below near its foot · default `0`  
+warm_color| color| color of that light · default `#ffb06e`  
+speed| number| how fast it rises · default `1`  
+seed| number| another pattern · default `0`  
+puffs| number| 1..24 · default `9`  
+  
+### steam
+
+light puffs over a pot, a bath or breath on a window
+
+position| vec2| where it rises from px · default `[0.5w, 0.6h]`  
+---|---|---  
+size| number| of the puffs and how far they go · default `0.5`  
+lean| number| px to the side by the time they fade · default `40`  
+rise| number| px up by the time they fade · default `300`  
+color| color| steam color · default `#fff6ea`  
+opacity| number| 0..1 · default `0.3`  
+warm| number| 0..1, lit from below near its foot · default `0`  
+warm_color| color| color of that light · default `#ffd9a0`  
+speed| number| how fast it rises · default `1.3`  
+seed| number| another pattern · default `0`  
+puffs| number| 1..24 · default `7`  
+  
+### breath
+
+steam from a mouth or muzzle in the cold
+
+position| vec2| the mouth px; as it moves the puffs stay behind · default `[0.5w, 0.4h]`  
+---|---|---  
+direction| number| degrees (-90 = up) · default `-20`  
+rate| number| puffs per second; animate it to breathe · default `7`  
+size| number| of the puffs · default `1`  
+color| color| steam color · default `#dfe8ff`  
+opacity| number| 0..1 · default `0.44`  
+seed| number| another pattern · default `3`  
+  
+### water
+
+a flat drawn water surface from `horizon` down: marks of light and dark that flow, larger toward the viewer. Mask it, or use it as a path's `fill`
+
+horizon| number| y of its far edge px · default `0.5h`  
+---|---|---  
+color| color| far color · default `#7fb6c8`  
+color_near| color| near color · default `#2c6a8c`  
+light| color| light marks · default `#e8f6f4`  
+dark| color| dark marks · default `#1d4a6b`  
+chop| number| how rough; 0 = calm · default `1`  
+flow| number| px/s to the left, for a river · default `30`  
+view| number| px below the horizon where marks are a tenth of their size near the viewer; more looks down on it · default `60`  
+sparkle| number| 0..1, strength of the light marks · default `0.85`  
+seed| number| another pattern · default `0`  
+sun_x| number| x of the sun or moon whose path lies on it px · default `0`  
+sun_width| number| how wide that path is px; 0 = none · default `0`  
+  
+### ripples
+
+rings that spread on a water surface (mask it to the water's shape, or use it as a path's `fill`)
+
+spacing| number| px between drops · default `60`  
+---|---|---  
+squash| number| height over width of the rings · default `0.3`  
+radius| number| of a ring at its largest px · default `26`  
+rate| number| rings per second at each place · default `1.2`  
+thickness| number| px · default `2`  
+color| color| ring color · default `#d8eef6`  
+opacity| number| 0..1 · default `0.55`  
+seed| number| another pattern · default `0`  
+  
+### splashes
+
+droplets that jump off a line where rain lands
+
+start| vec2| one end of the line px · default `[0, 0.8h]`  
+---|---|---  
+end| vec2| the other end px · default `[w, 0.8h]`  
+depth| number| px the line is thick · default `6`  
+rate| number| droplets per second · default `260`  
+height| number| how high they jump · default `1`  
+size| number| px · default `3.2`  
+color| color| droplet color · default `#d6ecf5`  
+seed| number| another pattern · default `1`  
+  
+### drip_curtain
+
+water that pours off an edge (a cave's lip, a roof) and splashes on the ground
+
+d| text| SVG path data of the edge  
+---|---|---  
+ground| number| y where it lands px · default `0.8h`  
+rate| number| drops per second for each px of the edge · default `1.6`  
+size| number| px · default `4.2`  
+color| color| drop color · default `#cfe6f2`  
+seed| number| another pattern · default `3`  
   
 ## Looks
 

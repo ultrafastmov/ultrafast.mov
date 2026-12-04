@@ -10,7 +10,7 @@ Integrations
 
 Coding agents, any MCP client, Python and TypeScript, an HTTP API and Docker, all on your own GPU today. The ChatGPT app and the Claude connector come with ultrafast Cloud.
 
-  * [**MCP server**`uf mcp`local · 20 tools _Available_](<https://ultrafast.mov/docs/mcp/>)
+  * [**MCP server**`uf mcp`local · 21 tools _Available_](<https://ultrafast.mov/docs/mcp/>)
   * [**Coding agents** Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI _Available_](<https://ultrafast.mov/integrations/#coding-agents>)
   * [**Skill and plugin**`npx skills add``ultrafastmov/ultrafast` _Available_](<https://ultrafast.mov/integrations/#coding-agents>)
   * [**Remote MCP**`uf serve`/mcp on your server, one key _Available_](<https://ultrafast.mov/integrations/#remote-mcp>)
@@ -25,7 +25,7 @@ Coding agents
 
 ## Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI.
 
-Run `uf mcp` on your machine and the agent gets 20 tools: it writes the document, looks at frames and contact sheets, fixes what `review` finds and exports. The [MCP server page](<https://ultrafast.mov/mcp/>) shows that loop on a real film.
+Run `uf mcp` on your machine and the agent gets 21 tools: it writes the document, looks at frames and contact sheets, fixes what `review` finds and exports. The [MCP server page](<https://ultrafast.mov/mcp/>) shows that loop on a real film.
 
 ### Claude Code, with the plugin
 
@@ -76,7 +76,7 @@ agy plugin install https://github.com/ultrafastmov/ultrafast
 }
 ``` 
 
-Each agent also gets the ultrafast skill: `npx skills add ultrafastmov/ultrafast`. The Claude Code and Antigravity CLI plugins bring the skill and the server together. Since June 2026 Gemini CLI takes only paid Gemini API keys, Vertex AI and Code Assist Standard or Enterprise; personal Google accounts use Antigravity CLI. Recorded sessions from prompt to MP4: [Claude Code](<https://ultrafast.mov/guides/claude-code/>), [Codex](<https://ultrafast.mov/guides/codex/>) and [Antigravity CLI](<https://ultrafast.mov/guides/antigravity/>).
+Each agent also gets the ultrafast skill: `npx skills add ultrafastmov/ultrafast`. Clients that load skills from MCP servers get it from `uf mcp` itself. The Claude Code and Antigravity CLI plugins bring the skill and the server together. Since June 2026 Gemini CLI takes only paid Gemini API keys, Vertex AI and Code Assist Standard or Enterprise; personal Google accounts use Antigravity CLI. Recorded sessions from prompt to MP4: [Claude Code](<https://ultrafast.mov/guides/claude-code/>), [Codex](<https://ultrafast.mov/guides/codex/>) and [Antigravity CLI](<https://ultrafast.mov/guides/antigravity/>).
 
 Remote MCP
 
@@ -91,7 +91,7 @@ A hosted server with OAuth sign-in comes with [ultrafast Cloud](<https://ultrafa
 ```
 claude mcp add --transport http ultrafast \
   http://localhost:8080/mcp \
-  --header "Authorization: Bearer $ULTRAFAST_API_KEY"
+  --header 'Authorization: Bearer ${ULTRAFAST_API_KEY}'
 ``` 
 
 ```
@@ -194,7 +194,7 @@ CLI and live player
 
 ## And a shell.
 
-`uf live film.json` plays a document while you or an agent edit it; parameter edits show on the next frame.
+`uf live film.json` plays a document while you or an agent edit it; edits to params and timing show on the next frame.
 
 [CLI reference](<https://ultrafast.mov/docs/cli/>)
 

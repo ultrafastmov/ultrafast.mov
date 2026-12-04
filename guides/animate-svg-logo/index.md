@@ -209,20 +209,20 @@ The output format follows the file name, and flags set the codec, size and trans
 jq '.output = "placed"' reveal.json > reveal-alpha.json
 ``` 
 
-Times are wall clock from the command to the file, warm, on one RTX 5090 workstation with the published 0.2.1 binary, three runs each. Every file is the 3.5 s reveal.
+Times are wall clock from the command to the file, warm, on one RTX 5090 workstation with the published 0.2.1 binary, three runs each. File sizes are from the published 0.3.0. Every file is the 3.5 s reveal.
 
 Output| Command| Time| File  
 ---|---|---|---  
-MP4, H.264, 1920×1080| `uf export reveal.json reveal.mp4`| 0.62–0.64 s| 261 KB  
-MP4, 4K (3840×2160)| `uf export reveal.json reveal-4k.mp4 --size 4k`| 1.0 s| 600 KB  
+MP4, H.264, 1920×1080| `uf export reveal.json reveal.mp4`| 0.62–0.64 s| 293 KB  
+MP4, 4K (3840×2160)| `uf export reveal.json reveal-4k.mp4 --size 4k`| 1.0 s| 614 KB  
 ProRes 4444 with alpha| `uf export reveal-alpha.json reveal.mov --codec prores --alpha`| 1.36–1.39 s| 21 MB  
-WebM (VP9) with alpha| `uf export reveal-alpha.json reveal.webm --alpha`| 2.1 s| 273 KB  
-GIF, 960×540| `uf export reveal.json reveal.gif --size 960x540`| 1.0 s| 918 KB  
+WebM (VP9) with alpha| `uf export reveal-alpha.json reveal.webm --alpha`| 2.1 s| 270 KB  
+GIF, 960×540| `uf export reveal.json reveal.gif --size 960x540`| 1.0 s| 929 KB  
   
   * H.264 is encoded on the GPU straight from the rendered frames. ProRes, VP9 and GIF are encoded on the CPU, which is why they take longer.
   * The transparent files are really transparent: the ProRes is 4444 with 12-bit alpha (`yuva444p12le`), and the WebM carries VP9's alpha channel. In a frame decoded from each at 3 s, near the end of the reveal, over 91 % of the pixels are fully transparent. The ProRes drops into Premiere Pro, Final Cut Pro, DaVinci Resolve or After Effects as a logo layer over footage, and the WebM plays over a web page in Chrome and Firefox.
   * 4K is drawn at 3840×2160 from the vector paths, not scaled up from the 1080p frames.
-  * A GIF for a README or an email is better small: `--size 960x540` keeps it to 918 KB.
+  * A GIF for a README or an email is better small: `--size 960x540` keeps it to 929 KB.
   * `--fps 60` renders more frames for smoother motion, and `--from` and `--to` export part of the timeline. The full list is in the [CLI reference](<https://ultrafast.mov/docs/cli/>).
 
 ## Prepare the SVG
@@ -289,4 +289,4 @@ No. It reads an SVG as a still image and doesn't play SMIL or CSS animation. A t
 
 Why is the text in my SVG missing?
 
-SVG text is drawn only when its font is installed on the machine that renders it. In ultrafast 0.2.1 a font that isn't installed draws nothing, with no warning. Convert the text to outlines in Figma, Illustrator or Inkscape before exporting the SVG.
+Before 0.2.2, SVG text was drawn only when its font was installed on the machine that rendered it, and a font that wasn't drew nothing, with no warning. Since 0.2.2 it is set in the fonts the `text` op finds: installed ones, ultrafast's own, and Google Fonts, fetched the first time. A font none of them has is replaced, with a warning that names the face used. For the exact letterforms, convert the text to outlines in Figma, Illustrator or Inkscape before exporting the SVG.

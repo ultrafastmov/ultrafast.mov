@@ -94,15 +94,15 @@ From pressing Enter to a finished file took 0.51 s warm, of which 0.15 s was the
 
 ## Every format from the same document
 
-The output format follows the file name; flags set the codec, size and transparency. Times are wall clock from the command to the file, warm, on one RTX 5090 workstation with the published 0.2.1 binary. The first four rows export `logo.json` from above (5.967 s). The rest export `logo2.json`, the same document pointed at `lottie-logo-2.json` (12.6 s), whose background is transparent.
+The output format follows the file name; flags set the codec, size and transparency. Times are wall clock from the command to the file, warm, on one RTX 5090 workstation with the published 0.2.1 binary; the H.264 file sizes are from the published 0.3.0, whose H.264 encoding changed. The first four rows export `logo.json` from above (5.967 s). The rest export `logo2.json`, the same document pointed at `lottie-logo-2.json` (12.6 s), whose background is transparent.
 
 Output| Command| Time| File  
 ---|---|---|---  
-MP4, H.264, 1080×1920| `uf export logo.json logo.mp4`| 0.51–0.54 s| 118 KB  
+MP4, H.264, 1080×1920| `uf export logo.json logo.mp4`| 0.51–0.54 s| 101 KB  
 MP4, HEVC| `uf export logo.json logo.mp4 --codec hevc`| 0.48–0.51 s| 88 KB  
-MP4, 4K (2160×3840)| `uf export logo.json logo-4k.mp4 --size 4k`| 0.9 s| 255 KB  
+MP4, 4K (2160×3840)| `uf export logo.json logo-4k.mp4 --size 4k`| 0.9 s| 219 KB  
 GIF, 540×960| `uf export logo.json logo.gif --size 540x960`| 1.3 s| 104 KB  
-MP4, H.264, 12.6 s| `uf export logo2.json logo2.mp4`| 0.61–0.69 s| 1.5 MB  
+MP4, H.264, 12.6 s| `uf export logo2.json logo2.mp4`| 0.61–0.69 s| 1.2 MB  
 ProRes 4444 with alpha| `uf export logo2.json logo2.mov --codec prores --alpha`| 3.3–3.4 s| 124 MB  
 WebM (VP9) with alpha| `uf export logo2.json logo2.webm --alpha`| 6.1 s| 1.4 MB  
 PNG frames with alpha| `uf export logo2.json 'frames/{frame:05}.png' --alpha`| 1.5 s| 378 files  
@@ -188,7 +188,7 @@ A `lottie` node is a layer like any other. Give it a `position`, `scale` or `opa
 "o1": { "op": "over", "inputs": { "fg": "p1", "bg": "bg" } }
 ``` 
 
-[Captions](<https://ultrafast.mov/guides/animated-captions/>), music, a voiceover, grain and the rest of the engine's 70 ops work around it in the same render. The document format is in [The document](<https://ultrafast.mov/docs/documents/>).
+[Captions](<https://ultrafast.mov/guides/animated-captions/>), music, a voiceover, grain and the rest of the engine's 105 ops work around it in the same render. The document format is in [The document](<https://ultrafast.mov/docs/documents/>).
 
 ## How close it is to lottie-web
 

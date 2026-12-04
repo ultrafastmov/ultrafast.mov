@@ -1,6 +1,6 @@
 # Video MCP server for agents · Shot on the GPU · ultrafast
 
-> A video MCP server for Claude Code, Cursor and any MCP client: 20 tools to write, look at, review and export video, rendered on your GPU. Open source.
+> A video MCP server for Claude Code, Cursor and any MCP client: 21 tools to write, look at, review and export video, rendered on your GPU. Open source.
 
 URL: https://ultrafast.mov/mcp/
 
@@ -8,16 +8,16 @@ URL: https://ultrafast.mov/mcp/
 
 Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU. Open source.
 
-The ultrafast MCP server gives your agent 20 tools to write a video, look at its frames, review them and export the file, on your own GPU.
+The ultrafast MCP server gives your agent 21 tools to write a video, look at its frames, review them and export the file, on your own GPU.
 
 `curl -fsSL https://ultrafast.mov/install.sh | sh` Set up your client
 
 macOS on Apple silicon and Linux x86_64. Every parameter is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>).
 
-ultrafast MCP server, v0.2.3
+ultrafast MCP server, v0.3.0
 
 tools over stdio, uf mcp
-    20
+    21
 tools over HTTP, /mcp
     16
 frames and sheets
@@ -62,25 +62,26 @@ Frames and contact sheets come back as images. The review comes back as findings
 
 The pottery teaser from the [examples](<https://ultrafast.mov/examples/>): its first draft and its second, at the same four moments. The review read all 300 frames in 4.7 s. These sheets and reviews came from the CLI (`uf sheet`, `uf review --safe social`), which runs the same code as the tools. The second version's document is [clay-v1.json](<https://ultrafast.mov/examples/clay-v1.json>).
 
-## 20 tools, in six groups.
+## 21 tools, in six groups.
 
-As `uf mcp` lists them in v0.2.3. The remote server has the 16 that don't read or write files on your machine.
+As `uf mcp` lists them in v0.3.0. The remote server has the 16 that don't read or write files on your machine.
 
 ### Write
 
-  * `ultrafast_ops`: the op vocabulary, with every port, param, type and default.
-  * `ultrafast_new`: a template to start from: vertical, title, square, promo, explainer or product.
+  * `ultrafast_ops`: every op on one line, then the params, types and defaults of the ones the agent uses.
+  * `ultrafast_new`: a template to start from: vertical, title, square, promo, explainer, product or illustrated.
   * `ultrafast_edit`: an edit batch applied to the document, atomically.
 
 ### Look
 
-  * `ultrafast_frame`: one exact frame, as an image.
+  * `ultrafast_frame`: one exact frame, as an image, the way the export shows it.
+  * `ultrafast_look`: checks the film and shows it in one call: a frame of every shot on labelled sheets, chosen moments, a movement frame by frame, or only what changed since the last look.
   * `ultrafast_sheet`: a labelled contact sheet of frames, as one image.
   * `ultrafast_inspect`: what is on screen at a time, with each element's node, bounds and words.
 
 ### Check and review
 
-  * `ultrafast_check`: problems before rendering: unknown ops, misspelled params, broken shaders, missing files or fonts.
+  * `ultrafast_check`: problems before rendering: unknown ops, misspelled params, keys a node or its timing doesn't take, broken shaders, missing files or fonts.
   * `ultrafast_review`: renders the film and reports what a viewer would trip over, with the node and a fix.
 
 ### Render and export
@@ -178,7 +179,7 @@ Tested with Gemini CLI 0.70: connected over stdio, and over HTTP with `httpUrl` 
 ```
 uf serve    # on the machine with the GPU; prints an API key on first start
 claude mcp add --transport http ultrafast http://localhost:8080/mcp \
-  --header "Authorization: Bearer $ULTRAFAST_API_KEY"
+  --header 'Authorization: Bearer ${ULTRAFAST_API_KEY}'
 ``` 
 
 16 tools over Streamable HTTP, with the server's API key as a bearer token. Documents travel inline; exports come back as download links. Tested with Claude Code over HTTP, and with MCP Inspector, which called all 16 tools.
@@ -188,11 +189,11 @@ claude mcp add --transport http ultrafast http://localhost:8080/mcp \
 ```
 io.github.ultrafastmov/ultrafast
 
-ultrafast-0.2.3-macos-arm64.mcpb
-ultrafast-0.2.3-linux-x86_64.mcpb
+ultrafast-0.3.0-macos-arm64.mcpb
+ultrafast-0.3.0-linux-x86_64.mcpb
 ``` 
 
-The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.2.3 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.2.3>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.3/ultrafast-0.2.3-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.2.3/ultrafast-0.2.3-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
+The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.3.0 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.3.0>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.3.0/ultrafast-0.3.0-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.3.0/ultrafast-0.3.0-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
 
 The server is also listed on [Glama](<https://glama.ai/mcp/servers/ultrafastmov/ultrafast>) and [mcpservers.org](<https://mcpservers.org/servers/ultrafastmov/ultrafast>).
 
@@ -244,7 +245,7 @@ Yes. With ultrafast connected, Claude Code writes the video as a document, looks
 
 Which MCP clients does it work with?
 
-Any client that starts a local server over stdio or connects over Streamable HTTP. Tested: Claude Code used it over stdio and HTTP, Codex made a video from a one-line request, Cursor CLI and Antigravity CLI listed all 20 tools, and Gemini CLI connected over stdio and HTTP. The config for Claude Desktop is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>); it hasn't been tested yet.
+Any client that starts a local server over stdio or connects over Streamable HTTP. Tested: Claude Code used it over stdio and HTTP, Codex and Antigravity CLI each made a video from a one-line request, Cursor CLI listed all 20 tools, and Gemini CLI connected over stdio and HTTP. The config for Claude Desktop is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>); it hasn't been tested yet.
 
 Can it edit videos I already have?
 

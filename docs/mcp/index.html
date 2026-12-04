@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCP server · 20 tools · ultrafast docs</title>
+<title>MCP server · 21 tools · ultrafast docs</title>
 <meta name="description" content="ultrafast as MCP tools for Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI and any MCP client: local over stdio with uf mcp, or remote over Streamable HTTP from your own uf serve with an API key.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://ultrafast.mov/docs/mcp/">
-<link rel="alternate" type="text/markdown" href="/docs/mcp/index.md" title="MCP server · 20 tools · ultrafast docs (Markdown)">
+<link rel="alternate" type="text/markdown" href="/docs/mcp/index.md" title="MCP server · 21 tools · ultrafast docs (Markdown)">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="ultrafast blog"><meta name="theme-color" content="#f4eee1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
 <link rel="preload" href="/fonts/InstrumentSans-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/CourierPrime-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=c898dbcc">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ultrafast.mov/#org","name":"ultrafast","url":"https://ultrafast.mov/","logo":"https://ultrafast.mov/img/mark-512.png","sameAs":["https://github.com/ultrafastmov","https://www.reddit.com/user/ultrafastmov/","https://news.ycombinator.com/user?id=ultrafastmov","https://github.com/ultrafastmov/ultrafast","https://crates.io/crates/ultrafast","https://pypi.org/project/ultrafastmov/","https://www.npmjs.com/package/ultrafastmov"]},{"@type":"WebSite","@id":"https://ultrafast.mov/#site","name":"ultrafast","url":"https://ultrafast.mov/","description":"ultrafast is an open-source GPU video engine for agents. Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU at hundreds of frames a second, with no browser in the loop. Your agent checks and reviews every frame before it exports.","publisher":{"@id":"https://ultrafast.mov/#org"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ultrafast","item":"https://ultrafast.mov/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://ultrafast.mov/docs/"},{"@type":"ListItem","position":3,"name":"MCP server","item":"https://ultrafast.mov/docs/mcp/"}]},{"@type":"TechArticle","@id":"https://ultrafast.mov/docs/mcp/#article","headline":"MCP server","description":"ultrafast as MCP tools for Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI and any MCP client: local over stdio with uf mcp, or remote over Streamable HTTP from your own uf serve with an API key.","url":"https://ultrafast.mov/docs/mcp/","mainEntityOfPage":"https://ultrafast.mov/docs/mcp/","image":"https://ultrafast.mov/og/docs-mcp.jpg","datePublished":"2026-11-21T21:10:04+00:00","dateModified":"2026-11-25T20:00:36+00:00","inLanguage":"en","author":{"@id":"https://ultrafast.mov/#org"},"publisher":{"@id":"https://ultrafast.mov/#org"},"about":{"@id":"https://ultrafast.mov/#app"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ultrafast.mov/#org","name":"ultrafast","url":"https://ultrafast.mov/","logo":"https://ultrafast.mov/img/mark-512.png","sameAs":["https://github.com/ultrafastmov","https://www.reddit.com/user/ultrafastmov/","https://news.ycombinator.com/user?id=ultrafastmov","https://github.com/ultrafastmov/ultrafast","https://crates.io/crates/ultrafast","https://pypi.org/project/ultrafastmov/","https://www.npmjs.com/package/ultrafastmov"]},{"@type":"WebSite","@id":"https://ultrafast.mov/#site","name":"ultrafast","url":"https://ultrafast.mov/","description":"ultrafast is an open-source GPU video engine for agents. Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU at hundreds of frames a second, with no browser in the loop. Your agent checks and reviews every frame before it exports.","publisher":{"@id":"https://ultrafast.mov/#org"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ultrafast","item":"https://ultrafast.mov/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://ultrafast.mov/docs/"},{"@type":"ListItem","position":3,"name":"MCP server","item":"https://ultrafast.mov/docs/mcp/"}]},{"@type":"TechArticle","@id":"https://ultrafast.mov/docs/mcp/#article","headline":"MCP server","description":"ultrafast as MCP tools for Claude Code, Codex, Cursor, Antigravity CLI, Gemini CLI and any MCP client: local over stdio with uf mcp, or remote over Streamable HTTP from your own uf serve with an API key.","url":"https://ultrafast.mov/docs/mcp/","mainEntityOfPage":"https://ultrafast.mov/docs/mcp/","image":"https://ultrafast.mov/og/docs-mcp.jpg","datePublished":"2026-11-21T21:10:04+00:00","dateModified":"2026-12-04T22:58:06+00:00","inLanguage":"en","author":{"@id":"https://ultrafast.mov/#org"},"publisher":{"@id":"https://ultrafast.mov/#org"},"about":{"@id":"https://ultrafast.mov/#app"}}]}</script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -87,7 +87,7 @@
 
     <p class="eyebrow"><i style="--c:var(--blue)"></i>Docs</p>
     <h1 class="pr h1" data-plates="blue black"><span class="ln">MCP server</span></h1>
-    <p class="lede">20 tools that let an agent write a video, look at it, fix it and export it, without a shell.</p>
+    <p class="lede">21 tools that let an agent write a video, look at it, fix it and export it, without a shell.</p>
   </div>
 </section>
 <section class="band stock-thermal" style="padding-top:72px">
@@ -121,21 +121,22 @@ agy<span class="w"> </span>plugin<span class="w"> </span>install<span class="w">
 <span class="w">    </span><span class="nt">&quot;ultrafast&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;uf&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;mcp&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div><p>Since June 2026 Gemini CLI takes only paid Gemini API keys, Vertex AI and Code Assist Standard or Enterprise; personal Google accounts use Antigravity CLI.</p>
-<p>Documents stay plain JSON files. The server keeps a renderer per document, so repeated frames are fast, and reloads a file when it changes, whether the agent edits it with <code>ultrafast_edit</code> or writes it directly.</p>
+<p>Documents stay plain JSON files. The server keeps a renderer per document, so repeated frames are fast, and reloads a file when it changes, whether the agent edits it with <code>ultrafast_edit</code> or writes it directly. Paths in tool calls are absolute, or relative to the project folder, which the server asks the client for (MCP roots; Claude Code and Antigravity CLI answer), and results name files by their absolute path. Without roots, paths resolve against the folder the server runs in, unless that is a plugin's own folder: then the call fails and asks for an absolute path.</p>
 
 <h2 id="remote">Remote, over HTTP</h2>
 <p><code>ultrafast serve</code> answers MCP over Streamable HTTP at <code>/mcp</code>, with its API key as a bearer token, for agent frameworks and any client that can't run a local process. It serves the 16 tools that need no local files; they take the document and asset ids instead of file paths; frames and sheets come back as images and exports as download links.</p>
 <div class="code"><div class="cbar"><span>Claude Code, your server</span><button class="copy" type="button">copy</button></div><pre><code class="hl">claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>http<span class="w"> </span>ultrafast<span class="w"> </span>http://localhost:8080/mcp<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--header<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$ULTRAFAST_API_KEY</span><span class="s2">&quot;</span></code></pre></div><p>A hosted server with OAuth sign-in, for the ChatGPT app and the Claude connector, comes with <a href="/cloud/">ultrafast Cloud</a>.</p>
+<span class="w">  </span>--header<span class="w"> </span><span class="s1">&#39;Authorization: Bearer ${ULTRAFAST_API_KEY}&#39;</span></code></pre></div><p>A hosted server with OAuth sign-in, for the ChatGPT app and the Claude connector, comes with <a href="/cloud/">ultrafast Cloud</a>.</p>
 
 <h2 id="tools">The tools</h2>
 <div class="tablewrap"><table class="tbl">
 <thead><tr><th scope="col">tool</th><th scope="col">does</th></tr></thead>
 <tbody>
-<tr><td><code>ultrafast_ops</code></td><td>The op vocabulary: ports, params, types, defaults, docs.</td></tr>
-<tr><td><code>ultrafast_new</code></td><td>Write a template (<code>vertical</code>, <code>title</code>, <code>square</code>, <code>promo</code>, <code>explainer</code>, <code>product</code>) to a path.</td></tr>
+<tr><td><code>ultrafast_ops</code></td><td>Every op on one line, or the params, types, defaults and docs of named ops.</td></tr>
+<tr><td><code>ultrafast_new</code></td><td>Write a template (<code>vertical</code>, <code>title</code>, <code>square</code>, <code>promo</code>, <code>explainer</code>, <code>product</code>, <code>illustrated</code>) to a path.</td></tr>
 <tr><td><code>ultrafast_check</code></td><td>Problems in a document, static and render-time.</td></tr>
-<tr><td><code>ultrafast_frame</code></td><td>One exact frame, returned as an image.</td></tr>
+<tr><td><code>ultrafast_frame</code></td><td>One exact frame, returned as an image as the export shows it: black where nothing is drawn. <code>alpha: true</code> shows what is see-through as a grey checkerboard.</td></tr>
+<tr><td><code>ultrafast_look</code></td><td>Check the film and see it in one call: a frame of every shot on labelled sheets, a shot from start to end, moments, a movement frame by frame, a part of the frame close up, or with <code>changed</code> only what looks different since the last look, before and after. Local only.</td></tr>
 <tr><td><code>ultrafast_sheet</code></td><td>A labelled contact sheet of frames, returned as an image.</td></tr>
 <tr><td><code>ultrafast_review</code></td><td>Renders the film and reports unreadable, too-brief, clipped, overlapping or tiny text, unsafe areas and seizure-risk flashing.</td></tr>
 <tr><td><code>ultrafast_inspect</code></td><td>What is on screen at a time: each element's node, bounds and words.</td></tr>
@@ -164,6 +165,7 @@ agy<span class="w"> </span>plugin<span class="w"> </span>install<span class="w">
 </ol>
 <p>The <a href="/mcp/">MCP server overview</a> shows this loop on a real film, with the clients tested and how it differs from other video MCP servers.</p>
 <p>The ultrafast skill teaches agents the document and this loop: <code class="nw">npx skills add ultrafastmov/ultrafast</code>. In Claude Code, the plugin brings the skill and <code>uf mcp</code> together: <code class="nw">claude plugin marketplace add ultrafastmov/ultrafast</code>, then <code class="nw">claude plugin install ultrafast@ultrafast</code>.</p>
+<p>Since 0.3.0 the server also serves the skill: clients that load skills from MCP servers (fast-agent, and Claude Code as its rollout reaches accounts) get it from <code>uf mcp</code> or a remote server with nothing to add, and every other client can read it as the resource <code>skill://ultrafast/SKILL.md</code>. <code>ULTRAFAST_MCP_SKILL=0</code> in the server's <code>env</code> turns it off; the plugins set that, since they ship the skill themselves.</p>
 <p>Agents that read docs can start from <a href="/llms.txt">llms.txt</a>; every page here is also available as Markdown at <code>index.md</code>.</p>
     </article>
   </div>

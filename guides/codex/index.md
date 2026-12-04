@@ -96,7 +96,7 @@ Without that line, `codex exec` can't ask anyone, so it refuses. A run of the sa
 MCP tool call requires approval, but approval policy is never
 ``` 
 
-Codex then changed the document with Python, and when the export was refused it drew the text with FFmpeg instead. It said so in its summary, but that video wasn't made by ultrafast and was never reviewed. Add the line, or approve the calls yourself in an interactive session.
+Codex then changed the document with Python, and when the export was refused it drew the text with FFmpeg instead. It said so in its summary, but that video wasn't made by ultrafast and was never reviewed. Add the line, or approve the calls yourself in an interactive session. From 0.3.0 the skill says a refused tool call ends the job: the agent says which one was refused and why, and stops instead of making the video another way.
 
 ## The prompt
 
@@ -144,7 +144,7 @@ Codex's note: "the review caught long opacity ramps that made several captions f
 
 Codex never called `ultrafast_edit`. It changed the document with short Python scripts that load the JSON, set a few values and save it. Either works: the document is a plain file, and every tool reads it again on the next call.
 
-![Contact sheet of nine frames of the first draft from 0.67 to 11.33 seconds: the large word gullwing and 2.0 is out are drawn on top of the feature list and its headline in every frame.](https://ultrafast.mov/img/guides/codex-sheet-1.webp) The first contact sheet Codex looked at. The review didn't flag the overlapping text in this draft or the next (a gap in `uf review` 0.2.1, now reported); the sheet showed it, and Codex fixed it. ![Contact sheet of the final draft, nine frames from 0.67 to 11.33 seconds: gullwing and 2.0 is out, then the feature list building line by line beside a green rule, then the closing card.](https://ultrafast.mov/img/guides/codex-sheet-2.webp) The last sheet before the export: one thing on screen at a time.
+![Contact sheet of nine frames of the first draft from 0.67 to 11.33 seconds: the large word gullwing and 2.0 is out are drawn on top of the feature list and its headline in every frame.](https://ultrafast.mov/img/guides/codex-sheet-1.webp) The first contact sheet Codex looked at. The review didn't flag the overlapping text in this draft or the next, a gap in `uf review` from 0.2.1 to 0.2.3. From 0.3.0 it reports three overlaps in this draft and four in the next. The sheet showed it, and Codex fixed it. ![Contact sheet of the final draft, nine frames from 0.67 to 11.33 seconds: gullwing and 2.0 is out, then the feature list building line by line beside a green rule, then the closing card.](https://ultrafast.mov/img/guides/codex-sheet-2.webp) The last sheet before the export: one thing on screen at a time.
 
 ## Changing it by asking
 
@@ -178,7 +178,7 @@ Codex CLI 0.169 with its default model, GPT-6-Luna, and ultrafast 0.2.1; every e
 ## If it doesn't work
 
   * **`MCP tool call requires approval, but approval policy is never`** : add `default_tools_approval_mode = "approve"` to the server's entry (above), or run Codex interactively and approve the calls.
-  * **Exports take seconds instead of a fraction of one** , or `uf` prints `NVENC unavailable (cuInit: CUDA error 100)`: Codex ran `uf` as a shell command inside its sandbox. On Linux the sandbox hides the GPU, so `uf info` reports `llvmpipe`, a Vulkan driver that draws on the CPU. The vertical template took 4.44 s to export that way and 0.16 s on the GPU. Codex starts MCP servers outside the sandbox, so the ultrafast tools render on the GPU: ask Codex to use them instead of the `uf` command.
+  * **Exports take seconds instead of a fraction of one** , or `uf` prints `NVENC unavailable (cuInit: CUDA error 100)`: Codex ran `uf` as a shell command inside its sandbox. On Linux the sandbox hides the GPU, so `uf info` reports `llvmpipe`, a Vulkan driver that draws on the CPU, and from 0.3.0 it says so on stderr: `ultrafast: rendering on llvmpipe (...), a driver that runs on the CPU, so renders take many times longer`. The vertical template took 4.44 s to export that way and 0.16 s on the GPU. Codex starts MCP servers outside the sandbox, so the ultrafast tools render on the GPU: ask Codex to use them instead of the `uf` command. From 0.3.0 the skill tells it to, even with a shell at hand.
   * **Codex doesn't use the skill.** `npx skills add ultrafastmov/ultrafast -a codex` puts it in `.agents/skills/ultrafast` in the folder you run it from. Start Codex in that folder, or name it in the prompt: "use the ultrafast skill".
   * **Which GPU will it use?** `uf info` names the GPU it will render on. ultrafast needs one: Apple silicon on a Mac, or a Vulkan GPU on Linux.
   * **Fonts.** The session used JetBrains Mono by name. Fonts named in a document may be downloaded by name the first time they're used, so the first render with a new font needs a network connection.
@@ -209,8 +209,8 @@ In this session, 10,390 output tokens for the first 12-second video (4,275 of th
 
 Does Codex see the video it makes?
 
-It sees frames. `ultrafast_sheet` returns several frames on one image, and Codex looks at it. In this session the contact sheet showed text drawn over other text that the review had missed, and Codex fixed the timing before exporting. `ultrafast_review` reads every frame for clipped, low-contrast, too-small or too-brief text.
+It sees frames. `ultrafast_sheet` returns several frames on one image, and Codex looks at it. In this session the contact sheet showed text drawn over other text that the review, in ultrafast 0.2.1, had missed, and Codex fixed the timing before exporting. `ultrafast_review` reads every frame for clipped, low-contrast, too-small or too-brief text, and from 0.3.0 it reports text drawn over other text too.
 
 Why is uf slow when Codex runs it?
 
-On Linux, Codex's sandbox hides the GPU from shell commands, so `uf` falls back to llvmpipe, a Vulkan driver that draws on the CPU: 4.44 s for an export that takes 0.16 s on the GPU. The MCP tools run outside the sandbox and use the GPU, so ask Codex to use them.
+On Linux, Codex's sandbox hides the GPU from shell commands, so `uf` falls back to llvmpipe, a Vulkan driver that draws on the CPU: 4.44 s for an export that takes 0.16 s on the GPU. From 0.3.0, `uf` says so on stderr ("rendering on llvmpipe (...), a driver that runs on the CPU"). The MCP tools run outside the sandbox and use the GPU, so ask Codex to use them; from 0.3.0 the skill tells it to.

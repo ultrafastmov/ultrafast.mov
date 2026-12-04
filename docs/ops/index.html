@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Op reference · all 70 ops · ultrafast docs</title>
+<title>Op reference · all 105 ops · ultrafast docs</title>
 <meta name="description" content="Every ultrafast op with its ports, params, types and defaults: text, paths, video, captions, blocks, 3D, particles, fluid, shaders, transitions and looks.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://ultrafast.mov/docs/ops/">
-<link rel="alternate" type="text/markdown" href="/docs/ops/index.md" title="Op reference · all 70 ops · ultrafast docs (Markdown)">
+<link rel="alternate" type="text/markdown" href="/docs/ops/index.md" title="Op reference · all 105 ops · ultrafast docs (Markdown)">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="ultrafast blog"><meta name="theme-color" content="#f4eee1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -86,7 +86,7 @@
 </ol>
 
     <p class="eyebrow"><i style="--c:var(--blue)"></i>Docs</p>
-    <h1 class="pr h1" data-plates="blue black"><span class="ln">70 ops</span></h1>
+    <h1 class="pr h1" data-plates="blue black"><span class="ln">105 ops</span></h1>
     <p class="lede">Every op with its ports, params, types and defaults. <code>uf ops</code> prints the same as JSON.</p>
   </div>
 </section>
@@ -106,7 +106,7 @@
     </nav>
     <article class="prose">
 <nav class="toc" aria-label="Groups"><b>Groups</b><ol>
-<li><a href="#sources">Sources</a> (14)</li><li><a href="#compositing">Compositing</a> (8)</li><li><a href="#color">Color</a> (8)</li><li><a href="#geometry-and-warps">Geometry and warps</a> (8)</li><li><a href="#3d">3D</a> (5)</li><li><a href="#simulation-and-particles">Simulation and particles</a> (4)</li><li><a href="#footage-sound-and-captions">Footage, sound and captions</a> (4)</li><li><a href="#blocks">Blocks</a> (1)</li><li><a href="#shaders">Shaders</a> (1)</li><li><a href="#looks">Looks</a> (17)</li></ol></nav>
+<li><a href="#sources">Sources</a> (14)</li><li><a href="#compositing">Compositing</a> (8)</li><li><a href="#color">Color</a> (8)</li><li><a href="#geometry-and-warps">Geometry and warps</a> (8)</li><li><a href="#3d">3D</a> (5)</li><li><a href="#simulation-and-particles">Simulation and particles</a> (4)</li><li><a href="#footage-sound-and-captions">Footage, sound and captions</a> (4)</li><li><a href="#blocks">Blocks</a> (1)</li><li><a href="#shaders">Shaders</a> (1)</li><li><a href="#scenes-shots-and-cameras">Scenes, shots and cameras</a> (6)</li><li><a href="#things-stuck-to-things">Things stuck to things</a> (2)</li><li><a href="#figures-and-light">Figures and light</a> (5)</li><li><a href="#sky-weather-fire-and-water">Sky, weather, fire and water</a> (22)</li><li><a href="#looks">Looks</a> (17)</li></ol></nav>
 <p>Params marked animatable take a constant, <code>{"keys": [...]}</code>, <code>{"expr": "..."}</code> or a driver (see <a href="/docs/documents/#params">params and animation</a>). Ports are the node's <code>inputs</code>.</p>
 <section class="opgroup" id="sources">
   <h2>Sources</h2>
@@ -134,6 +134,7 @@
         <tr><td>center</td><td>vec2</td><td>radial/conic center px · <span class="def">default <code>frame center</code></span></td></tr>
         <tr><td>radius</td><td>number</td><td>radial radius px · <span class="def">default <code>max(w,h)/2</code></span></td></tr>
         <tr><td>angle</td><td>number</td><td>conic start angle, degrees · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>steps</td><td>number</td><td>2+: that many flat bands instead of a smooth blend · <span class="def">default <code>0</code></span></td></tr>
       </tbody>
     </table>
   </div>
@@ -152,6 +153,11 @@
         <tr><td>opacity</td><td>number</td><td>0..1, fades the shape · <span class="def">default <code>1</code></span></td></tr>
         <tr><td>stroke</td><td>number</td><td>outline width px; 0 fills · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>softness</td><td>number</td><td>edge softness in output pixels · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>tones</td><td>text</td><td>under `toon`: its own base, shade and lit colors instead of the mood&#39;s, &#34;#a5543d #62304a #ffaa6e&#34;</td></tr>
+        <tr><td>toon</td><td>bool</td><td>false: no light falls on it · <span class="def">default <code>true</code></span></td></tr>
+        <tr><td>limb</td><td>text</td><td>under `toon`: paths with one name are shaded as one outline, so joints show no seams</td></tr>
+        <tr><td>lit_width</td><td>number</td><td>under `toon`: width of its lit edge px · <span class="def">default <code>the light&#39;s</code></span></td></tr>
+        <tr><td>shade_width</td><td>number</td><td>under `toon`: width of its shaded edge px · <span class="def">default <code>the light&#39;s</code></span></td></tr>
       </tbody>
     </table>
   </div>
@@ -213,8 +219,8 @@
     </table>
   </div>
   <div class="op" id="op-path">
-    <h3>path</h3>
-    <p>vector path (SVG data or preset), GPU exact-coverage raster</p>
+    <h3>path <small>(fill)</small></h3>
+    <p>vector path (SVG data or preset), GPU exact-coverage raster; `fill` paints it with any node, in the path&#39;s own space</p>
     <table>
       <tbody>
         <tr><td>to</td><td>text</td><td>SVG path data to morph toward; several separated by | to morph through each in turn</td></tr>
@@ -231,6 +237,15 @@
         <tr><td>fill_rule</td><td>enum(nonzero | evenodd)</td><td>fill rule · <span class="def">default <code>nonzero</code></span></td></tr>
         <tr><td>trim_start</td><td>number</td><td>0..1 of length · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>trim_end</td><td>number</td><td>0..1 of length (animate for draw-on) · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>stroke_color</td><td>color</td><td>with `stroke`: fill with `color` and outline in this</td></tr>
+        <tr><td>rough</td><td>vec2 | number</td><td>an uneven, hand-cut edge: [how far px, how long each unevenness is px] · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>boil</td><td>number</td><td>times a second a rough edge is drawn anew · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>feather</td><td>number</td><td>softens the edge px · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>texture</td><td>enum(none | paper | grain | brush | hatch | stipple | mottle | weave | fur | halftone)</td><td>marks that shade the paint and move, turn and zoom with the shape · <span class="def">default <code>none</code></span></td></tr>
+        <tr><td>texture_amount</td><td>number</td><td>0..1, how strong · <span class="def">default <code>0.35</code></span></td></tr>
+        <tr><td>texture_scale</td><td>number</td><td>size of the marks · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>texture_angle</td><td>number</td><td>degrees: which way strokes, threads and hairs run · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>texture_color</td><td>color</td><td>color of the marks (else darker and lighter paint)</td></tr>
         <tr><td>stroke</td><td>number</td><td>stroke width px; 0 fills · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>join</td><td>enum(miter | round | bevel)</td><td>stroke joins · <span class="def">default <code>miter</code></span></td></tr>
         <tr><td>cap</td><td>enum(butt | round | square)</td><td>stroke caps · <span class="def">default <code>butt</code></span></td></tr>
@@ -240,6 +255,11 @@
         <tr><td>anchor</td><td>vec2</td><td>pivot in the node&#39;s own space, px · <span class="def">default <code>[0,0]</code></span></td></tr>
         <tr><td>scale</td><td>vec2 | number</td><td>scale around the anchor · <span class="def">default <code>[1,1]</code></span></td></tr>
         <tr><td>rotation</td><td>number</td><td>degrees, clockwise · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>tones</td><td>text</td><td>under `toon`: its own base, shade and lit colors instead of the mood&#39;s, &#34;#a5543d #62304a #ffaa6e&#34;</td></tr>
+        <tr><td>toon</td><td>bool</td><td>false: no light falls on it · <span class="def">default <code>true</code></span></td></tr>
+        <tr><td>limb</td><td>text</td><td>under `toon`: paths with one name are shaded as one outline, so joints show no seams</td></tr>
+        <tr><td>lit_width</td><td>number</td><td>under `toon`: width of its lit edge px · <span class="def">default <code>the light&#39;s</code></span></td></tr>
+        <tr><td>shade_width</td><td>number</td><td>under `toon`: width of its shaded edge px · <span class="def">default <code>the light&#39;s</code></span></td></tr>
       </tbody>
     </table>
   </div>
@@ -391,7 +411,7 @@
   <h2>Compositing</h2>
   <div class="op" id="op-over">
     <h3>over <small>(fg, bg)</small></h3>
-    <p>fg over bg (Porter-Duff)</p>
+    <p>fg over bg (Porter-Duff); or `inputs` as a list of layers, bottom first, each over the ones before it</p>
     <table>
       <tbody>
         <tr><td>opacity</td><td>number</td><td>fg opacity · <span class="def">default <code>1</code></span></td></tr>
@@ -483,7 +503,7 @@
   <h2>Color</h2>
   <div class="op" id="op-adjust">
     <h3>adjust <small>(source)</small></h3>
-    <p>exposure, contrast, saturation, hue, brightness, gamma</p>
+    <p>exposure, contrast, saturation, hue, brightness, gamma; keeps light past white, and glows</p>
     <table>
       <tbody>
         <tr><td>exposure</td><td>number</td><td>stops (linear light) · <span class="def">default <code>0</code></span></td></tr>
@@ -497,7 +517,7 @@
   </div>
   <div class="op" id="op-levels">
     <h3>levels <small>(source)</small></h3>
-    <p>input/output levels with gamma</p>
+    <p>input/output levels with gamma; keeps light past white, and glows</p>
     <table>
       <tbody>
         <tr><td>in_black</td><td>number</td><td><span class="def">default <code>0</code></span></td></tr>
@@ -659,10 +679,10 @@
   <h2>3D</h2>
   <div class="op" id="op-mesh">
     <h3>mesh <small>(texture)</small></h3>
-    <p>3D mesh (scene object for render3d)</p>
+    <p>3D mesh (scene object for render3d); with items, thousands of blocks in one (buildings, roofs, columns)</p>
     <table>
       <tbody>
-        <tr><td>primitive</td><td>enum(cube | plane | sphere | cylinder | cone | torus | text | path)</td><td>unit-sized primitive, or extruded text / SVG path · <span class="def">default <code>cube</code></span></td></tr>
+        <tr><td>primitive</td><td>enum(cube | plane | sphere | cylinder | cone | torus | text | path)</td><td>unit-sized primitive, or extruded text / SVG path; with items, what each is unless it says · <span class="def">default <code>cube</code></span></td></tr>
         <tr><td>text</td><td>text</td><td>primitive text: content</td></tr>
         <tr><td>font</td><td>text</td><td>primitive text: family or file · <span class="def">default <code>Helvetica Neue</code></span></td></tr>
         <tr><td>weight</td><td>number</td><td>primitive text: weight · <span class="def">default <code>400</code></span></td></tr>
@@ -713,6 +733,9 @@
         <tr><td>position</td><td>vec3</td><td><span class="def">default <code>[0,0,5]</code></span></td></tr>
         <tr><td>orbit</td><td>vec3</td><td>[azimuth, elevation, distance] around target (overrides position)</td></tr>
         <tr><td>target</td><td>vec3</td><td><span class="def">default <code>[0,0,0]</code></span></td></tr>
+        <tr><td>projection</td><td>enum(perspective | orthographic)</td><td>orthographic: no perspective, what is far is as large as what is near · <span class="def">default <code>perspective (orthographic with `view`)</code></span></td></tr>
+        <tr><td>view</td><td>enum(isometric | dimetric | top | front | side)</td><td>look from a usual side; `orbit` still turns it</td></tr>
+        <tr><td>height</td><td>number</td><td>orthographic: world units the frame&#39;s height shows (animate it to zoom) · <span class="def">default <code>10</code></span></td></tr>
         <tr><td>up</td><td>vec3</td><td><span class="def">default <code>[0,1,0]</code></span></td></tr>
         <tr><td>fov</td><td>number</td><td>vertical, degrees · <span class="def">default <code>45</code></span></td></tr>
         <tr><td>near</td><td>number</td><td><span class="def">default <code>0.1</code></span></td></tr>
@@ -725,6 +748,13 @@
     <p>renders connected meshes/lights/camera (any port names; camera on `camera`)</p>
     <table>
       <tbody>
+        <tr><td>shading</td><td>enum(standard | toon)</td><td>toon: three flat tones by the first light, the moods of `toon`, flat shadows · <span class="def">default <code>standard</code></span></td></tr>
+        <tr><td>mood</td><td>enum(day | morning | golden | dusk | fire | cave | night | flat)</td><td>toon: how a color splits into base, lit and shade · <span class="def">default <code>day</code></span></td></tr>
+        <tr><td>mood_b</td><td>enum(day | morning | golden | dusk | fire | cave | night | flat)</td><td>toon: the mood `mood_mix` blends toward · <span class="def">default <code>day</code></span></td></tr>
+        <tr><td>mood_mix</td><td>number</td><td>toon: 0 = mood, 1 = mood_b; animate it to relight · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>lit_above</td><td>number</td><td>toon: faces turned to the light this much are lit (cosine of the angle) · <span class="def">default <code>0.5</code></span></td></tr>
+        <tr><td>shade_below</td><td>number</td><td>toon: and turned less than this are in shade · <span class="def">default <code>0.1</code></span></td></tr>
+        <tr><td>shadow_color</td><td>color</td><td>toon: color of shadows, its alpha their strength · <span class="def">default <code>#33264280</code></span></td></tr>
         <tr><td>ambient</td><td>number</td><td>hemisphere light intensity · <span class="def">default <code>0.35</code></span></td></tr>
         <tr><td>sky</td><td>color</td><td>ambient from above · <span class="def">default <code>#e6f2ff</code></span></td></tr>
         <tr><td>ground</td><td>color</td><td>ambient from below · <span class="def">default <code>#5a4d47</code></span></td></tr>
@@ -809,11 +839,13 @@
     <table>
       <tbody>
         <tr><td>seed</td><td>number</td><td>random seed · <span class="def">default <code>1</code></span></td></tr>
-        <tr><td>rate</td><td>number</td><td>particles emitted per second · <span class="def">default <code>60</code></span></td></tr>
+        <tr><td>rate</td><td>number</td><td>particles emitted per second; key it for bursts · <span class="def">default <code>60</code></span></td></tr>
         <tr><td>max</td><td>number</td><td>cap on particles alive · <span class="def">default <code>5000</code></span></td></tr>
         <tr><td>life</td><td>vec2</td><td>lifetime range, s · <span class="def">default <code>[1.5,2.5]</code></span></td></tr>
-        <tr><td>position</td><td>vec2</td><td>emitter center px · <span class="def">default <code>[960,540]</code></span></td></tr>
+        <tr><td>position</td><td>vec2</td><td>emitter center px; as it moves, what it threw stays behind · <span class="def">default <code>[960,540]</code></span></td></tr>
         <tr><td>emitter_size</td><td>vec2</td><td>emitter rectangle px · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>emitter</td><td>text</td><td>SVG path data to emit along instead (moved by `position`: set that to [0,0] to use it as drawn)</td></tr>
+        <tr><td>emitter_fill</td><td>bool</td><td>emit inside `emitter`, not along it · <span class="def">default <code>false</code></span></td></tr>
         <tr><td>direction</td><td>number</td><td>degrees (-90 = up) · <span class="def">default <code>-90</code></span></td></tr>
         <tr><td>spread</td><td>number</td><td>cone angle, degrees · <span class="def">default <code>30</code></span></td></tr>
         <tr><td>speed</td><td>vec2</td><td>initial speed range, px/s · <span class="def">default <code>[200,400]</code></span></td></tr>
@@ -831,6 +863,9 @@
         <tr><td>blend</td><td>enum(over | add)</td><td>how particles combine · <span class="def">default <code>over</code></span></td></tr>
         <tr><td>emit_start</td><td>number</td><td>emission start, s (negative pre-warms) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>emit_end</td><td>number</td><td>emission end, s · <span class="def">default <code>forever</code></span></td></tr>
+        <tr><td>ground</td><td>number</td><td>y where particles land, px</td></tr>
+        <tr><td>landing</td><td>enum(stop | bounce | vanish | splash)</td><td>what they do at `ground`; splash throws up droplets · <span class="def">default <code>stop</code></span></td></tr>
+        <tr><td>bounce</td><td>number</td><td>0..1, speed kept by a bounce · <span class="def">default <code>0.45</code></span></td></tr>
       </tbody>
     </table>
   </div>
@@ -929,6 +964,11 @@
         <tr><td>from</td><td>number</td><td>local seconds the sound starts at (silent before) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>duration</td><td>number</td><td>seconds it plays from `from` (0: until the source ends) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>rate</td><td>number</td><td>playback speed with the pitch kept (time stretched) · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>at</td><td>number</td><td>the same as `from`; seconds, or a word cue · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>gain_db</td><td>number</td><td>dB louder or softer, animatable · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>fade_in</td><td>number</td><td>seconds it rises over · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>fade_out</td><td>number</td><td>seconds it falls over, to where it ends · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>bus</td><td>text</td><td>the group of the document&#39;s `mix` it belongs to</td></tr>
       </tbody>
     </table>
   </div>
@@ -1013,6 +1053,556 @@
         <tr><td>u</td><td>number[]</td><td>up to 16 values, param(i)</td></tr>
         <tr><td>u0</td><td>number</td><td>u0..u15 individually (animatable)</td></tr>
         <tr><td>motion_blur</td><td>bool</td><td>true: the format&#39;s motion blur samples its clock and animated u values (a shader that moves things); otherwise it holds at the frame&#39;s time · <span class="def">default <code>false</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="opgroup" id="scenes-shots-and-cameras">
+  <h2>Scenes, shots and cameras</h2>
+  <div class="op" id="op-scene2d">
+    <h3>scene2d</h3>
+    <p>a world of flat layers at different depths, listed back to front, for `camera2d` to look at</p>
+  </div>
+  <div class="op" id="op-camera2d">
+    <h3>camera2d <small>(scene)</small></h3>
+    <p>a camera over a `scene2d`: layers slide and zoom by their depth, paths stay sharp, shaders follow; a cut-in is one more camera on the same scene</p>
+    <table>
+      <tbody>
+        <tr><td>look</td><td>vec2</td><td>the world point at the frame&#39;s center px · <span class="def">default <code>frame center</code></span></td></tr>
+        <tr><td>zoom</td><td>number</td><td>keys of it move by ratio, so a push feels even · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>roll</td><td>number</td><td>degrees · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>drift</td><td>number</td><td>slow wander px, keeps a still shot alive · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>shake</td><td>number</td><td>handheld or impact shake px; animate it down to 0 · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another drift and shake · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>haze</td><td>color</td><td>air: layers farther than the subject fade toward it</td></tr>
+        <tr><td>haze_amount</td><td>number</td><td>0..1, how far the farthest fades · <span class="def">default <code>0.35</code></span></td></tr>
+        <tr><td>focus</td><td>number</td><td>the depth that is sharp · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>aperture</td><td>number</td><td>blur px per unit of depth away from `focus` · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-sequence">
+    <h3>sequence</h3>
+    <p>shots one after another, each on a clock that starts at 0: moving a shot moves all of it, sounds too; cuts land on whole frames</p>
+  </div>
+  <div class="op" id="op-group">
+    <h3>group <small>(source)</small></h3>
+    <p>part of a picture on its own clock: its `timing` (window, offset, speed, loop) reaches everything under it</p>
+  </div>
+  <div class="op" id="op-pin3d">
+    <h3>pin3d <small>(source, scene)</small></h3>
+    <p>a 2D layer pinned to a point of a 3D `scene`: a label that follows a building, a drawn figure that stands in a street</p>
+    <table>
+      <tbody>
+        <tr><td>at</td><td>vec3</td><td>the point it is pinned to · <span class="def">default <code>[0,0,0]</code></span></td></tr>
+        <tr><td>anchor</td><td>vec2</td><td>the layer&#39;s point that lies there (a figure&#39;s feet) px · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>offset</td><td>vec2</td><td>px it is moved by in the frame · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>units</td><td>number</td><td>px of the layer that are one world unit, so it is as large as what is around it; 0 keeps its size · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>behind</td><td>bool</td><td>what of the scene stands in front of it hides it (a person behind a house); a label isn&#39;t hidden · <span class="def">default <code>true when it has `units`</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-instances">
+    <h3>instances <small>(source, behind)</small></h3>
+    <p>many copies of a layer: crowds, herds, grass, stars, streets. One still path is merged into one drawing; anything else is stamped from a few moments of it. Copies lower down are drawn in front; `behind` hides them where it is</p>
+    <table>
+      <tbody>
+        <tr><td>scatter</td><td>vec4</td><td>[x,y,w,h] px: `count` copies spread over it</td></tr>
+        <tr><td>inside</td><td>text</td><td>SVG path data: `count` copies inside it</td></tr>
+        <tr><td>grid</td><td>vec2</td><td>[columns, rows], `spacing` apart from `position`</td></tr>
+        <tr><td>along</td><td>text</td><td>SVG path data: copies `spacing` apart along it, moving at `speed`</td></tr>
+        <tr><td>points</td><td>number[]</td><td>[x0,y0,x1,y1,...] places of your own</td></tr>
+        <tr><td>count</td><td>number</td><td>copies · <span class="def">default <code>40 (along: as many as fit)</code></span></td></tr>
+        <tr><td>spacing</td><td>vec2 | number</td><td>grid, along: px between copies · <span class="def">default <code>100</code></span></td></tr>
+        <tr><td>position</td><td>vec2</td><td>grid: the first copy px · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>along: px/s; round again at its end · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>face</td><td>bool</td><td>along: copies face the way they go · <span class="def">default <code>true</code></span></td></tr>
+        <tr><td>turn</td><td>bool</td><td>along: copies turn with the line · <span class="def">default <code>false</code></span></td></tr>
+        <tr><td>anchor</td><td>vec2</td><td>the source&#39;s point that lands on each place (its feet) px · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>jitter</td><td>vec2 | number</td><td>px each is moved at random · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>scale</td><td>vec2 | number</td><td>size, or [least, most] · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>depth</td><td>number[]</td><td>[y far, scale there, y near, scale there]: copies farther up are smaller</td></tr>
+        <tr><td>rotation</td><td>vec2 | number</td><td>degrees, or [least, most] · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>flip</td><td>number</td><td>0..1, share that face the other way · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>clock</td><td>vec2 | number</td><td>[least, most] s each copy is ahead, so they don&#39;t move as one · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>moments</td><td>number</td><td>how many different starts there are (fewer when they don&#39;t fit) · <span class="def">default <code>8</code></span></td></tr>
+        <tr><td>colors</td><td>text</td><td>&#34;#eadcc0 #b44a3e&#34;: each copy is multiplied by one of them</td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>sort</td><td>bool</td><td>draw by height, the lowest in front · <span class="def">default <code>true</code></span></td></tr>
+        <tr><td>box</td><td>vec4</td><td>[x,y,w,h] px: the part of the source to copy · <span class="def">default <code>all of it</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another arrangement · <span class="def">default <code>1</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="opgroup" id="things-stuck-to-things">
+  <h2>Things stuck to things</h2>
+  <div class="op" id="op-snap">
+    <h3>snap</h3>
+    <p>things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera&#39;s look on a hoof) through any camera, depth and blur; nothing reads it</p>
+  </div>
+  <div class="op" id="op-touch">
+    <h3>touch</h3>
+    <p>points that should meet, a line each: moves nothing, `check` says where and when one misses and by how many px; nothing reads it</p>
+  </div>
+</section>
+<section class="opgroup" id="figures-and-light">
+  <h2>Figures and light</h2>
+  <div class="op" id="op-rig">
+    <h3>rig</h3>
+    <p>a person or animal with bones, drawn once at rest around its feet at (0, 0), facing right: poses, joints, steps that don&#39;t slide, hands that reach, things it does (sits, picks up, throws, climbs), cloth, breath, blinks, speech. Items are its bones, back to front, its poses, and what it does</p>
+    <table>
+      <tbody>
+        <tr><td>position</td><td>vec2</td><td>where it stands px · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>scale</td><td>number</td><td>size · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>flip</td><td>bool</td><td>it faces left · <span class="def">default <code>false</code></span></td></tr>
+        <tr><td>gait</td><td>enum(none | idle | walk | run | trot | gallop)</td><td>how its legs step as it travels; idle: feet stay where they stand; none: legs are joints like any others · <span class="def">default <code>none</code></span></td></tr>
+        <tr><td>travel</td><td>number</td><td>px it has gone the way it faces; animate it, and feet stay where they land · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>in_place</td><td>bool</td><td>it steps, and `travel` does not move it · <span class="def">default <code>false</code></span></td></tr>
+        <tr><td>stride</td><td>number</td><td>px a stride takes it, before `scale` · <span class="def">default <code>by its gait and legs</code></span></td></tr>
+        <tr><td>lift</td><td>number</td><td>px feet lift · <span class="def">default <code>by its gait and legs</code></span></td></tr>
+        <tr><td>planted</td><td>number</td><td>0..1, how much feet keep to the ground (0: legs as posed) · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>pose_*</td><td>number</td><td>pose_&lt;name&gt;: 0..1, how much of a pose; several add up · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>turn_*</td><td>number</td><td>turn_&lt;bone&gt;: degrees on top of its poses · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>move_*</td><td>vec2</td><td>move_&lt;bone&gt;: px, with all it holds · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>reach_*</td><td>vec2</td><td>reach_&lt;bone&gt;: the point of the scene the arm or leg that starts with it reaches, px</td></tr>
+        <tr><td>reach_mix_*</td><td>number</td><td>reach_mix_&lt;bone&gt;: 0..1, how much it reaches · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>reach_at_*</td><td>vec2</td><td>reach_at_&lt;bone&gt;: the point of the limb that gets there, px as drawn at rest; on its last bone, or the one named · <span class="def">default <code>where the limb ends</code></span></td></tr>
+        <tr><td>lean</td><td>number</td><td>0..1, how much its body leans, and its knees bend, when a hand reaches further than its arm · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>grip_*</td><td>number</td><td>grip_&lt;bone&gt;: 1 shows its `with`, 0 its own art; by itself while something is stuck to it · <span class="def">default <code>by itself</code></span></td></tr>
+        <tr><td>look</td><td>vec2</td><td>the point of the scene its head and eyes turn to, px</td></tr>
+        <tr><td>look_amount</td><td>number</td><td>0..1 · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>breathe</td><td>number</td><td>how much it breathes; 1 is calm · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>blink</td><td>number</td><td>1: it blinks now and then · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>talk</td><td>number</td><td>0..1, how much its mouth chatters · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>mouth</td><td>number</td><td>0..1, how open its mouth is; drive it with {&#34;audio&#34;: ...} to follow a voice · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>other blinks and chatter · <span class="def">default <code>1</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-toon">
+    <h3>toon <small>(source)</small></h3>
+    <p>flat light on every path and shape under it: a base, a lit edge toward the light and a shaded edge away from it, right as shapes turn; the nearest one to a shape lights it</p>
+    <table>
+      <tbody>
+        <tr><td>kind</td><td>enum(direction | point)</td><td>light from far away, or from a point · <span class="def">default <code>direction</code></span></td></tr>
+        <tr><td>angle</td><td>number</td><td>direction: where the light comes from, degrees (-90 above, 0 right) · <span class="def">default <code>-120</code></span></td></tr>
+        <tr><td>light</td><td>vec2</td><td>point: where the light is, px · <span class="def">default <code>frame center</code></span></td></tr>
+        <tr><td>reach</td><td>number</td><td>point: the lit edges fade out by this far from it, px; 0 = never · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>flicker</td><td>number</td><td>0..1, how much the lit edges waver · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>mood</td><td>enum(day | morning | golden | dusk | fire | cave | night | flat)</td><td>how a color splits into base, lit and shade · <span class="def">default <code>day</code></span></td></tr>
+        <tr><td>mood_b</td><td>enum(day | morning | golden | dusk | fire | cave | night | flat)</td><td>the mood `mood_mix` blends toward · <span class="def">default <code>day</code></span></td></tr>
+        <tr><td>mood_mix</td><td>number</td><td>0 = mood, 1 = mood_b; animate it to relight · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>lit_width</td><td>number</td><td>width of lit edges px, in each shape&#39;s own space · <span class="def">default <code>6.5</code></span></td></tr>
+        <tr><td>shade_width</td><td>number</td><td>width of shaded edges px · <span class="def">default <code>12</code></span></td></tr>
+        <tr><td>lit</td><td>number</td><td>0..1, strength of the lit edges · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>shade</td><td>number</td><td>0..1, strength of the shaded edges · <span class="def">default <code>1</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-relight">
+    <h3>relight <small>(source)</small></h3>
+    <p>everything under it fades toward a color, as a scene does at night; its darks and lights stay apart</p>
+    <table>
+      <tbody>
+        <tr><td>color</td><td>color</td><td>the color it fades toward · <span class="def">default <code>#1c2456</code></span></td></tr>
+        <tr><td>amount</td><td>number</td><td>0 = as it was, 1 = all that color; animate it · <span class="def">default <code>0.5</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-light_pool">
+    <h3>light_pool</h3>
+    <p>light on the ground in flat bands, brightest in the middle</p>
+    <table>
+      <tbody>
+        <tr><td>center</td><td>vec2</td><td>its middle px · <span class="def">default <code>frame center</code></span></td></tr>
+        <tr><td>radius</td><td>number</td><td>its outer edge px · <span class="def">default <code>400</code></span></td></tr>
+        <tr><td>steps</td><td>number</td><td>bands, 1..16 · <span class="def">default <code>5</code></span></td></tr>
+        <tr><td>squash</td><td>number</td><td>height over width: 1 a circle, less lies flatter on the ground · <span class="def">default <code>0.31</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>the light&#39;s color; its alpha is the middle&#39;s strength · <span class="def">default <code>#ff9a4a</code></span></td></tr>
+        <tr><td>flicker</td><td>number</td><td>0..1, how much its size wavers · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-cast_shadow">
+    <h3>cast_shadow <small>(source)</small></h3>
+    <p>the flat shadow its source casts on the ground (the shadow alone: lay it under the source)</p>
+    <table>
+      <tbody>
+        <tr><td>foot</td><td>vec2</td><td>where the source stands px: the shadow starts there · <span class="def">default <code>[w/2, 0.8h]</code></span></td></tr>
+        <tr><td>light</td><td>vec2</td><td>the light on screen px: the shadow falls away from it · <span class="def">default <code>[w/4, 0.6h]</code></span></td></tr>
+        <tr><td>length</td><td>number</td><td>shadow length over the source&#39;s height · <span class="def">default <code>0.5</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>shadow color, its alpha the strength · <span class="def">default <code>#1b0d2080</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="opgroup" id="sky-weather-fire-and-water">
+  <h2>Sky, weather, fire and water</h2>
+  <div class="op" id="op-sky">
+    <h3>sky</h3>
+    <p>a sky in smooth bands of color, by palette or your own colors, with a sun in flat steps; animate `mix` to turn day to night</p>
+    <table>
+      <tbody>
+        <tr><td>palette</td><td>enum(day | morning | dawn | predawn | sunset | dusk | night | deep_night | winter_night | winter_day | city_night | overcast | storm)</td><td>its colors · <span class="def">default <code>day</code></span></td></tr>
+        <tr><td>palette_b</td><td>enum(day | morning | dawn | predawn | sunset | dusk | night | deep_night | winter_night | winter_day | city_night | overcast | storm)</td><td>the palette `mix` blends toward · <span class="def">default <code>palette</code></span></td></tr>
+        <tr><td>mix</td><td>number</td><td>0 = palette, 1 = palette_b · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>colors</td><td>text</td><td>your own colors in place of `palette`, top to horizon: &#34;#0c081e #6a3f5a #ffae68&#34;</td></tr>
+        <tr><td>horizon</td><td>number</td><td>y where the last color sits px · <span class="def">default <code>0.62h</code></span></td></tr>
+        <tr><td>sun</td><td>vec2</td><td>the sun&#39;s center px · <span class="def">default <code>[0.7w, 0.45h]</code></span></td></tr>
+        <tr><td>sun_radius</td><td>number</td><td>the sun&#39;s size px; 0 = no sun · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>sun_color</td><td>color</td><td>the sun · <span class="def">default <code>#fff8e2</code></span></td></tr>
+        <tr><td>sun_glow</td><td>color</td><td>the light around it · <span class="def">default <code>#ffd292</code></span></td></tr>
+        <tr><td>grain</td><td>number</td><td>0..1, a faint mottle that hides banding · <span class="def">default <code>0.02</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-clouds">
+    <h3>clouds</h3>
+    <p>flat drawn clouds that drift, lit from above, in three rows</p>
+    <table>
+      <tbody>
+        <tr><td>top</td><td>number</td><td>y of the highest row px · <span class="def">default <code>0.06h</code></span></td></tr>
+        <tr><td>bottom</td><td>number</td><td>y of the lowest row px · <span class="def">default <code>0.3h</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>1: about 250 px wide · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>density</td><td>number</td><td>0..1, how many · <span class="def">default <code>0.6</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>drift of the nearest row, px/s · <span class="def">default <code>12</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>lit side · <span class="def">default <code>#fffaf2</code></span></td></tr>
+        <tr><td>shade</td><td>color</td><td>underside · <span class="def">default <code>#d9cfe0</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.95</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another sky of clouds · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>shade_width</td><td>number</td><td>how much of each is shade · <span class="def">default <code>1</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-stars">
+    <h3>stars</h3>
+    <p>a still starry sky on nothing, to lay over a `sky`: three sizes, twinkling</p>
+    <table>
+      <tbody>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>density</td><td>number</td><td>0..1, how many · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>of each star · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>twinkle</td><td>number</td><td>0..1 · <span class="def">default <code>0.6</code></span></td></tr>
+        <tr><td>turn</td><td>number</td><td>degrees turned about `pole`; animate it as the night passes · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>pole</td><td>vec2</td><td>what they turn about px · <span class="def">default <code>[0.5w, -0.8h]</code></span></td></tr>
+        <tr><td>horizon</td><td>number</td><td>y they fade toward px; 0 = none · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-moon">
+    <h3>moon</h3>
+    <p>a flat moon with a phase and two rings of light, on nothing</p>
+    <table>
+      <tbody>
+        <tr><td>center</td><td>vec2</td><td>px · <span class="def">default <code>[0.25w, 0.2h]</code></span></td></tr>
+        <tr><td>radius</td><td>number</td><td>px · <span class="def">default <code>40</code></span></td></tr>
+        <tr><td>phase</td><td>number</td><td>0 full, 0.5 half, 1 new · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>tilt</td><td>number</td><td>degrees its lit side is turned · <span class="def">default <code>-20</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>moon color · <span class="def">default <code>#faecd0</code></span></td></tr>
+        <tr><td>halo</td><td>number</td><td>0..1, rings of light around it · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>1</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-milky_way">
+    <h3>milky_way</h3>
+    <p>the band of the milky way with dust lanes: adds light to the `sky` under it</p>
+    <table>
+      <tbody>
+        <tr><td>center</td><td>vec2</td><td>px · <span class="def">default <code>[0.62w, 0.12h]</code></span></td></tr>
+        <tr><td>angle</td><td>number</td><td>degrees · <span class="def">default <code>31</code></span></td></tr>
+        <tr><td>width</td><td>number</td><td>px · <span class="def">default <code>170</code></span></td></tr>
+        <tr><td>strength</td><td>number</td><td>how bright · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>faint parts · <span class="def">default <code>#463c78</code></span></td></tr>
+        <tr><td>color_bright</td><td>color</td><td>bright parts · <span class="def">default <code>#aa96c8</code></span></td></tr>
+        <tr><td>horizon</td><td>number</td><td>y it fades toward px; 0 = none · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>turn</td><td>number</td><td>degrees turned about `pole`, as `stars` · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>pole</td><td>vec2</td><td>what it turns about px · <span class="def">default <code>[0.5w, -0.8h]</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-aurora">
+    <h3>aurora</h3>
+    <p>curtains of northern lights in flat steps: adds light to the `sky` under it</p>
+    <table>
+      <tbody>
+        <tr><td>y</td><td>number</td><td>y of its lower edge px · <span class="def">default <code>0.35h</code></span></td></tr>
+        <tr><td>height</td><td>number</td><td>px · <span class="def">default <code>170</code></span></td></tr>
+        <tr><td>strength</td><td>number</td><td>how bright; animate it · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>how fast it moves · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>low color · <span class="def">default <code>#6effbe</code></span></td></tr>
+        <tr><td>color_mid</td><td>color</td><td>middle color · <span class="def">default <code>#3cd6c4</code></span></td></tr>
+        <tr><td>color_top</td><td>color</td><td>high color · <span class="def">default <code>#8c64e2</code></span></td></tr>
+        <tr><td>steps</td><td>number</td><td>flat levels; 0 = smooth · <span class="def">default <code>6</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-rain">
+    <h3>rain</h3>
+    <p>one depth of rain: streaks with fading tails. Use two or three nodes between the layers of a scene</p>
+    <table>
+      <tbody>
+        <tr><td>angle</td><td>number</td><td>degrees from straight down · <span class="def">default <code>12</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>px/s · <span class="def">default <code>1450</code></span></td></tr>
+        <tr><td>density</td><td>number</td><td>0..1 · <span class="def">default <code>0.5</code></span></td></tr>
+        <tr><td>length</td><td>number</td><td>of a streak px · <span class="def">default <code>78</code></span></td></tr>
+        <tr><td>thickness</td><td>number</td><td>of a streak px · <span class="def">default <code>2.1</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1; animate it as rain starts and stops · <span class="def">default <code>0.42</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>streak color · <span class="def">default <code>#c9e3f0</code></span></td></tr>
+        <tr><td>spacing</td><td>number</td><td>px between columns of streaks · <span class="def">default <code>22</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-snowfall">
+    <h3>snowfall</h3>
+    <p>one depth of falling snow, already in the air</p>
+    <table>
+      <tbody>
+        <tr><td>size</td><td>number</td><td>largest flakes px · <span class="def">default <code>6</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>px/s · <span class="def">default <code>90</code></span></td></tr>
+        <tr><td>density</td><td>number</td><td>0..1 · <span class="def">default <code>0.5</code></span></td></tr>
+        <tr><td>wind</td><td>number</td><td>px/s to the right · <span class="def">default <code>40</code></span></td></tr>
+        <tr><td>sway</td><td>number</td><td>px each flake wanders · <span class="def">default <code>10</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>flake color · <span class="def">default <code>#e6eeff</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.9</code></span></td></tr>
+        <tr><td>spacing</td><td>number</td><td>px between flakes · <span class="def">default <code>70</code></span></td></tr>
+        <tr><td>softness</td><td>number</td><td>0..1, of their edges · <span class="def">default <code>0.2</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-spindrift">
+    <h3>spindrift</h3>
+    <p>snow blown along the ground in streaks</p>
+    <table>
+      <tbody>
+        <tr><td>top</td><td>number</td><td>y where it begins px · <span class="def">default <code>0.65h</code></span></td></tr>
+        <tr><td>bottom</td><td>number</td><td>y where it ends px · <span class="def">default <code>0.85h</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>px/s to the right · <span class="def">default <code>420</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>snow color · <span class="def">default <code>#c8dcff</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.5</code></span></td></tr>
+        <tr><td>steps</td><td>number</td><td>flat levels; 0 = smooth · <span class="def">default <code>4</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-lightning">
+    <h3>lightning</h3>
+    <p>forked bolts at given times, each with a weaker flicker after it, a glow and a flash</p>
+    <table>
+      <tbody>
+        <tr><td>at</td><td>number | number[]</td><td>when, s: one time or several · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>start</td><td>vec2</td><td>where it starts px · <span class="def">default <code>[0.55w, 0]</code></span></td></tr>
+        <tr><td>end</td><td>vec2</td><td>where it strikes px · <span class="def">default <code>[0.5w, 0.7h]</code></span></td></tr>
+        <tr><td>forks</td><td>number</td><td>branches · <span class="def">default <code>4</code></span></td></tr>
+        <tr><td>thickness</td><td>number</td><td>px at its start · <span class="def">default <code>8</code></span></td></tr>
+        <tr><td>flash</td><td>number</td><td>0..1, how much the whole frame lights up · <span class="def">default <code>0.35</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>bolt color · <span class="def">default <code>#f4f7ff</code></span></td></tr>
+        <tr><td>glow_color</td><td>color</td><td>color of its glow and the flash · <span class="def">default <code>#9fb6ff</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another bolt · <span class="def">default <code>1</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-mist">
+    <h3>mist</h3>
+    <p>a band of drifting mist in flat levels</p>
+    <table>
+      <tbody>
+        <tr><td>top</td><td>number</td><td>y where it begins px · <span class="def">default <code>0.5h</code></span></td></tr>
+        <tr><td>bottom</td><td>number</td><td>y where it ends px · <span class="def">default <code>0.8h</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>mist color · <span class="def">default <code>#9fb8c8</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.25</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>drift · <span class="def">default <code>18</code></span></td></tr>
+        <tr><td>steps</td><td>number</td><td>flat levels; 0 = smooth · <span class="def">default <code>3</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-frost">
+    <h3>frost</h3>
+    <p>ice that grows in from the edges of the frame, corners first</p>
+    <table>
+      <tbody>
+        <tr><td>amount</td><td>number</td><td>0..1, how far it has grown; animate it · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>reach</td><td>number</td><td>px it grows in · <span class="def">default <code>260</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>ice color · <span class="def">default <code>#e4f0ff</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.9</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-fire">
+    <h3>fire</h3>
+    <p>flat flames in four colors that stand on `position`, with light around them</p>
+    <table>
+      <tbody>
+        <tr><td>position</td><td>vec2</td><td>the foot of the flames px · <span class="def">default <code>[0.5w, 0.75h]</code></span></td></tr>
+        <tr><td>height</td><td>number</td><td>how high they burn: 0.3 embers, 1.2 flaring; animate it · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>1: about 130 px wide and 250 px high · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>outer flame · <span class="def">default <code>#ed5429</code></span></td></tr>
+        <tr><td>color_mid</td><td>color</td><td>middle · <span class="def">default <code>#ff9429</code></span></td></tr>
+        <tr><td>color_inner</td><td>color</td><td>inner · <span class="def">default <code>#ffd64d</code></span></td></tr>
+        <tr><td>color_core</td><td>color</td><td>core · <span class="def">default <code>#fffae0</code></span></td></tr>
+        <tr><td>glow</td><td>number</td><td>light around it; 0 = none · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>glow_color</td><td>color</td><td>color of that light · <span class="def">default <code>#ff7333</code></span></td></tr>
+        <tr><td>lean</td><td>number</td><td>-1..1, wind · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-torch">
+    <h3>torch</h3>
+    <p>one small flame: a torch, lamp or candle, with light around it</p>
+    <table>
+      <tbody>
+        <tr><td>position</td><td>vec2</td><td>the foot of the flame px · <span class="def">default <code>[0.5w, 0.6h]</code></span></td></tr>
+        <tr><td>height</td><td>number</td><td>px · <span class="def">default <code>60</code></span></td></tr>
+        <tr><td>sway</td><td>number</td><td>how much it flickers · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>lean</td><td>number</td><td>-1..1, wind, or the way it is carried · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>outer flame · <span class="def">default <code>#fa7329</code></span></td></tr>
+        <tr><td>color_inner</td><td>color</td><td>inner · <span class="def">default <code>#ffc74d</code></span></td></tr>
+        <tr><td>color_core</td><td>color</td><td>core · <span class="def">default <code>#fff7d9</code></span></td></tr>
+        <tr><td>glow</td><td>number</td><td>light around it; 0 = none · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>glow_color</td><td>color</td><td>color of that light · <span class="def">default <code>#ff7333</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-embers">
+    <h3>embers</h3>
+    <p>sparks that rise from a fire and die</p>
+    <table>
+      <tbody>
+        <tr><td>position</td><td>vec2</td><td>where they rise from px; as it moves they stay behind · <span class="def">default <code>[0.5w, 0.7h]</code></span></td></tr>
+        <tr><td>rate</td><td>number</td><td>sparks per second · <span class="def">default <code>22</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>of the sparks and how far they go · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>lean</td><td>number</td><td>degrees from straight up · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>at birth · <span class="def">default <code>#fff1b0</code></span></td></tr>
+        <tr><td>color_end</td><td>color</td><td>at death · <span class="def">default <code>#ff5a24</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>4</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-smoke">
+    <h3>smoke</h3>
+    <p>flat puffs that rise from `position`, spread and fade</p>
+    <table>
+      <tbody>
+        <tr><td>position</td><td>vec2</td><td>where it rises from px · <span class="def">default <code>[0.5w, 0.7h]</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>of the puffs and how far they go · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>lean</td><td>number</td><td>px to the side by the time they fade · <span class="def">default <code>150</code></span></td></tr>
+        <tr><td>rise</td><td>number</td><td>px up by the time they fade · <span class="def">default <code>430</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>smoke color · <span class="def">default <code>#78578c</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.16</code></span></td></tr>
+        <tr><td>warm</td><td>number</td><td>0..1, lit from below near its foot · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>warm_color</td><td>color</td><td>color of that light · <span class="def">default <code>#ffb06e</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>how fast it rises · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>puffs</td><td>number</td><td>1..24 · <span class="def">default <code>9</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-steam">
+    <h3>steam</h3>
+    <p>light puffs over a pot, a bath or breath on a window</p>
+    <table>
+      <tbody>
+        <tr><td>position</td><td>vec2</td><td>where it rises from px · <span class="def">default <code>[0.5w, 0.6h]</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>of the puffs and how far they go · <span class="def">default <code>0.5</code></span></td></tr>
+        <tr><td>lean</td><td>number</td><td>px to the side by the time they fade · <span class="def">default <code>40</code></span></td></tr>
+        <tr><td>rise</td><td>number</td><td>px up by the time they fade · <span class="def">default <code>300</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>steam color · <span class="def">default <code>#fff6ea</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.3</code></span></td></tr>
+        <tr><td>warm</td><td>number</td><td>0..1, lit from below near its foot · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>warm_color</td><td>color</td><td>color of that light · <span class="def">default <code>#ffd9a0</code></span></td></tr>
+        <tr><td>speed</td><td>number</td><td>how fast it rises · <span class="def">default <code>1.3</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>puffs</td><td>number</td><td>1..24 · <span class="def">default <code>7</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-breath">
+    <h3>breath</h3>
+    <p>steam from a mouth or muzzle in the cold</p>
+    <table>
+      <tbody>
+        <tr><td>position</td><td>vec2</td><td>the mouth px; as it moves the puffs stay behind · <span class="def">default <code>[0.5w, 0.4h]</code></span></td></tr>
+        <tr><td>direction</td><td>number</td><td>degrees (-90 = up) · <span class="def">default <code>-20</code></span></td></tr>
+        <tr><td>rate</td><td>number</td><td>puffs per second; animate it to breathe · <span class="def">default <code>7</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>of the puffs · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>steam color · <span class="def">default <code>#dfe8ff</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.44</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>3</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-water">
+    <h3>water</h3>
+    <p>a flat drawn water surface from `horizon` down: marks of light and dark that flow, larger toward the viewer. Mask it, or use it as a path&#39;s `fill`</p>
+    <table>
+      <tbody>
+        <tr><td>horizon</td><td>number</td><td>y of its far edge px · <span class="def">default <code>0.5h</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>far color · <span class="def">default <code>#7fb6c8</code></span></td></tr>
+        <tr><td>color_near</td><td>color</td><td>near color · <span class="def">default <code>#2c6a8c</code></span></td></tr>
+        <tr><td>light</td><td>color</td><td>light marks · <span class="def">default <code>#e8f6f4</code></span></td></tr>
+        <tr><td>dark</td><td>color</td><td>dark marks · <span class="def">default <code>#1d4a6b</code></span></td></tr>
+        <tr><td>chop</td><td>number</td><td>how rough; 0 = calm · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>flow</td><td>number</td><td>px/s to the left, for a river · <span class="def">default <code>30</code></span></td></tr>
+        <tr><td>view</td><td>number</td><td>px below the horizon where marks are a tenth of their size near the viewer; more looks down on it · <span class="def">default <code>60</code></span></td></tr>
+        <tr><td>sparkle</td><td>number</td><td>0..1, strength of the light marks · <span class="def">default <code>0.85</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>sun_x</td><td>number</td><td>x of the sun or moon whose path lies on it px · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>sun_width</td><td>number</td><td>how wide that path is px; 0 = none · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-ripples">
+    <h3>ripples</h3>
+    <p>rings that spread on a water surface (mask it to the water&#39;s shape, or use it as a path&#39;s `fill`)</p>
+    <table>
+      <tbody>
+        <tr><td>spacing</td><td>number</td><td>px between drops · <span class="def">default <code>60</code></span></td></tr>
+        <tr><td>squash</td><td>number</td><td>height over width of the rings · <span class="def">default <code>0.3</code></span></td></tr>
+        <tr><td>radius</td><td>number</td><td>of a ring at its largest px · <span class="def">default <code>26</code></span></td></tr>
+        <tr><td>rate</td><td>number</td><td>rings per second at each place · <span class="def">default <code>1.2</code></span></td></tr>
+        <tr><td>thickness</td><td>number</td><td>px · <span class="def">default <code>2</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>ring color · <span class="def">default <code>#d8eef6</code></span></td></tr>
+        <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>0.55</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>0</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-splashes">
+    <h3>splashes</h3>
+    <p>droplets that jump off a line where rain lands</p>
+    <table>
+      <tbody>
+        <tr><td>start</td><td>vec2</td><td>one end of the line px · <span class="def">default <code>[0, 0.8h]</code></span></td></tr>
+        <tr><td>end</td><td>vec2</td><td>the other end px · <span class="def">default <code>[w, 0.8h]</code></span></td></tr>
+        <tr><td>depth</td><td>number</td><td>px the line is thick · <span class="def">default <code>6</code></span></td></tr>
+        <tr><td>rate</td><td>number</td><td>droplets per second · <span class="def">default <code>260</code></span></td></tr>
+        <tr><td>height</td><td>number</td><td>how high they jump · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>px · <span class="def">default <code>3.2</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>droplet color · <span class="def">default <code>#d6ecf5</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>1</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-drip_curtain">
+    <h3>drip_curtain</h3>
+    <p>water that pours off an edge (a cave&#39;s lip, a roof) and splashes on the ground</p>
+    <table>
+      <tbody>
+        <tr><td>d</td><td>text</td><td>SVG path data of the edge</td></tr>
+        <tr><td>ground</td><td>number</td><td>y where it lands px · <span class="def">default <code>0.8h</code></span></td></tr>
+        <tr><td>rate</td><td>number</td><td>drops per second for each px of the edge · <span class="def">default <code>1.6</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>px · <span class="def">default <code>4.2</code></span></td></tr>
+        <tr><td>color</td><td>color</td><td>drop color · <span class="def">default <code>#cfe6f2</code></span></td></tr>
+        <tr><td>seed</td><td>number</td><td>another pattern · <span class="def">default <code>3</code></span></td></tr>
       </tbody>
     </table>
   </div>

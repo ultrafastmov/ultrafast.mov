@@ -72,7 +72,7 @@ Everything on this page was run with n8n 2.49.5 installed from npm and ultrafast
 
 ```
 curl -fsSL https://ultrafast.mov/install.sh | sh        # or: brew install ultrafastmov/tap/ultrafast
-uf serve                                                # 0.0.0.0:8080; --port and --host to change
+uf serve                                                # port 8080 on every address, IPv4 and IPv6; --port and --host to change
 ``` 
 
 On its first start it makes an API key, saves it, and prints it:
@@ -86,6 +86,8 @@ Set ULTRAFAST_API_KEY to choose your own, or ULTRAFAST_AUTH=none to turn auth of
 ========================================================================
 {"message":"ultrafast serve ready (NVIDIA GeForce RTX 5090, vulkan) in 0.11 s","severity":"INFO"}
 ``` 
+
+If you start `uf serve` with authentication off (`ULTRAFAST_AUTH=none`), add `--host localhost`: from ultrafast 0.3.0 it listens on every address, IPv6 ones included, and it warns at start when anyone who can reach the machine could render on it.
 
 It also runs from the Docker image, `docker run --gpus all -p 8080:8080 -v ultrafast:/data ghcr.io/ultrafastmov/ultrafast:latest serve`. The settings are in [SELF_HOST.md](<https://github.com/ultrafastmov/ultrafast/blob/main/docs/service/SELF_HOST.md>), and every endpoint is in the [HTTP API reference](<https://ultrafast.mov/docs/api/>).
 
@@ -155,7 +157,7 @@ Column line3.text: the template has no node "line3"
 Column line1.txt: "line1" has no param "txt" (it has text, font, size, color, valign, tracking, position)
 ``` 
 
-That second check matters: the engine ignores a param it doesn't know, so without it a misspelled column renders the template's own words with no error. `POST /v1/check` reports it as a warning if you want to check documents another way.
+That second check matters: the engine ignores a param it doesn't know, so without it a misspelled column renders the template's own words with no error. From ultrafast 0.3.0 the render says so too: the receipt's `warnings` carry `node `line1`: `text` has no param `txt` (did you mean `text`?); it is ignored` (with `inline: true`, the receipt is the `X-Ultrafast-Receipt` header), and `"strict": true` next to `document` refuses such a document with `400 invalid_document` before anything renders. `POST /v1/check` reports it as a warning as well.
 
 ## Your own design
 
@@ -165,13 +167,13 @@ The [CSV guide](<https://ultrafast.mov/guides/personalized-videos-from-csv/>) us
 
 ## Why one at a time
 
-`uf serve` renders one request at a time on its GPU. Others wait their turn, and once 16 are waiting (`ULTRAFAST_QUEUE`) it answers `429 busy`. n8n's HTTP Request node sends every item at once, so a first try at 100 rows without the loop failed with:
+`uf serve` renders one request at a time on its GPU. Others wait their turn, and once 128 are waiting (`ULTRAFAST_QUEUE`) it answers `429 busy`, with a `Retry-After` of about as long as those need. n8n's HTTP Request node sends every item at once. ultrafast 0.2.1, which this page was tested with, queued 16, so a first try at 100 rows without the loop failed with:
 
 ```
 The service is receiving too many requests from you
 ``` 
 
-**One at a time** (Loop Over Items, batch size 1) sends the next request when the last MP4 is saved. The GPU still never waits: the 100-row run below spent 18.3 of its 18.8 s rendering. The HTTP Request node's own **Batching** option spaces out when requests start, but they still overlap.
+**One at a time** (Loop Over Items, batch size 1) sends the next request when the last MP4 is saved. The GPU still never waits: the 100-row run below spent 18.3 of its 18.8 s rendering. The HTTP Request node's own **Batching** option spaces out when requests start, but they still overlap. From 0.3.0 the same 100 rows sent at once all render. Keep the loop for longer sheets: past 128 waiting, the rest get a `429`.
 
 ## How long it takes
 
@@ -180,13 +182,13 @@ The service is receiving too many requests from you
 Whole run| 0.99 s| 18.8 s  
 Render node, all rows| 0.56 s| 18.3 s  
 Per video| 0.19 s| 0.18 s  
-Output| MP4, H.264, 1080×1920, 30 fps, 6 s; 0.21 to 0.28 MB each  
+Output| MP4, H.264, 1080×1920, 30 fps, 6 s; 0.20 to 0.26 MB each  
   
 Medians of five runs (three for 100 rows) with the RTX 5090 otherwise idle, timed from n8n's own start and stop times for the run, so n8n's start-up isn't counted. The first run after starting `uf serve` took 1.13 s for the three, while it set up the GPU. That's about the same per video as `uf batch` on the command line (0.17 to 0.18 s a row in the [CSV guide](<https://ultrafast.mov/guides/personalized-videos-from-csv/>)), so n8n adds very little.
 
 ## If it doesn't work
 
-  * **"The service refused the connection - perhaps it is offline"** with `uf serve` running: use `127.0.0.1` in the URLs, as the workflow does, not `localhost`. n8n's HTTP Request node tried the IPv6 address for `localhost` first, and `uf serve` listens on IPv4.
+  * **"The service refused the connection - perhaps it is offline"** with `uf serve` running: check the host and port in the URLs. Up to ultrafast 0.2.3, `uf serve` listened on IPv4 alone, and n8n's HTTP Request node tries the IPv6 address for `localhost` first, so use `127.0.0.1` with those versions, as the workflow does. From 0.3.0 it answers on both, unless it was started with `--host 0.0.0.0`, which is IPv4 alone.
   * **"Access to the file is not allowed"** at Save MP4: n8n 2 only reads and writes files inside `~/.n8n-files` (the `N8N_RESTRICT_FILE_ACCESS_TO` setting). The workflow's `folder` is the Docker image's, `/home/node/.n8n-files`; for an npm install, write your home folder's full path (`~` isn't expanded).
   * **n8n in Docker** (not tested here): inside the container, `127.0.0.1` is the container. Reach a `uf serve` on the host through `host.docker.internal` (on Linux, start the container with `--add-host=host.docker.internal:host-gateway`), and mount a volume at `/home/node/.n8n-files` to get the MP4s out.
   * **401** : the credential's value is `Bearer`, a space, then the key.
@@ -216,8 +218,8 @@ Yes. Put the sheet's node in place of the Rows node and name its columns `node.p
 
 Why does the workflow loop over items one at a time?
 
-`uf serve` renders one request at a time and queues up to 16, then answers 429. n8n's HTTP Request node sends every item at once, so 100 rows without the loop were refused. Looping one at a time keeps the GPU busy without overfilling the queue: 18.3 of the 18.8 s for 100 rows was rendering.
+`uf serve` renders one request at a time, and n8n's HTTP Request node sends every item at once. Up to ultrafast 0.2.3 the server queued 16 and answered the rest with 429, so 100 rows without the loop were refused. From 0.3.0 it queues 128 and the same 100 all render, but a longer sheet still overfills the queue. Looping one at a time keeps the GPU busy without that: 18.3 of the 18.8 s for 100 rows was rendering.
 
 Why 127.0.0.1 and not localhost?
 
-With `localhost`, n8n's HTTP Request node tried the IPv6 address first and got "The service refused the connection", because `uf serve` listens on IPv4. `127.0.0.1` works.
+Up to ultrafast 0.2.3, `uf serve` listened on IPv4 alone, so with `localhost` n8n's HTTP Request node tried the IPv6 address first and got "The service refused the connection". From 0.3.0 it listens on both, and either works. `127.0.0.1` works with every version, so the workflow uses it.

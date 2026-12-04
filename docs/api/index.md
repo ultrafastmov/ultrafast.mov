@@ -61,7 +61,7 @@ Render documents over HTTP from `uf serve` on your own GPU, with one API key and
 
 ## Authentication
 
-Start the server with `uf serve` (or the [Docker image](<https://ultrafast.mov/integrations/#self-host>)); the base URL is `http://localhost:8080` unless you pass `--port` or `--host`. Send its API key as a bearer token: with none set, it makes one at first start and prints it, and `uf serve key` prints a new one. The SDKs read `ULTRAFAST_BASE_URL` and `ULTRAFAST_API_KEY`.
+Start the server with `uf serve` (or the [Docker image](<https://ultrafast.mov/integrations/#self-host>)); the base URL is `http://localhost:8080` unless you pass `--port` or `--host`. It listens on every IPv4 and IPv6 address (IPv4 alone on a system without IPv6), so `localhost` finds it whichever address a client tries first; `--host localhost` keeps it to this machine, and `--host 0.0.0.0` is IPv4 alone. Send its API key as a bearer token: with none set, it makes one at first start and prints it, and `uf serve key` prints a new one. With authentication off (`ULTRAFAST_AUTH=none`), pass `--host localhost`: the default answers on a public IPv6 address too, and the server warns at start when it would. The SDKs read `ULTRAFAST_BASE_URL` and `ULTRAFAST_API_KEY`.
 
 ```
 Authorization: Bearer uf_live_...
@@ -91,6 +91,7 @@ A document in, a video out: MP4, MOV, WebM, a GIF, a PNG or EXR sequence, or sou
   * `output.quality`: `draft` (a fast preview without motion blur), `standard` (default), `high` or `master`. `crf` or `bitrate` (`"8M"`) override its encoder setting.
   * `output.size`: `720p`, `1080p`, `1440p`, `4k` or `"WxH"`, rendered at that size, sharp, not scaled up; or `scale`. `output.fps`: another frame rate; the film plays at the same speed. Minutes count the size you render.
   * `audio`, `audio_codec`, `audio_bitrate`; `loops` for GIFs; `output.range`: `[from, to]` seconds. Settings that don't go together are a `400` before anything renders.
+  * `strict: true`, next to `document` and `output`: refuse a document that `check` warns about (a param its node doesn't take, a value of the wrong type) with `400 invalid_document` and the warnings as `issues`, before anything is fetched or rendered. Without it the render goes ahead and the receipt lists the warnings.
   * `output.uri` (Cloud only): write to your own bucket (`s3://`, `gs://`, `r2://`) instead, create-only, so a retry never overwrites a finished video.
 
 ```
@@ -103,9 +104,12 @@ A document in, a video out: MP4, MOV, WebM, a GIF, a PNG or EXR sequence, or sou
   "sha256": "2b7e...",
   "video": { "width": 1080, "height": 1920, "fps": 30, "format": "mp4", "codec": "h264", "quality": "standard" },
   "minutes": 0.19,
+  "warnings": [],
   "timings": { "plan_s": 0.03, "render_s": 1.71, "encode_s": 0.22, "total_s": 2.2 }
 }
 ``` 
+
+The receipt's `warnings` list what didn't stop the render, one `node `id`: message` line each: what `POST /v1/check` warns about (a param its node doesn't take is ignored, so the film shows the node's default), then what the renderer found (an image it could not read, text that never shows in full). Inline renders, frames and sheets send their receipt, warnings included, in the `X-Ultrafast-Receipt` header.
 
 ## Jobs and webhooks
 
@@ -125,7 +129,7 @@ What a document will cost before it renders: rendered minutes, GPU seconds and t
 
 ## POST /v1/frame
 
-One frame as PNG or JPEG: `{"document": {...}, "at": 2.5, "format": "png"}`. `POST /v1/sheet` returns a labelled contact sheet the same way.
+One frame as PNG or JPEG: `{"document": {...}, "at": 2.5, "format": "png"}`, as a render without alpha shows it: black wherever the document draws nothing. `"alpha": true` keeps transparency (PNG only; with JPEG it is a `400`). `POST /v1/sheet` returns a labelled contact sheet the same way, each frame over black.
 
 ## Check and review
 
@@ -149,12 +153,12 @@ Errors come back as `{"error": {"status", "code", "message", "retry"}}`.
 
 status| meaning  
 ---|---  
-`400`| The document doesn't pass `check`. The body lists the issues, the same as `uf check`.  
+`400`| The document doesn't pass `check`, or the request is `strict` and check warns about it. The body lists the issues, the same as `uf check`.  
 `401`| Missing or wrong API key.  
 `403`| The document reads a local path, or a host the server doesn't allow.  
 `413`| Inline output over 32 MiB: leave out `inline` to store it and get a receipt.  
 `422`| An input couldn't be fetched.  
-`429`| The queue is full: the server renders one request at a time, and 16 more can wait.  
+`429`| The queue is full: the server renders one request at a time, and 128 more can wait (`ULTRAFAST_QUEUE`). The body says how many are waiting and about how long they need; `retry_after_s` and the `Retry-After` header follow how long requests have been taking.  
 `501`| `cloud_only`: jobs, `output.uri` and bucket inputs are planned for ultrafast Cloud.  
   
 A render stops after 10 minutes of work. The limits on output length, input size and the queue are settings; see [SELF_HOST.md](<https://github.com/ultrafastmov/ultrafast/blob/main/docs/service/SELF_HOST.md>).

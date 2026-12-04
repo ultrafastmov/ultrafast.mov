@@ -63,7 +63,7 @@ Docs
 
 `uf new <template> <out.json>`| Start from a template: `vertical`, `title`, `square`, `promo`, `explainer`, `product` ([all six](<https://ultrafast.mov/templates/>)).  
 ---|---  
-`uf check <doc.json>`| Problems without rendering: unknown ops, misspelled params, bad values, broken shaders, missing files.  
+`uf check <doc.json>`| Problems without rendering: unknown ops, misspelled params, keys a node or its timing doesn't take, bad values, broken shaders, missing files.  
 `uf edit <doc.json> <edits.json>`| Apply an edit batch; prints what kind of change it was.  
 `uf live <doc.json> [--port 7878]`| A realtime player and JSON-lines edit server; reloads the file when it changes. `--compare ref.mp4` shows a reference split against it.  
 `uf send '<json>'`| Send one request to a live session.  
@@ -100,8 +100,8 @@ uf export film.json plates/ --alpha                           # PNG frames and a
 
 `uf sheet <doc> [--count N]`| A labelled contact sheet of frames: motion at a glance.  
 ---|---  
-`uf render <doc> --at 2.5 --out f.png`| One exact frame; `--size 4k` or `--scale 2` renders it larger.  
-`uf frames <doc> --out-dir DIR`| Every frame (or every Nth) as PNG.  
+`uf render <doc> --at 2.5 --out f.png`| One exact frame, as the export shows it: black where nothing is drawn. `--alpha` keeps transparency; `--size 4k` or `--scale 2` renders it larger.  
+`uf frames <doc> --out-dir DIR`| Every frame (or every Nth) as PNG, as `uf render` draws them; `--alpha` keeps transparency.  
 `uf inspect <doc> --at T [--point X,Y]`| What is on screen at a time: each element's node, bounds and words; with `--point`, the topmost element there.  
 `uf review <doc> [--safe margin|social]`| Render the film and report what viewers would trip over: unreadable, too-brief, clipped, overlapping or tiny text; text under social app buttons; flashing faster than 3 per second.  
   
@@ -143,7 +143,7 @@ uf export film.json plates/ --alpha                           # PNG frames and a
 
 `uf mcp`| 20 MCP tools over stdio. See [MCP server](<https://ultrafast.mov/docs/mcp/>).  
 ---|---  
-`uf serve [--port 8080]`| The render service on your GPU: the [HTTP API](<https://ultrafast.mov/docs/api/>) (renders, uploads, frames, sheets, check, review, estimate) and remote MCP at `/mcp`, with one API key and files on local disk. `uf serve key` prints a new key.  
+`uf serve [--port 8080]`| The render service on your GPU: the [HTTP API](<https://ultrafast.mov/docs/api/>) (renders, uploads, frames, sheets, check, review, estimate) and remote MCP at `/mcp`, with one API key and files on local disk. It listens on every IPv4 and IPv6 address; `--host localhost` keeps it to this machine. `uf serve key` prints a new key.  
 `uf batch`| With no document: export `<doc.json> <out.mp4>` per line of stdin with one warm renderer.  
   
 ## Cloud
