@@ -188,7 +188,7 @@ A `lottie` node is a layer like any other. Give it a `position`, `scale` or `opa
 "o1": { "op": "over", "inputs": { "fg": "p1", "bg": "bg" } }
 ``` 
 
-[Captions](<https://ultrafast.mov/guides/animated-captions/>), music, a voiceover, grain and the rest of the engine's 105 ops work around it in the same render. The document format is in [The document](<https://ultrafast.mov/docs/documents/>).
+[Captions](<https://ultrafast.mov/guides/animated-captions/>), music, a voiceover, grain and the rest of the engine's 106 ops work around it in the same render. The document format is in [The document](<https://ultrafast.mov/docs/documents/>).
 
 ## How close it is to lottie-web
 

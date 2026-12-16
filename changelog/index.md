@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.3.0, illustrated films, and exports that go on.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.0, close-up hands, figures that sit like people, cuts where they're written.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,17 +10,78 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.3.0** Illustrated films, and exports that go on
-  2. **0.2.3** Shared layers stay sharp, less GPU memory
-  3. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  4. **0.2.1** Fixes found converting Lottie files
-  5. **0.2.0** Smaller files, sooner
-  6. **0.1.1** Every deliverable from one document
-  7. **0.1.0** The first release
+  1. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  2. **0.3.0** Illustrated films, and exports that go on
+  3. **0.2.3** Shared layers stay sharp, less GPU memory
+  4. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  5. **0.2.1** Fixes found converting Lottie files
+  6. **0.2.0** Smaller files, sooner
+  7. **0.1.1** Every deliverable from one document
+  8. **0.1.0** The first release
+
+0.4.0
+
+16 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.0>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.3.0...v0.4.0>)
+
+## Close-up hands, figures that sit like people, cuts where they're written
+
+hand: close-up hands. uf estimate --memory. Figures sit, walk and hold things more like people. Less GPU memory. Cuts land where they are written.
+
+**New**
+
+  * **`hand`: close-up hands.** A hand drawn as one shape from a posed skeleton, with poses (`open`, `grip`, `point` and more), fingers you can key one by one, reaches that put a fingertip on a point, and points (`grip`, `palm`, each fingertip) that what it holds sticks to. Its `size` and `arm` can be keyed.
+  * **`uf estimate --memory`** says how much GPU memory an export will take at its peak, and names the layers a frame holds as it begins. On a 4K test film with motion blur it said 20.0 GiB, and the export peaked at 20.0 GiB.
+  * **Figures in films sit, walk and hold things more like people.** A figure steps as fast as it goes, both feet alike, and lands without dropping. A head eases between its look keys. A hand gets to what it takes, brings it where it is left and holds it still. A long skirt lies over the thighs when its figure sits or crouches; a coat's skirts hang as drawn.
+  * **Seated figures keep their arms' poses.** Raised, crossed or bent arms stay as posed when a figure sits; only free hands rest on its legs. On a seat higher than its legs reach (a tall stool, a chair for a child) its feet hang, where before it stood in front of the seat.
+
+**Better**
+
+  * **Less GPU memory.** Motion blur holds a few textures a frame however many layers move (a 4K vertical test film went from out of memory on a 32 GB card to 5.5 GB). The shots on either side of a cut are no longer held at once (a 4K film's peak went from 26.3 to 20.0 GiB). A still soft-edged path holds only what it covers, not two whole frames: 40 feathered paths at 4K went from 5.6 to 0.7 GiB.
+  * **Faster motion blur.** Blurred frames look each layer and camera up once for all their samples: a 1080p frame with 8 samples takes 22% less time.
+  * **Long films** are planned twenty seconds at a time, and a frame does no work for the shots it doesn't show.
+  * **`uf inspect` and `ultrafast_inspect` list what is on screen as it is painted**, the bottom first.
+  * **A film's shots are found under grain or captions.** `--shot`, `uf look` and the shot list read the one sequence under the output, not only an output that is a sequence.
+  * **Toon light keeps colors far from the light's own.** Warm light turned blue cloth's lit edge violet, teal a hard green, and jeans got a purple stripe by day; a lit tone now pulls a hue a quarter turn or more from the light's less, and one opposite it not at all. Shade tones are unchanged.
+  * **Raymarch glass looks cut**. Light inside it reflects off each inner face by Fresnel and leaves through several, so a cut solid's facets show many paths, not one flat patch each; a color caught by total internal reflection no longer paints a facet one pure color; glass seen in a reflection is glass, not a dark solid; and it catches the light as a highlight.
+  * **`uf check` says more:** motion blur of one sample is none, whatever `max_samples` says; a thing in a hand the body hides is drawn over that body; a figure can't reach what it is told to; keys are written out of time order. It no longer warns that a `toon` over a `hand` lights nothing.
+  * Exports say how long recording a frame waited on the GPU.
+
+**Fixes**
+
+  * **Cuts land where they are written.** A sequence moved each cut to the nearest frame, so captions, cameras and keys timed at the cut disagreed with it for a frame. A frame now shows the shot that is on at its time.
+  * **A shot is all there on its first frame under motion blur.** Half the samples of the first frame after a cut were read from before it, so a state keyed at the cut showed half there.
+  * **Keys play in time order** however they are written; a list built out of order jumped between them.
+  * **A soft shape a transform moves into place keeps all of it under motion blur.** A feathered part drawn around (0, 0) and moved by a transform lost three quarters of itself, or all of it, in blurred frames.
+  * **A path's feather follows the path's own`scale`**, as its outline does: a path at scale 0.1 with feather 550 has a 55 px soft edge, not a faint smear.
+  * **Exports match single-frame renders under motion blur.** A frame of an export could lose shapes the same frame rendered alone had: 9 of a 3,882-frame test film's frames.
+  * **Raymarch edges brighter than white are antialiased**. A pixel's samples were averaged before tone mapping, so one sample on a surface brighter than 1 whitened the pixel: the edges of glowing parts and bright reflections stayed stair-stepped however many `samples` there were. Each sample is now tone-mapped first, and the samples spread over the pixel instead of a ring.
+  * `hand`: what it holds in its `grip` stays there while its fingers tap and reach; a reach from 0 is in place on the first frame; `uf check` takes its `tones` and the fingers its pose items give.
+  * A figure's arm told to bring a point on its elbow no longer panics.
+  * A corner pin shows its source rect only, inside its quad, and draws in perspective wherever its horizon falls.
+  * A path's fill leaves the path clear where the fill is clear.
+  * A 3D object or a sound used as a picture is an error, not a crash.
+  * A vector written as one formula is shown the list it takes.
+  * On Metal, GPU memory is counted per device, as on Vulkan.
+
+**Different from 0.3.0**
+
+  * A cut not on a frame comes on the first frame after it, not the nearest; a cut-in's clock is no longer shifted to a frame.
+  * Under toon light, lit edges of blue, teal and other colors far from the light's hue are drawn closer to their own color.
+  * A path with `scale` other than 1 and a `feather` has a soft edge sized by that scale: a soft shadow or glow drawn as a scaled path comes out tighter.
+  * Sizes print as KiB, MiB and GiB (the powers of 1024 they always were); JSON output is still in bytes.
+  * `raymarch` with more than one sample draws edges a little differently, and its glass differently throughout.
+  * A seated figure with a posed arm keeps it, and one on a high seat sits with its feet hanging.
+
+**SDKs**
+
+  * Python and TypeScript go to 0.1.6, with types for `hand` and the new description of a path's `feather`.
 
 0.3.0
 
-4 December 2026Latest
+4 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.3.0>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.3...v0.3.0>)

@@ -44,7 +44,7 @@ clay.json · excerpt
 
 **1.68 s** to export these 10 seconds at 1080×1920.
 
-Rust · Vulkan on Linux and WSL2 · Metal on macOS · 105 ops · 21 MCP tools · a live player
+Rust · Vulkan on Linux and WSL2 · Metal on macOS · 106 ops · 21 MCP tools · a live player
 
 Use cases
 
@@ -245,7 +245,7 @@ licence
 runs on
     Metal on macOS (Apple silicon) · Vulkan on Linux and Windows (WSL2)
 in the box
-    105 ops · 21 MCP tools · the live player · the render service
+    106 ops · 21 MCP tools · the live player · the render service
 costs
     nothing, at any scale
 

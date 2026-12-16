@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Op reference · all 105 ops · ultrafast docs</title>
+<title>Op reference · all 106 ops · ultrafast docs</title>
 <meta name="description" content="Every ultrafast op with its ports, params, types and defaults: text, paths, video, captions, blocks, 3D, particles, fluid, shaders, transitions and looks.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://ultrafast.mov/docs/ops/">
-<link rel="alternate" type="text/markdown" href="/docs/ops/index.md" title="Op reference · all 105 ops · ultrafast docs (Markdown)">
+<link rel="alternate" type="text/markdown" href="/docs/ops/index.md" title="Op reference · all 106 ops · ultrafast docs (Markdown)">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="ultrafast blog"><meta name="theme-color" content="#f4eee1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,15 +16,15 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ultrafast">
-<meta property="og:title" content="105 ops">
+<meta property="og:title" content="106 ops">
 <meta property="og:description" content="Every ultrafast op with its ports, params, types and defaults: text, paths, video, captions, blocks, 3D, particles, fluid, shaders, transitions and looks.">
 <meta property="og:url" content="https://ultrafast.mov/docs/ops/">
 <meta property="og:image" content="https://ultrafast.mov/og/docs-ops.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="105 ops · ultrafast">
+<meta property="og:image:alt" content="106 ops · ultrafast">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="105 ops">
+<meta name="twitter:title" content="106 ops">
 <meta name="twitter:description" content="Every ultrafast op with its ports, params, types and defaults: text, paths, video, captions, blocks, 3D, particles, fluid, shaders, transitions and looks.">
 <meta name="twitter:image" content="https://ultrafast.mov/og/docs-ops.jpg">
 <link rel="preload" href="/fonts/Anybody-VF.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,7 +86,7 @@
 </ol>
 
     <p class="eyebrow"><i style="--c:var(--blue)"></i>Docs</p>
-    <h1 class="pr h1" data-plates="blue black"><span class="ln">105 ops</span></h1>
+    <h1 class="pr h1" data-plates="blue black"><span class="ln">106 ops</span></h1>
     <p class="lede">Every op with its ports, params, types and defaults. <code>uf ops</code> prints the same as JSON.</p>
   </div>
 </section>
@@ -106,7 +106,7 @@
     </nav>
     <article class="prose">
 <nav class="toc" aria-label="Groups"><b>Groups</b><ol>
-<li><a href="#sources">Sources</a> (14)</li><li><a href="#compositing">Compositing</a> (8)</li><li><a href="#color">Color</a> (8)</li><li><a href="#geometry-and-warps">Geometry and warps</a> (8)</li><li><a href="#3d">3D</a> (5)</li><li><a href="#simulation-and-particles">Simulation and particles</a> (4)</li><li><a href="#footage-sound-and-captions">Footage, sound and captions</a> (4)</li><li><a href="#blocks">Blocks</a> (1)</li><li><a href="#shaders">Shaders</a> (1)</li><li><a href="#scenes-shots-and-cameras">Scenes, shots and cameras</a> (6)</li><li><a href="#things-stuck-to-things">Things stuck to things</a> (2)</li><li><a href="#figures-and-light">Figures and light</a> (5)</li><li><a href="#sky-weather-fire-and-water">Sky, weather, fire and water</a> (22)</li><li><a href="#looks">Looks</a> (17)</li></ol></nav>
+<li><a href="#sources">Sources</a> (14)</li><li><a href="#compositing">Compositing</a> (8)</li><li><a href="#color">Color</a> (8)</li><li><a href="#geometry-and-warps">Geometry and warps</a> (8)</li><li><a href="#3d">3D</a> (5)</li><li><a href="#simulation-and-particles">Simulation and particles</a> (4)</li><li><a href="#footage-sound-and-captions">Footage, sound and captions</a> (4)</li><li><a href="#blocks">Blocks</a> (1)</li><li><a href="#shaders">Shaders</a> (1)</li><li><a href="#scenes-shots-and-cameras">Scenes, shots and cameras</a> (6)</li><li><a href="#things-stuck-to-things">Things stuck to things</a> (2)</li><li><a href="#figures-and-light">Figures and light</a> (6)</li><li><a href="#sky-weather-fire-and-water">Sky, weather, fire and water</a> (22)</li><li><a href="#looks">Looks</a> (17)</li></ol></nav>
 <p>Params marked animatable take a constant, <code>{"keys": [...]}</code>, <code>{"expr": "..."}</code> or a driver (see <a href="/docs/documents/#params">params and animation</a>). Ports are the node's <code>inputs</code>.</p>
 <section class="opgroup" id="sources">
   <h2>Sources</h2>
@@ -240,7 +240,7 @@
         <tr><td>stroke_color</td><td>color</td><td>with `stroke`: fill with `color` and outline in this</td></tr>
         <tr><td>rough</td><td>vec2 | number</td><td>an uneven, hand-cut edge: [how far px, how long each unevenness is px] · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>boil</td><td>number</td><td>times a second a rough edge is drawn anew · <span class="def">default <code>0</code></span></td></tr>
-        <tr><td>feather</td><td>number</td><td>softens the edge px · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>feather</td><td>number</td><td>softens the edge px, sized with the path like its outline · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>texture</td><td>enum(none | paper | grain | brush | hatch | stipple | mottle | weave | fur | halftone)</td><td>marks that shade the paint and move, turn and zoom with the shape · <span class="def">default <code>none</code></span></td></tr>
         <tr><td>texture_amount</td><td>number</td><td>0..1, how strong · <span class="def">default <code>0.35</code></span></td></tr>
         <tr><td>texture_scale</td><td>number</td><td>size of the marks · <span class="def">default <code>1</code></span></td></tr>
@@ -432,10 +432,10 @@
   </div>
   <div class="op" id="op-composite">
     <h3>composite <small>(fg, bg)</small></h3>
-    <p>Porter-Duff operators</p>
+    <p>Porter-Duff operators, and multiply: each channel and the alpha of fg times bg&#39;s (shows only where both are)</p>
     <table>
       <tbody>
-        <tr><td>operator</td><td>enum(in | out | atop | xor | plus | over)</td><td>operator · <span class="def">default <code>over</code></span></td></tr>
+        <tr><td>operator</td><td>enum(in | out | atop | xor | plus | over | multiply)</td><td>operator · <span class="def">default <code>over</code></span></td></tr>
       </tbody>
     </table>
   </div>
@@ -615,7 +615,7 @@
   </div>
   <div class="op" id="op-corner_pin">
     <h3>corner_pin <small>(source)</small></h3>
-    <p>perspective: map the frame (or source_rect) to four corners</p>
+    <p>perspective: map the frame (or source_rect) to four corners; only that shows, inside them</p>
     <table>
       <tbody>
         <tr><td>corners</td><td>number[]</td><td>[tl, tr, br, bl] as 8 numbers · <span class="def">default <code>frame corners</code></span></td></tr>
@@ -1139,7 +1139,7 @@
   <h2>Things stuck to things</h2>
   <div class="op" id="op-snap">
     <h3>snap</h3>
-    <p>things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera&#39;s look on a hoof) through any camera, depth and blur; nothing reads it</p>
+    <p>things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera&#39;s look on a hoof) through any camera, depth and blur; a hand that takes or leaves a thing gets there by itself, and doesn&#39;t swing while it holds; nothing reads it</p>
   </div>
   <div class="op" id="op-touch">
     <h3>touch</h3>
@@ -1156,11 +1156,12 @@
         <tr><td>position</td><td>vec2</td><td>where it stands px · <span class="def">default <code>[0,0]</code></span></td></tr>
         <tr><td>scale</td><td>number</td><td>size · <span class="def">default <code>1</code></span></td></tr>
         <tr><td>flip</td><td>bool</td><td>it faces left · <span class="def">default <code>false</code></span></td></tr>
-        <tr><td>gait</td><td>enum(none | idle | walk | run | trot | gallop)</td><td>how its legs step as it travels; idle: feet stay where they stand; none: legs are joints like any others · <span class="def">default <code>none</code></span></td></tr>
-        <tr><td>travel</td><td>number</td><td>px it has gone the way it faces; animate it, and feet stay where they land · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>gait</td><td>enum(none | idle | walk | run | trot | gallop)</td><td>how its legs step as it travels: as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others · <span class="def">default <code>none</code></span></td></tr>
+        <tr><td>travel</td><td>number</td><td>px it has gone the way it faces; animate it and it steps as fast as it goes, feet staying where they land (a walk: about 0.75 of its height a second; ease where it sets off and stops; stopped anywhere it finishes its step; under way at 0, it is shown walking) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>in_place</td><td>bool</td><td>it steps, and `travel` does not move it · <span class="def">default <code>false</code></span></td></tr>
-        <tr><td>stride</td><td>number</td><td>px a stride takes it, before `scale` · <span class="def">default <code>by its gait and legs</code></span></td></tr>
-        <tr><td>lift</td><td>number</td><td>px feet lift · <span class="def">default <code>by its gait and legs</code></span></td></tr>
+        <tr><td>stride</td><td>number</td><td>px a stride (two steps) takes it, before `scale`; leave it out: it steps as people do at that speed · <span class="def">default <code>as fast as it goes</code></span></td></tr>
+        <tr><td>lift</td><td>number</td><td>px feet lift · <span class="def">default <code>by its steps</code></span></td></tr>
+        <tr><td>tall</td><td>number</td><td>metres it stands (four legs: at the shoulder), for how quickly it steps: a child about 1.2 · <span class="def">default <code>1.7 (four legs: 1.2)</code></span></td></tr>
         <tr><td>planted</td><td>number</td><td>0..1, how much feet keep to the ground (0: legs as posed) · <span class="def">default <code>1</code></span></td></tr>
         <tr><td>pose_*</td><td>number</td><td>pose_&lt;name&gt;: 0..1, how much of a pose; several add up · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>turn_*</td><td>number</td><td>turn_&lt;bone&gt;: degrees on top of its poses · <span class="def">default <code>0</code></span></td></tr>
@@ -1177,6 +1178,40 @@
         <tr><td>talk</td><td>number</td><td>0..1, how much its mouth chatters · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>mouth</td><td>number</td><td>0..1, how open its mouth is; drive it with {&#34;audio&#34;: ...} to follow a voice · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>seed</td><td>number</td><td>other blinks and chatter · <span class="def">default <code>1</code></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="op" id="op-hand">
+    <h3>hand <small>(sleeve)</small></h3>
+    <p>a close-up hand drawn as one shape from a posed 3D skeleton (wrist, palm, three bones a finger, a thumb), turned and seen as the camera sees it: one outline under a `toon`, fingers always joined to the palm, lines where fingers touch, nails that face the camera. Items move it between poses, press its fingers and put a fingertip on a point. The names `point` takes are its points to stick things to (`hand.grip`), each facing its way for `turn`. For hands bigger than about 60 px; people&#39;s own hands at a distance stay as they are</p>
+    <table>
+      <tbody>
+        <tr><td>side</td><td>enum(right | left)</td><td>which hand · <span class="def">default <code>right</code></span></td></tr>
+        <tr><td>size</td><td>number</td><td>px a millimetre: a hand is about 180 mm long, so 2 draws it about 360 px long · <span class="def">default <code>2</code></span></td></tr>
+        <tr><td>position</td><td>vec2</td><td>where its `point` is px (with `touch` items and none: where they put it) · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>point</td><td>enum(wrist | palm | grip | thumb | index | middle | ring | little)</td><td>the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, or a fingertip · <span class="def">default <code>wrist</code></span></td></tr>
+        <tr><td>yaw</td><td>number</td><td>degrees it turns on the screen, clockwise. All 0: the fingers point right and the back of the hand faces the camera (a right hand&#39;s thumb up, a left hand&#39;s down) · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>pitch</td><td>number</td><td>degrees the fingers tip away from the camera, into the picture · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>roll</td><td>number</td><td>degrees it turns about the forearm: 90 the thumb side to the camera, 180 the palm · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>pose</td><td>enum(rest | type | point | press | flat | grip | fist | pinch | hold | open)</td><td>its pose until an item says another; a closed pose&#39;s thumb rests on its finger · <span class="def">default <code>rest</code></span></td></tr>
+        <tr><td>index</td><td>number | number[]</td><td>the index on top of the pose: one number bends it further (1: a key pressed to its bottom), four numbers are its angles: three bends toward the palm (degrees) and how far it spreads (-1..1). Also `middle`, `ring`, `little`; `thumb` takes five: radial, palmar, toward, and its two bends</td></tr>
+        <tr><td>middle</td><td>number | number[]</td><td>as `index`</td></tr>
+        <tr><td>ring</td><td>number | number[]</td><td>as `index`</td></tr>
+        <tr><td>little</td><td>number | number[]</td><td>as `index`</td></tr>
+        <tr><td>thumb</td><td>number | number[]</td><td>as `index`, five angles</td></tr>
+        <tr><td>wrist</td><td>vec2</td><td>[degrees it bends back, degrees it bends to the side] · <span class="def">default <code>the pose&#39;s</code></span></td></tr>
+        <tr><td>arm</td><td>number</td><td>mm of forearm drawn back from the wrist · <span class="def">default <code>230</code></span></td></tr>
+        <tr><td>arrive</td><td>number</td><td>s it takes to come from `position` to its first `touch` · <span class="def">default <code>0.35</code></span></td></tr>
+        <tr><td>skin</td><td>color</td><td>its skin · <span class="def">default <code>#d09a78</code></span></td></tr>
+        <tr><td>nail</td><td>color</td><td>its nails · <span class="def">default <code>#f1c9b8</code></span></td></tr>
+        <tr><td>line</td><td>color</td><td>the lines where fingers touch · <span class="def">default <code>#6e3a30</code></span></td></tr>
+        <tr><td>tones</td><td>text</td><td>under `toon`: the skin&#39;s own base, shade and lit colors instead of the mood&#39;s, as a path&#39;s `tones`: &#34;#c98a6a #8c4f33 #e6ad8a&#34;</td></tr>
+        <tr><td>lit_width</td><td>number</td><td>px of its lit edge under a `toon` · <span class="def">default <code>2.5</code></span></td></tr>
+        <tr><td>shade_width</td><td>number</td><td>px of its shaded edge under a `toon` · <span class="def">default <code>5</code></span></td></tr>
+        <tr><td>sleeve</td><td>color</td><td>a sleeve in this color from just short of the wrist on past the elbow and out of the frame (none: a bare arm). Or draw your own and give it as the `sleeve` input: drawn in mm with the wrist at (0, 0) and the forearm toward -x (it is about 56 mm across at the wrist), long enough to leave the frame, it rides the forearm</td></tr>
+        <tr><td>cuff</td><td>color</td><td>a band at the sleeve&#39;s end in this color</td></tr>
+        <tr><td>layer</td><td>enum(all | behind | in_front)</td><td>for a hand round a thing it holds: two `hand` nodes alike but for this, the thing between them; `in_front` draws only the pieces `in_front` names · <span class="def">default <code>all</code></span></td></tr>
+        <tr><td>in_front</td><td>text</td><td>the pieces in front of a held thing: arm, carpal, meta_&lt;finger&gt;, hypo, thumb_0, web, thumb_1, thumb_2, &lt;finger&gt;_0.._2, or a finger&#39;s name for all of it · <span class="def">default <code>thumb_1 thumb_2</code></span></td></tr>
       </tbody>
     </table>
   </div>

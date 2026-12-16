@@ -48,7 +48,7 @@ clay.json · excerpt
 
 **1.68 s** to export these 10 seconds at 1080×1920.
 
-Rust · Vulkan on Linux and WSL2 · Metal on macOS · 105 ops · 21 MCP tools · a live player
+Rust · Vulkan on Linux and WSL2 · Metal on macOS · 106 ops · 21 MCP tools · a live player
 
 Use cases
 
@@ -249,7 +249,7 @@ licence
 runs on
     Metal on macOS (Apple silicon) · Vulkan on Linux and Windows (WSL2)
 in the box
-    105 ops · 21 MCP tools · the live player · the render service
+    106 ops · 21 MCP tools · the live player · the render service
 costs
     nothing, at any scale
 
@@ -480,7 +480,7 @@ The requests are in [HTTP API](<https://ultrafast.mov/docs/api/>). A hosted vers
 ## Next
 
   * [The document](<https://ultrafast.mov/docs/documents/>): format, nodes, animation, timing and components.
-  * [Op reference](<https://ultrafast.mov/docs/ops/>): all 105 ops with their params.
+  * [Op reference](<https://ultrafast.mov/docs/ops/>): all 106 ops with their params.
   * [CLI](<https://ultrafast.mov/docs/cli/>) and [HTTP API](<https://ultrafast.mov/docs/api/>).
   * [Examples](<https://ultrafast.mov/examples/>): every video there links to its document.
 
@@ -2467,7 +2467,7 @@ A `lottie` node is a layer like any other. Give it a `position`, `scale` or `opa
 "o1": { "op": "over", "inputs": { "fg": "p1", "bg": "bg" } }
 ``` 
 
-[Captions](<https://ultrafast.mov/guides/animated-captions/>), music, a voiceover, grain and the rest of the engine's 105 ops work around it in the same render. The document format is in [The document](<https://ultrafast.mov/docs/documents/>).
+[Captions](<https://ultrafast.mov/guides/animated-captions/>), music, a voiceover, grain and the rest of the engine's 106 ops work around it in the same render. The document format is in [The document](<https://ultrafast.mov/docs/documents/>).
 
 ## How close it is to lottie-web
 
@@ -5109,7 +5109,7 @@ The ultrafast MCP server gives your agent 21 tools to write a video, look at its
 
 macOS on Apple silicon and Linux x86_64. Every parameter is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>).
 
-ultrafast MCP server, v0.3.0
+ultrafast MCP server, v0.4.0
 
 tools over stdio, uf mcp
     21
@@ -5159,7 +5159,7 @@ The pottery teaser from the [examples](<https://ultrafast.mov/examples/>): its f
 
 ## 21 tools, in six groups.
 
-As `uf mcp` lists them in v0.3.0. The remote server has the 16 that don't read or write files on your machine.
+As `uf mcp` lists them in v0.4.0. The remote server has the 16 that don't read or write files on your machine.
 
 ### Write
 
@@ -5172,7 +5172,7 @@ As `uf mcp` lists them in v0.3.0. The remote server has the 16 that don't read o
   * `ultrafast_frame`: one exact frame, as an image, the way the export shows it.
   * `ultrafast_look`: checks the film and shows it in one call: a frame of every shot on labelled sheets, chosen moments, a movement frame by frame, or only what changed since the last look.
   * `ultrafast_sheet`: a labelled contact sheet of frames, as one image.
-  * `ultrafast_inspect`: what is on screen at a time, with each element's node, bounds and words.
+  * `ultrafast_inspect`: what is on screen at a time, listed as painted, with each element's node, bounds and words.
 
 ### Check and review
 
@@ -5284,11 +5284,11 @@ claude mcp add --transport http ultrafast http://localhost:8080/mcp \
 ```
 io.github.ultrafastmov/ultrafast
 
-ultrafast-0.3.0-macos-arm64.mcpb
-ultrafast-0.3.0-linux-x86_64.mcpb
+ultrafast-0.4.0-macos-arm64.mcpb
+ultrafast-0.4.0-linux-x86_64.mcpb
 ``` 
 
-The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.3.0 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.3.0>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.3.0/ultrafast-0.3.0-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.3.0/ultrafast-0.3.0-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
+The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.4.0 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.0>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.4.0/ultrafast-0.4.0-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.4.0/ultrafast-0.4.0-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
 
 The server is also listed on [Glama](<https://glama.ai/mcp/servers/ultrafastmov/ultrafast>) and [mcpservers.org](<https://mcpservers.org/servers/ultrafastmov/ultrafast>).
 
@@ -7319,7 +7319,7 @@ Want it hosted? [Join the ultrafast Cloud waitlist](<https://ultrafast.mov/cloud
 
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.3.0, illustrated films, and exports that go on.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.0, close-up hands, figures that sit like people, cuts where they're written.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -7329,17 +7329,78 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.3.0** Illustrated films, and exports that go on
-  2. **0.2.3** Shared layers stay sharp, less GPU memory
-  3. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  4. **0.2.1** Fixes found converting Lottie files
-  5. **0.2.0** Smaller files, sooner
-  6. **0.1.1** Every deliverable from one document
-  7. **0.1.0** The first release
+  1. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  2. **0.3.0** Illustrated films, and exports that go on
+  3. **0.2.3** Shared layers stay sharp, less GPU memory
+  4. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  5. **0.2.1** Fixes found converting Lottie files
+  6. **0.2.0** Smaller files, sooner
+  7. **0.1.1** Every deliverable from one document
+  8. **0.1.0** The first release
+
+0.4.0
+
+16 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.0>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.3.0...v0.4.0>)
+
+## Close-up hands, figures that sit like people, cuts where they're written
+
+hand: close-up hands. uf estimate --memory. Figures sit, walk and hold things more like people. Less GPU memory. Cuts land where they are written.
+
+**New**
+
+  * **`hand`: close-up hands.** A hand drawn as one shape from a posed skeleton, with poses (`open`, `grip`, `point` and more), fingers you can key one by one, reaches that put a fingertip on a point, and points (`grip`, `palm`, each fingertip) that what it holds sticks to. Its `size` and `arm` can be keyed.
+  * **`uf estimate --memory`** says how much GPU memory an export will take at its peak, and names the layers a frame holds as it begins. On a 4K test film with motion blur it said 20.0 GiB, and the export peaked at 20.0 GiB.
+  * **Figures in films sit, walk and hold things more like people.** A figure steps as fast as it goes, both feet alike, and lands without dropping. A head eases between its look keys. A hand gets to what it takes, brings it where it is left and holds it still. A long skirt lies over the thighs when its figure sits or crouches; a coat's skirts hang as drawn.
+  * **Seated figures keep their arms' poses.** Raised, crossed or bent arms stay as posed when a figure sits; only free hands rest on its legs. On a seat higher than its legs reach (a tall stool, a chair for a child) its feet hang, where before it stood in front of the seat.
+
+**Better**
+
+  * **Less GPU memory.** Motion blur holds a few textures a frame however many layers move (a 4K vertical test film went from out of memory on a 32 GB card to 5.5 GB). The shots on either side of a cut are no longer held at once (a 4K film's peak went from 26.3 to 20.0 GiB). A still soft-edged path holds only what it covers, not two whole frames: 40 feathered paths at 4K went from 5.6 to 0.7 GiB.
+  * **Faster motion blur.** Blurred frames look each layer and camera up once for all their samples: a 1080p frame with 8 samples takes 22% less time.
+  * **Long films** are planned twenty seconds at a time, and a frame does no work for the shots it doesn't show.
+  * **`uf inspect` and `ultrafast_inspect` list what is on screen as it is painted**, the bottom first.
+  * **A film's shots are found under grain or captions.** `--shot`, `uf look` and the shot list read the one sequence under the output, not only an output that is a sequence.
+  * **Toon light keeps colors far from the light's own.** Warm light turned blue cloth's lit edge violet, teal a hard green, and jeans got a purple stripe by day; a lit tone now pulls a hue a quarter turn or more from the light's less, and one opposite it not at all. Shade tones are unchanged.
+  * **Raymarch glass looks cut**. Light inside it reflects off each inner face by Fresnel and leaves through several, so a cut solid's facets show many paths, not one flat patch each; a color caught by total internal reflection no longer paints a facet one pure color; glass seen in a reflection is glass, not a dark solid; and it catches the light as a highlight.
+  * **`uf check` says more:** motion blur of one sample is none, whatever `max_samples` says; a thing in a hand the body hides is drawn over that body; a figure can't reach what it is told to; keys are written out of time order. It no longer warns that a `toon` over a `hand` lights nothing.
+  * Exports say how long recording a frame waited on the GPU.
+
+**Fixes**
+
+  * **Cuts land where they are written.** A sequence moved each cut to the nearest frame, so captions, cameras and keys timed at the cut disagreed with it for a frame. A frame now shows the shot that is on at its time.
+  * **A shot is all there on its first frame under motion blur.** Half the samples of the first frame after a cut were read from before it, so a state keyed at the cut showed half there.
+  * **Keys play in time order** however they are written; a list built out of order jumped between them.
+  * **A soft shape a transform moves into place keeps all of it under motion blur.** A feathered part drawn around (0, 0) and moved by a transform lost three quarters of itself, or all of it, in blurred frames.
+  * **A path's feather follows the path's own`scale`**, as its outline does: a path at scale 0.1 with feather 550 has a 55 px soft edge, not a faint smear.
+  * **Exports match single-frame renders under motion blur.** A frame of an export could lose shapes the same frame rendered alone had: 9 of a 3,882-frame test film's frames.
+  * **Raymarch edges brighter than white are antialiased**. A pixel's samples were averaged before tone mapping, so one sample on a surface brighter than 1 whitened the pixel: the edges of glowing parts and bright reflections stayed stair-stepped however many `samples` there were. Each sample is now tone-mapped first, and the samples spread over the pixel instead of a ring.
+  * `hand`: what it holds in its `grip` stays there while its fingers tap and reach; a reach from 0 is in place on the first frame; `uf check` takes its `tones` and the fingers its pose items give.
+  * A figure's arm told to bring a point on its elbow no longer panics.
+  * A corner pin shows its source rect only, inside its quad, and draws in perspective wherever its horizon falls.
+  * A path's fill leaves the path clear where the fill is clear.
+  * A 3D object or a sound used as a picture is an error, not a crash.
+  * A vector written as one formula is shown the list it takes.
+  * On Metal, GPU memory is counted per device, as on Vulkan.
+
+**Different from 0.3.0**
+
+  * A cut not on a frame comes on the first frame after it, not the nearest; a cut-in's clock is no longer shifted to a frame.
+  * Under toon light, lit edges of blue, teal and other colors far from the light's hue are drawn closer to their own color.
+  * A path with `scale` other than 1 and a `feather` has a soft edge sized by that scale: a soft shadow or glow drawn as a scaled path comes out tighter.
+  * Sizes print as KiB, MiB and GiB (the powers of 1024 they always were); JSON output is still in bytes.
+  * `raymarch` with more than one sample draws edges a little differently, and its glass differently throughout.
+  * A seated figure with a posed arm keeps it, and one on a high seat sits with its feet hanging.
+
+**SDKs**
+
+  * Python and TypeScript go to 0.1.6, with types for `hand` and the new description of a path's `feather`.
 
 0.3.0
 
-4 December 2026Latest
+4 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.3.0>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.2.3...v0.3.0>)
@@ -8638,7 +8699,7 @@ Want it hosted? [Join the ultrafast Cloud waitlist](<https://ultrafast.mov/cloud
 
 ---
 
-# Op reference · all 105 ops · ultrafast docs
+# Op reference · all 106 ops · ultrafast docs
 
 > Every ultrafast op with its ports, params, types and defaults: text, paths, video, captions, blocks, 3D, particles, fluid, shaders, transitions and looks.
 
@@ -8646,7 +8707,7 @@ URL: https://ultrafast.mov/docs/ops/
 
 Docs
 
-# 105 ops
+# 106 ops
 
 Every op with its ports, params, types and defaults. `uf ops` prints the same as JSON.
 
@@ -8700,7 +8761,7 @@ Every op with its ports, params, types and defaults. `uf ops` prints the same as
   9. Shaders (1)
   10. Scenes, shots and cameras (6)
   11. Things stuck to things (2)
-  12. Figures and light (5)
+  12. Figures and light (6)
   13. Sky, weather, fire and water (22)
   14. Looks (17)
 
@@ -8824,7 +8885,7 @@ trim_end| number| 0..1 of length (animate for draw-on) · default `1`
 stroke_color| color| with `stroke`: fill with `color` and outline in this  
 rough| vec2 | number| an uneven, hand-cut edge: [how far px, how long each unevenness is px] · default `0`  
 boil| number| times a second a rough edge is drawn anew · default `0`  
-feather| number| softens the edge px · default `0`  
+feather| number| softens the edge px, sized with the path like its outline · default `0`  
 texture| enum(none | paper | grain | brush | hatch | stipple | mottle | weave | fur | halftone)| marks that shade the paint and move, turn and zoom with the shape · default `none`  
 texture_amount| number| 0..1, how strong · default `0.35`  
 texture_scale| number| size of the marks · default `1`  
@@ -8997,9 +9058,9 @@ space| enum(linear | srgb)| blend space · default `linear`
   
 ### composite (fg, bg)
 
-Porter-Duff operators
+Porter-Duff operators, and multiply: each channel and the alpha of fg times bg's (shows only where both are)
 
-operator| enum(in | out | atop | xor | plus | over)| operator · default `over`  
+operator| enum(in | out | atop | xor | plus | over | multiply)| operator · default `over`  
 ---|---|---  
   
 ### mask (source, matte)
@@ -9146,7 +9207,7 @@ skew| number| degrees · default `0`
   
 ### corner_pin (source)
 
-perspective: map the frame (or source_rect) to four corners
+perspective: map the frame (or source_rect) to four corners; only that shows, inside them
 
 corners| number[]| [tl, tr, br, bl] as 8 numbers · default `frame corners`  
 ---|---|---  
@@ -9615,7 +9676,7 @@ seed| number| another arrangement · default `1`
 
 ### snap
 
-things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera's look on a hoof) through any camera, depth and blur; nothing reads it
+things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera's look on a hoof) through any camera, depth and blur; a hand that takes or leaves a thing gets there by itself, and doesn't swing while it holds; nothing reads it
 
 ### touch
 
@@ -9631,11 +9692,12 @@ position| vec2| where it stands px · default `[0,0]`
 ---|---|---  
 scale| number| size · default `1`  
 flip| bool| it faces left · default `false`  
-gait| enum(none | idle | walk | run | trot | gallop)| how its legs step as it travels; idle: feet stay where they stand; none: legs are joints like any others · default `none`  
-travel| number| px it has gone the way it faces; animate it, and feet stay where they land · default `0`  
+gait| enum(none | idle | walk | run | trot | gallop)| how its legs step as it travels: as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others · default `none`  
+travel| number| px it has gone the way it faces; animate it and it steps as fast as it goes, feet staying where they land (a walk: about 0.75 of its height a second; ease where it sets off and stops; stopped anywhere it finishes its step; under way at 0, it is shown walking) · default `0`  
 in_place| bool| it steps, and `travel` does not move it · default `false`  
-stride| number| px a stride takes it, before `scale` · default `by its gait and legs`  
-lift| number| px feet lift · default `by its gait and legs`  
+stride| number| px a stride (two steps) takes it, before `scale`; leave it out: it steps as people do at that speed · default `as fast as it goes`  
+lift| number| px feet lift · default `by its steps`  
+tall| number| metres it stands (four legs: at the shoulder), for how quickly it steps: a child about 1.2 · default `1.7 (four legs: 1.2)`  
 planted| number| 0..1, how much feet keep to the ground (0: legs as posed) · default `1`  
 pose_*| number| pose_<name>: 0..1, how much of a pose; several add up · default `0`  
 turn_*| number| turn_<bone>: degrees on top of its poses · default `0`  
@@ -9652,6 +9714,38 @@ blink| number| 1: it blinks now and then · default `0`
 talk| number| 0..1, how much its mouth chatters · default `0`  
 mouth| number| 0..1, how open its mouth is; drive it with {"audio": ...} to follow a voice · default `0`  
 seed| number| other blinks and chatter · default `1`  
+  
+### hand (sleeve)
+
+a close-up hand drawn as one shape from a posed 3D skeleton (wrist, palm, three bones a finger, a thumb), turned and seen as the camera sees it: one outline under a `toon`, fingers always joined to the palm, lines where fingers touch, nails that face the camera. Items move it between poses, press its fingers and put a fingertip on a point. The names `point` takes are its points to stick things to (`hand.grip`), each facing its way for `turn`. For hands bigger than about 60 px; people's own hands at a distance stay as they are
+
+side| enum(right | left)| which hand · default `right`  
+---|---|---  
+size| number| px a millimetre: a hand is about 180 mm long, so 2 draws it about 360 px long · default `2`  
+position| vec2| where its `point` is px (with `touch` items and none: where they put it) · default `[0,0]`  
+point| enum(wrist | palm | grip | thumb | index | middle | ring | little)| the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, or a fingertip · default `wrist`  
+yaw| number| degrees it turns on the screen, clockwise. All 0: the fingers point right and the back of the hand faces the camera (a right hand's thumb up, a left hand's down) · default `0`  
+pitch| number| degrees the fingers tip away from the camera, into the picture · default `0`  
+roll| number| degrees it turns about the forearm: 90 the thumb side to the camera, 180 the palm · default `0`  
+pose| enum(rest | type | point | press | flat | grip | fist | pinch | hold | open)| its pose until an item says another; a closed pose's thumb rests on its finger · default `rest`  
+index| number | number[]| the index on top of the pose: one number bends it further (1: a key pressed to its bottom), four numbers are its angles: three bends toward the palm (degrees) and how far it spreads (-1..1). Also `middle`, `ring`, `little`; `thumb` takes five: radial, palmar, toward, and its two bends  
+middle| number | number[]| as `index`  
+ring| number | number[]| as `index`  
+little| number | number[]| as `index`  
+thumb| number | number[]| as `index`, five angles  
+wrist| vec2| [degrees it bends back, degrees it bends to the side] · default `the pose's`  
+arm| number| mm of forearm drawn back from the wrist · default `230`  
+arrive| number| s it takes to come from `position` to its first `touch` · default `0.35`  
+skin| color| its skin · default `#d09a78`  
+nail| color| its nails · default `#f1c9b8`  
+line| color| the lines where fingers touch · default `#6e3a30`  
+tones| text| under `toon`: the skin's own base, shade and lit colors instead of the mood's, as a path's `tones`: "#c98a6a #8c4f33 #e6ad8a"  
+lit_width| number| px of its lit edge under a `toon` · default `2.5`  
+shade_width| number| px of its shaded edge under a `toon` · default `5`  
+sleeve| color| a sleeve in this color from just short of the wrist on past the elbow and out of the frame (none: a bare arm). Or draw your own and give it as the `sleeve` input: drawn in mm with the wrist at (0, 0) and the forearm toward -x (it is about 56 mm across at the wrist), long enough to leave the frame, it rides the forearm  
+cuff| color| a band at the sleeve's end in this color  
+layer| enum(all | behind | in_front)| for a hand round a thing it holds: two `hand` nodes alike but for this, the thing between them; `in_front` draws only the pieces `in_front` names · default `all`  
+in_front| text| the pieces in front of a held thing: arm, carpal, meta_<finger>, hypo, thumb_0, web, thumb_1, thumb_2, <finger>_0.._2, or a finger's name for all of it · default `thumb_1 thumb_2`  
   
 ### toon (source)
 

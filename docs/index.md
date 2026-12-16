@@ -159,6 +159,6 @@ The requests are in [HTTP API](<https://ultrafast.mov/docs/api/>). A hosted vers
 ## Next
 
   * [The document](<https://ultrafast.mov/docs/documents/>): format, nodes, animation, timing and components.
-  * [Op reference](<https://ultrafast.mov/docs/ops/>): all 105 ops with their params.
+  * [Op reference](<https://ultrafast.mov/docs/ops/>): all 106 ops with their params.
   * [CLI](<https://ultrafast.mov/docs/cli/>) and [HTTP API](<https://ultrafast.mov/docs/api/>).
   * [Examples](<https://ultrafast.mov/examples/>): every video there links to its document.

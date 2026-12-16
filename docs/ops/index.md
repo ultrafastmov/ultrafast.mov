@@ -1,4 +1,4 @@
-# Op reference · all 105 ops · ultrafast docs
+# Op reference · all 106 ops · ultrafast docs
 
 > Every ultrafast op with its ports, params, types and defaults: text, paths, video, captions, blocks, 3D, particles, fluid, shaders, transitions and looks.
 
@@ -6,7 +6,7 @@ URL: https://ultrafast.mov/docs/ops/
 
 Docs
 
-# 105 ops
+# 106 ops
 
 Every op with its ports, params, types and defaults. `uf ops` prints the same as JSON.
 
@@ -60,7 +60,7 @@ Every op with its ports, params, types and defaults. `uf ops` prints the same as
   9. Shaders (1)
   10. Scenes, shots and cameras (6)
   11. Things stuck to things (2)
-  12. Figures and light (5)
+  12. Figures and light (6)
   13. Sky, weather, fire and water (22)
   14. Looks (17)
 
@@ -184,7 +184,7 @@ trim_end| number| 0..1 of length (animate for draw-on) · default `1`
 stroke_color| color| with `stroke`: fill with `color` and outline in this  
 rough| vec2 | number| an uneven, hand-cut edge: [how far px, how long each unevenness is px] · default `0`  
 boil| number| times a second a rough edge is drawn anew · default `0`  
-feather| number| softens the edge px · default `0`  
+feather| number| softens the edge px, sized with the path like its outline · default `0`  
 texture| enum(none | paper | grain | brush | hatch | stipple | mottle | weave | fur | halftone)| marks that shade the paint and move, turn and zoom with the shape · default `none`  
 texture_amount| number| 0..1, how strong · default `0.35`  
 texture_scale| number| size of the marks · default `1`  
@@ -357,9 +357,9 @@ space| enum(linear | srgb)| blend space · default `linear`
   
 ### composite (fg, bg)
 
-Porter-Duff operators
+Porter-Duff operators, and multiply: each channel and the alpha of fg times bg's (shows only where both are)
 
-operator| enum(in | out | atop | xor | plus | over)| operator · default `over`  
+operator| enum(in | out | atop | xor | plus | over | multiply)| operator · default `over`  
 ---|---|---  
   
 ### mask (source, matte)
@@ -506,7 +506,7 @@ skew| number| degrees · default `0`
   
 ### corner_pin (source)
 
-perspective: map the frame (or source_rect) to four corners
+perspective: map the frame (or source_rect) to four corners; only that shows, inside them
 
 corners| number[]| [tl, tr, br, bl] as 8 numbers · default `frame corners`  
 ---|---|---  
@@ -975,7 +975,7 @@ seed| number| another arrangement · default `1`
 
 ### snap
 
-things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera's look on a hoof) through any camera, depth and blur; nothing reads it
+things that stay where they touch, a line each: a point of one stuck to a point of another (a cup in a hand, a foot on a rung, a shadow under its owner, a camera's look on a hoof) through any camera, depth and blur; a hand that takes or leaves a thing gets there by itself, and doesn't swing while it holds; nothing reads it
 
 ### touch
 
@@ -991,11 +991,12 @@ position| vec2| where it stands px · default `[0,0]`
 ---|---|---  
 scale| number| size · default `1`  
 flip| bool| it faces left · default `false`  
-gait| enum(none | idle | walk | run | trot | gallop)| how its legs step as it travels; idle: feet stay where they stand; none: legs are joints like any others · default `none`  
-travel| number| px it has gone the way it faces; animate it, and feet stay where they land · default `0`  
+gait| enum(none | idle | walk | run | trot | gallop)| how its legs step as it travels: as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others · default `none`  
+travel| number| px it has gone the way it faces; animate it and it steps as fast as it goes, feet staying where they land (a walk: about 0.75 of its height a second; ease where it sets off and stops; stopped anywhere it finishes its step; under way at 0, it is shown walking) · default `0`  
 in_place| bool| it steps, and `travel` does not move it · default `false`  
-stride| number| px a stride takes it, before `scale` · default `by its gait and legs`  
-lift| number| px feet lift · default `by its gait and legs`  
+stride| number| px a stride (two steps) takes it, before `scale`; leave it out: it steps as people do at that speed · default `as fast as it goes`  
+lift| number| px feet lift · default `by its steps`  
+tall| number| metres it stands (four legs: at the shoulder), for how quickly it steps: a child about 1.2 · default `1.7 (four legs: 1.2)`  
 planted| number| 0..1, how much feet keep to the ground (0: legs as posed) · default `1`  
 pose_*| number| pose_<name>: 0..1, how much of a pose; several add up · default `0`  
 turn_*| number| turn_<bone>: degrees on top of its poses · default `0`  
@@ -1012,6 +1013,38 @@ blink| number| 1: it blinks now and then · default `0`
 talk| number| 0..1, how much its mouth chatters · default `0`  
 mouth| number| 0..1, how open its mouth is; drive it with {"audio": ...} to follow a voice · default `0`  
 seed| number| other blinks and chatter · default `1`  
+  
+### hand (sleeve)
+
+a close-up hand drawn as one shape from a posed 3D skeleton (wrist, palm, three bones a finger, a thumb), turned and seen as the camera sees it: one outline under a `toon`, fingers always joined to the palm, lines where fingers touch, nails that face the camera. Items move it between poses, press its fingers and put a fingertip on a point. The names `point` takes are its points to stick things to (`hand.grip`), each facing its way for `turn`. For hands bigger than about 60 px; people's own hands at a distance stay as they are
+
+side| enum(right | left)| which hand · default `right`  
+---|---|---  
+size| number| px a millimetre: a hand is about 180 mm long, so 2 draws it about 360 px long · default `2`  
+position| vec2| where its `point` is px (with `touch` items and none: where they put it) · default `[0,0]`  
+point| enum(wrist | palm | grip | thumb | index | middle | ring | little)| the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, or a fingertip · default `wrist`  
+yaw| number| degrees it turns on the screen, clockwise. All 0: the fingers point right and the back of the hand faces the camera (a right hand's thumb up, a left hand's down) · default `0`  
+pitch| number| degrees the fingers tip away from the camera, into the picture · default `0`  
+roll| number| degrees it turns about the forearm: 90 the thumb side to the camera, 180 the palm · default `0`  
+pose| enum(rest | type | point | press | flat | grip | fist | pinch | hold | open)| its pose until an item says another; a closed pose's thumb rests on its finger · default `rest`  
+index| number | number[]| the index on top of the pose: one number bends it further (1: a key pressed to its bottom), four numbers are its angles: three bends toward the palm (degrees) and how far it spreads (-1..1). Also `middle`, `ring`, `little`; `thumb` takes five: radial, palmar, toward, and its two bends  
+middle| number | number[]| as `index`  
+ring| number | number[]| as `index`  
+little| number | number[]| as `index`  
+thumb| number | number[]| as `index`, five angles  
+wrist| vec2| [degrees it bends back, degrees it bends to the side] · default `the pose's`  
+arm| number| mm of forearm drawn back from the wrist · default `230`  
+arrive| number| s it takes to come from `position` to its first `touch` · default `0.35`  
+skin| color| its skin · default `#d09a78`  
+nail| color| its nails · default `#f1c9b8`  
+line| color| the lines where fingers touch · default `#6e3a30`  
+tones| text| under `toon`: the skin's own base, shade and lit colors instead of the mood's, as a path's `tones`: "#c98a6a #8c4f33 #e6ad8a"  
+lit_width| number| px of its lit edge under a `toon` · default `2.5`  
+shade_width| number| px of its shaded edge under a `toon` · default `5`  
+sleeve| color| a sleeve in this color from just short of the wrist on past the elbow and out of the frame (none: a bare arm). Or draw your own and give it as the `sleeve` input: drawn in mm with the wrist at (0, 0) and the forearm toward -x (it is about 56 mm across at the wrist), long enough to leave the frame, it rides the forearm  
+cuff| color| a band at the sleeve's end in this color  
+layer| enum(all | behind | in_front)| for a hand round a thing it holds: two `hand` nodes alike but for this, the thing between them; `in_front` draws only the pieces `in_front` names · default `all`  
+in_front| text| the pieces in front of a held thing: arm, carpal, meta_<finger>, hypo, thumb_0, web, thumb_1, thumb_2, <finger>_0.._2, or a finger's name for all of it · default `thumb_1 thumb_2`  
   
 ### toon (source)
 
