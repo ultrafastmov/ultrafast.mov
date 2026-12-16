@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.0, close-up hands, figures that sit like people, cuts where they're written.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.1, uf edit saves the document.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,18 +10,38 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
-  2. **0.3.0** Illustrated films, and exports that go on
-  3. **0.2.3** Shared layers stay sharp, less GPU memory
-  4. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  5. **0.2.1** Fixes found converting Lottie files
-  6. **0.2.0** Smaller files, sooner
-  7. **0.1.1** Every deliverable from one document
-  8. **0.1.0** The first release
+  1. **0.4.1** uf edit saves the document
+  2. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  3. **0.3.0** Illustrated films, and exports that go on
+  4. **0.2.3** Shared layers stay sharp, less GPU memory
+  5. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  6. **0.2.1** Fixes found converting Lottie files
+  7. **0.2.0** Smaller files, sooner
+  8. **0.1.1** Every deliverable from one document
+  9. **0.1.0** The first release
+
+0.4.1
+
+16 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.1>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.0...v0.4.1>)
+
+## uf edit saves the document
+
+uf edit saves the edited document, as ultrafast_edit does, instead of only saying what kind of change it was.
+
+**Fixes**
+
+  * **`uf edit` saves the document.** `uf edit film.json edits.json` printed the kind of change and exited 0, but saved nothing unless given `--out`, so the skill's own way to change a film from the command line changed nothing and said nothing. It now saves film.json, as `ultrafast_edit` does, and says where: `Structure -> film.json`. `--out other.json` saves the result there instead and leaves film.json as it was. A batch that fails still saves nothing. The skill says so too, and that 0.4.0 and older need `--out film.json`.
+
+**Different from 0.4.0**
+
+  * `uf edit` without `--out` writes the document it was given, and prints where after the kind of change.
 
 0.4.0
 
-16 December 2026Latest
+16 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.0>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.3.0...v0.4.0>)

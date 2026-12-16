@@ -64,7 +64,7 @@ Docs
 `uf new <template> <out.json>`| Start from a template: `vertical`, `title`, `square`, `promo`, `explainer`, `product` ([all six](<https://ultrafast.mov/templates/>)).  
 ---|---  
 `uf check <doc.json>`| Problems without rendering: unknown ops, misspelled params, keys a node or its timing doesn't take, bad values, broken shaders, missing files.  
-`uf edit <doc.json> <edits.json>`| Apply an edit batch; prints what kind of change it was.  
+`uf edit <doc.json> <edits.json>`| Apply an edit batch and save the document (`--out other.json` saves it there instead); prints what kind of change it was.  
 `uf live <doc.json> [--port 7878]`| A realtime player and JSON-lines edit server; reloads the file when it changes. `--compare ref.mp4` shows a reference split against it.  
 `uf send '<json>'`| Send one request to a live session.  
 `uf record <doc> <script> <out.mp4>`| Play a document while applying a script of edits, and film the player.  
