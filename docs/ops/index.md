@@ -657,7 +657,7 @@ environment| enum(studio | room | night | sky | lightbox | horizon)| what reflec
 background| text| environment, transparent (to composite over 2D), or a color · default `environment`  
 background_level| number| brightness of an environment background · default `0.35`  
 exposure| number| before tone mapping · default `1`  
-samples| number| rays per pixel (1..8), jittered · default `2`  
+samples| number| rays per pixel (1..8), jittered; a pixel that meets glass takes 16, and the export's quality level sets both (draft: as asked, high: 8 and 64, master: 32 and 256) · default `2`  
 bounce| bool| trace one reflection bounce for glossy surfaces · default `true`  
 ior| number| glass index of refraction (materials with metallic < 0, preset 9) · default `1.5`  
 dispersion| number| glass color splitting (0 none, 2 strong) · default `1`  

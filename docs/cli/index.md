@@ -77,7 +77,7 @@ One document gives every deliverable. The same settings work as `uf export` flag
 
 Formats| `.mp4`, `.mov`, `.mkv`, `.webm`, `.gif`; a folder (`frames/`) or a pattern (`frames/{frame:05}.exr`) for a PNG or EXR sequence, with the sound beside it as `audio.wav`; `.wav`, `.mp3`, `.m4a`, `.flac`, `.opus` for the sound alone. `--format` names one.  
 ---|---  
-`--quality draft|standard|high|master`| `draft` is a fast preview: no motion blur and the fastest encode. `standard` is the default. `high` takes more motion-blur samples and a slower encode, for uploads that get re-encoded. `master` takes twice the samples and the best encode. The shutter never changes, so the look stays the document's.  
+`--quality draft|standard|high|master`| `draft` is a fast preview: no motion blur, a raymarch's rays as the document asks, and the fastest encode. `standard` is the default; a raymarch pixel that meets glass takes 16 rays. `high` takes more motion-blur samples, at least 8 rays a raymarch pixel (64 on glass) and a slower encode, for uploads that get re-encoded. `master` takes twice the samples, 32 rays a raymarch pixel (256 on glass) and the best encode. The shutter never changes, so the look stays the document's.  
 `--size 720p|1080p|1440p|4k|WxH`, `--scale S`| Renders at that size, sharp; it is not an upscale. `720p` is the short side, so a vertical film stays vertical.  
 `--fps N`| Another frame rate (`29.97` and `30000/1001` work); the film plays at the same speed. GIFs default to at most 30.  
 `--codec h264|hevc|av1|vp9|prores`| The default is H.264 (VP9 in `.webm`). `--prores-profile proxy|light|standard|hq|4444|4444-xq` defaults to `hq`.  

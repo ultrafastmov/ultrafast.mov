@@ -787,7 +787,7 @@
         <tr><td>background</td><td>text</td><td>environment, transparent (to composite over 2D), or a color · <span class="def">default <code>environment</code></span></td></tr>
         <tr><td>background_level</td><td>number</td><td>brightness of an environment background · <span class="def">default <code>0.35</code></span></td></tr>
         <tr><td>exposure</td><td>number</td><td>before tone mapping · <span class="def">default <code>1</code></span></td></tr>
-        <tr><td>samples</td><td>number</td><td>rays per pixel (1..8), jittered · <span class="def">default <code>2</code></span></td></tr>
+        <tr><td>samples</td><td>number</td><td>rays per pixel (1..8), jittered; a pixel that meets glass takes 16, and the export&#39;s quality level sets both (draft: as asked, high: 8 and 64, master: 32 and 256) · <span class="def">default <code>2</code></span></td></tr>
         <tr><td>bounce</td><td>bool</td><td>trace one reflection bounce for glossy surfaces · <span class="def">default <code>true</code></span></td></tr>
         <tr><td>ior</td><td>number</td><td>glass index of refraction (materials with metallic &lt; 0, preset 9) · <span class="def">default <code>1.5</code></span></td></tr>
         <tr><td>dispersion</td><td>number</td><td>glass color splitting (0 none, 2 strong) · <span class="def">default <code>1</code></span></td></tr>

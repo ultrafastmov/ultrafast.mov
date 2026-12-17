@@ -4396,7 +4396,7 @@ One document gives every deliverable. The same settings work as `uf export` flag
 
 Formats| `.mp4`, `.mov`, `.mkv`, `.webm`, `.gif`; a folder (`frames/`) or a pattern (`frames/{frame:05}.exr`) for a PNG or EXR sequence, with the sound beside it as `audio.wav`; `.wav`, `.mp3`, `.m4a`, `.flac`, `.opus` for the sound alone. `--format` names one.  
 ---|---  
-`--quality draft|standard|high|master`| `draft` is a fast preview: no motion blur and the fastest encode. `standard` is the default. `high` takes more motion-blur samples and a slower encode, for uploads that get re-encoded. `master` takes twice the samples and the best encode. The shutter never changes, so the look stays the document's.  
+`--quality draft|standard|high|master`| `draft` is a fast preview: no motion blur, a raymarch's rays as the document asks, and the fastest encode. `standard` is the default; a raymarch pixel that meets glass takes 16 rays. `high` takes more motion-blur samples, at least 8 rays a raymarch pixel (64 on glass) and a slower encode, for uploads that get re-encoded. `master` takes twice the samples, 32 rays a raymarch pixel (256 on glass) and the best encode. The shutter never changes, so the look stays the document's.  
 `--size 720p|1080p|1440p|4k|WxH`, `--scale S`| Renders at that size, sharp; it is not an upscale. `720p` is the short side, so a vertical film stays vertical.  
 `--fps N`| Another frame rate (`29.97` and `30000/1001` work); the film plays at the same speed. GIFs default to at most 30.  
 `--codec h264|hevc|av1|vp9|prores`| The default is H.264 (VP9 in `.webm`). `--prores-profile proxy|light|standard|hq|4444|4444-xq` defaults to `hq`.  
@@ -5109,7 +5109,7 @@ The ultrafast MCP server gives your agent 21 tools to write a video, look at its
 
 macOS on Apple silicon and Linux x86_64. Every parameter is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>).
 
-ultrafast MCP server, v0.4.1
+ultrafast MCP server, v0.4.2
 
 tools over stdio, uf mcp
     21
@@ -5159,7 +5159,7 @@ The pottery teaser from the [examples](<https://ultrafast.mov/examples/>): its f
 
 ## 21 tools, in six groups.
 
-As `uf mcp` lists them in v0.4.1. The remote server has the 16 that don't read or write files on your machine.
+As `uf mcp` lists them in v0.4.2. The remote server has the 16 that don't read or write files on your machine.
 
 ### Write
 
@@ -5284,11 +5284,11 @@ claude mcp add --transport http ultrafast http://localhost:8080/mcp \
 ```
 io.github.ultrafastmov/ultrafast
 
-ultrafast-0.4.1-macos-arm64.mcpb
-ultrafast-0.4.1-linux-x86_64.mcpb
+ultrafast-0.4.2-macos-arm64.mcpb
+ultrafast-0.4.2-linux-x86_64.mcpb
 ``` 
 
-The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.4.1 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.1>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.4.1/ultrafast-0.4.1-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.4.1/ultrafast-0.4.1-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
+The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.4.2 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.2>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.4.2/ultrafast-0.4.2-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.4.2/ultrafast-0.4.2-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
 
 The server is also listed on [Glama](<https://glama.ai/mcp/servers/ultrafastmov/ultrafast>) and [mcpservers.org](<https://mcpservers.org/servers/ultrafastmov/ultrafast>).
 
@@ -7319,7 +7319,7 @@ Want it hosted? [Join the ultrafast Cloud waitlist](<https://ultrafast.mov/cloud
 
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.1, uf edit saves the document.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.2, raymarch glass rims as lines.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -7329,19 +7329,42 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.4.1** uf edit saves the document
-  2. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
-  3. **0.3.0** Illustrated films, and exports that go on
-  4. **0.2.3** Shared layers stay sharp, less GPU memory
-  5. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  6. **0.2.1** Fixes found converting Lottie files
-  7. **0.2.0** Smaller files, sooner
-  8. **0.1.1** Every deliverable from one document
-  9. **0.1.0** The first release
+  1. **0.4.2** Raymarch glass rims as lines
+  2. **0.4.1** uf edit saves the document
+  3. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  4. **0.3.0** Illustrated films, and exports that go on
+  5. **0.2.3** Shared layers stay sharp, less GPU memory
+  6. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  7. **0.2.1** Fixes found converting Lottie files
+  8. **0.2.0** Smaller files, sooner
+  9. **0.1.1** Every deliverable from one document
+  10. **0.1.0** The first release
+
+0.4.2
+
+17 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.2>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.1...v0.4.2>)
+
+## Raymarch glass rims as lines
+
+Raymarch glass rims are drawn as lines, not rows of dots, and the export's quality level sets how many rays a raymarch takes.
+
+**Better**
+
+  * **Raymarch glass rims are drawn as lines** (by Anton Breslavsky). Light that leaves thin glass by its rim draws lines much thinner than a pixel, and 2 or 3 rays a pixel caught them at intervals: each line came out as a row of white dots that crawled as the camera moved. A pixel whose rays meet glass anywhere, directly, at its edge or in a reflection, is now drawn again with 16 rays; every other pixel keeps `samples`. On a 1280x720 test frame of three thin lenses, the pixels more than 40 levels off a 256-ray render went from 963 to 163.
+  * **The export's quality level sets a raymarch's rays** , as it sets motion blur's samples: `draft` takes what the film asks, `standard` (and every frame looked at: `uf render`, sheets, review) 16 where a pixel meets glass, `high` at least 8 a pixel and 64 on glass, `master` 32 and 256. A film can't set them, and a raymarch inside a component takes them too.
+
+**Different from 0.4.1**
+
+  * Raymarch glass looks different at every quality level but `draft`, and takes longer: on an Apple M-series test frame with five glass elements, `standard` took 0.32 s where 0.4.1 took 0.12 s. Frames without glass take no longer.
+  * `high` and `master` exports of films with a raymarch take at least 8 and 32 rays a pixel everywhere, so those frames take longer too.
+  * The Python and npm SDKs are 0.1.7: the raymarch `samples` description says the above. Nothing else in them changed.
 
 0.4.1
 
-16 December 2026Latest
+16 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.1>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.0...v0.4.1>)
@@ -9378,7 +9401,7 @@ environment| enum(studio | room | night | sky | lightbox | horizon)| what reflec
 background| text| environment, transparent (to composite over 2D), or a color · default `environment`  
 background_level| number| brightness of an environment background · default `0.35`  
 exposure| number| before tone mapping · default `1`  
-samples| number| rays per pixel (1..8), jittered · default `2`  
+samples| number| rays per pixel (1..8), jittered; a pixel that meets glass takes 16, and the export's quality level sets both (draft: as asked, high: 8 and 64, master: 32 and 256) · default `2`  
 bounce| bool| trace one reflection bounce for glossy surfaces · default `true`  
 ior| number| glass index of refraction (materials with metallic < 0, preset 9) · default `1.5`  
 dispersion| number| glass color splitting (0 none, 2 strong) · default `1`  

@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.1, uf edit saves the document.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.2, raymarch glass rims as lines.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,19 +10,42 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.4.1** uf edit saves the document
-  2. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
-  3. **0.3.0** Illustrated films, and exports that go on
-  4. **0.2.3** Shared layers stay sharp, less GPU memory
-  5. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  6. **0.2.1** Fixes found converting Lottie files
-  7. **0.2.0** Smaller files, sooner
-  8. **0.1.1** Every deliverable from one document
-  9. **0.1.0** The first release
+  1. **0.4.2** Raymarch glass rims as lines
+  2. **0.4.1** uf edit saves the document
+  3. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  4. **0.3.0** Illustrated films, and exports that go on
+  5. **0.2.3** Shared layers stay sharp, less GPU memory
+  6. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  7. **0.2.1** Fixes found converting Lottie files
+  8. **0.2.0** Smaller files, sooner
+  9. **0.1.1** Every deliverable from one document
+  10. **0.1.0** The first release
+
+0.4.2
+
+17 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.2>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.1...v0.4.2>)
+
+## Raymarch glass rims as lines
+
+Raymarch glass rims are drawn as lines, not rows of dots, and the export's quality level sets how many rays a raymarch takes.
+
+**Better**
+
+  * **Raymarch glass rims are drawn as lines** (by Anton Breslavsky). Light that leaves thin glass by its rim draws lines much thinner than a pixel, and 2 or 3 rays a pixel caught them at intervals: each line came out as a row of white dots that crawled as the camera moved. A pixel whose rays meet glass anywhere, directly, at its edge or in a reflection, is now drawn again with 16 rays; every other pixel keeps `samples`. On a 1280x720 test frame of three thin lenses, the pixels more than 40 levels off a 256-ray render went from 963 to 163.
+  * **The export's quality level sets a raymarch's rays** , as it sets motion blur's samples: `draft` takes what the film asks, `standard` (and every frame looked at: `uf render`, sheets, review) 16 where a pixel meets glass, `high` at least 8 a pixel and 64 on glass, `master` 32 and 256. A film can't set them, and a raymarch inside a component takes them too.
+
+**Different from 0.4.1**
+
+  * Raymarch glass looks different at every quality level but `draft`, and takes longer: on an Apple M-series test frame with five glass elements, `standard` took 0.32 s where 0.4.1 took 0.12 s. Frames without glass take no longer.
+  * `high` and `master` exports of films with a raymarch take at least 8 and 32 rays a pixel everywhere, so those frames take longer too.
+  * The Python and npm SDKs are 0.1.7: the raymarch `samples` description says the above. Nothing else in them changed.
 
 0.4.1
 
-16 December 2026Latest
+16 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.1>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.0...v0.4.1>)
