@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.2, raymarch glass rims as lines.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.3, less GPU memory for crowds of layers.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,20 +10,44 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.4.2** Raymarch glass rims as lines
-  2. **0.4.1** uf edit saves the document
-  3. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
-  4. **0.3.0** Illustrated films, and exports that go on
-  5. **0.2.3** Shared layers stay sharp, less GPU memory
-  6. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  7. **0.2.1** Fixes found converting Lottie files
-  8. **0.2.0** Smaller files, sooner
-  9. **0.1.1** Every deliverable from one document
-  10. **0.1.0** The first release
+  1. **0.4.3** Less GPU memory for crowds of layers
+  2. **0.4.2** Raymarch glass rims as lines
+  3. **0.4.1** uf edit saves the document
+  4. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  5. **0.3.0** Illustrated films, and exports that go on
+  6. **0.2.3** Shared layers stay sharp, less GPU memory
+  7. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  8. **0.2.1** Fixes found converting Lottie files
+  9. **0.2.0** Smaller files, sooner
+  10. **0.1.1** Every deliverable from one document
+  11. **0.1.0** The first release
+
+0.4.3
+
+18 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.3>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.2...v0.4.3>)
+
+## Less GPU memory for crowds of layers
+
+A frame gives each layer's texture back once nothing more reads it, soft edges on wide paths stay under a pan, and grain shown big is smooth.
+
+**Fixes**
+
+  * **A frame gives a layer's texture back once nothing more reads it.** Every vector layer, blur and off-frame composite kept its texture until the frame was done, so a camera close on a crowd of drawn figures, hundreds of large parts, needed more GPU memory than a 32 GB card has: a 4K shot of a low camera moving past a crowd's legs was estimated at 28 GiB a frame. Now a layer's texture goes back to the pool as soon as what reads it has run, and later layers draw into it. That shot exports at 4K with a peak of 13.8 GiB, as fast as before and with the same pictures. Layers that hold still are kept from frame to frame as before.
+  * **A soft edge on a wide path stays as a camera pans along it.** A path more than three frames wide with a soft edge (a soft-edged ground, say) was cut back to the frames around where the camera was, and about two frames into a pan the part the camera looked at was no longer drawn: the ground vanished. Smaller sizes (previews) lost it sooner.
+  * **Grain shown bigger than it is drawn is smooth, not squares.** A part drawn small and shown larger, or a large `texture_scale`, made each grain speck more than two pixels wide on screen, and the grain showed as a mosaic of squares. From two to four pixels a speck now turns into smooth noise of the same size and strength. Grain at its own size is unchanged.
+
+**Different from 0.4.2**
+
+  * `uf estimate --memory` finds lower peaks for films with many moving layers, and names a layer let go of during the frame "while drawn".
+  * Grain whose specks show more than two pixels wide, and soft edges on wide paths under a pan, look as above. Every other picture compared with 0.4.2's is the same.
+  * The Python and npm SDKs stay at 0.1.7: nothing in them changed.
 
 0.4.2
 
-17 December 2026Latest
+17 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.2>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.1...v0.4.2>)
