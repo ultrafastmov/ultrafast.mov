@@ -272,6 +272,19 @@
   },
   "component": {
    "properties": {
+    "bounds": {
+     "description": "where it draws, around its own (0, 0): left, top, right, bottom px; a figure that walks to it stops beside that",
+     "items": {
+      "type": "number"
+     },
+     "maxItems": 4,
+     "minItems": 4,
+     "type": "array"
+    },
+    "held": {
+     "description": "how a hand has it by its `grip`, in a word (cup, pen): a figure that takes it has its setting `cup_near` (or `cup_far`) at 1 for as long, and has it at its point `cup_near` when there is one, else in its hand",
+     "type": "string"
+    },
     "inputs": {
      "description": "image input port names",
      "items": {
@@ -322,6 +335,13 @@
     "rest": {
      "description": "the node inside that takes params the component has none of",
      "type": "string"
+    },
+    "sizes": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "description": "px across what it draws at some of its points: two things that meet at points which both say so are made to fit (a hat, and the head it is on)",
+     "type": "object"
     }
    },
    "required": [
@@ -1129,6 +1149,29 @@
           ],
           "description": "under `toon`: its own base, shade and lit colors instead of the mood's, \"#a5543d #62304a #ffaa6e\""
          },
+         "tones_in": {
+          "anyOf": [
+           {
+            "enum": [
+             "day",
+             "morning",
+             "golden",
+             "dusk",
+             "fire",
+             "cave",
+             "night",
+             "flat"
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood"
+         },
          "toon": {
           "anyOf": [
            {
@@ -1142,6 +1185,20 @@
            }
           ],
           "description": "false: no light falls on it. Default: true."
+         },
+         "warm_shade": {
+          "anyOf": [
+           {
+            "type": "boolean"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "under `toon`: its shade turns no further than a warm brown (gold, brass, straw, bread), where a yellow's turns to brick red on its way to the mood's violet. Default: false."
          }
         },
         "type": "object"
@@ -1939,6 +1996,37 @@
           ],
           "description": "under `toon`: width of its lit edge px. Default: the light's."
          },
+         "mix": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "other states of this outline (a mouth open, a smile, a cheek puffed), | between them: `d` with its points moved, the same commands in the same order; `mix_by` adds any of them together"
+         },
+         "mix_by": {
+          "anyOf": [
+           {
+            "items": {
+             "type": "number"
+            },
+            "type": "array"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "how much of each shape of `mix`: 0 none, 1 all of it; animate it, or a formula for each. Default: 0."
+         },
          "morph": {
           "anyOf": [
            {
@@ -2256,7 +2344,7 @@
             "$ref": "#/$defs/component_param"
            }
           ],
-          "description": "SVG path data to morph toward; several separated by | to morph through each in turn"
+          "description": "SVG path data to morph toward; several separated by | to morph through each in turn. Written with the same commands as `d`, each piece becomes the one at its place in there; else pieces are paired so that they move least, or by size"
          },
          "tones": {
           "anyOf": [
@@ -2271,6 +2359,29 @@
            }
           ],
           "description": "under `toon`: its own base, shade and lit colors instead of the mood's, \"#a5543d #62304a #ffaa6e\""
+         },
+         "tones_in": {
+          "anyOf": [
+           {
+            "enum": [
+             "day",
+             "morning",
+             "golden",
+             "dusk",
+             "fire",
+             "cave",
+             "night",
+             "flat"
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood"
          },
          "toon": {
           "anyOf": [
@@ -2313,6 +2424,20 @@
            }
           ],
           "description": "0..1 of length. Default: 0."
+         },
+         "warm_shade": {
+          "anyOf": [
+           {
+            "type": "boolean"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "under `toon`: its shade turns no further than a warm brown (gold, brass, straw, bread), where a yellow's turns to brick red on its way to the mood's violet. Default: false."
          }
         },
         "type": "object"
@@ -7642,6 +7767,39 @@
           ],
           "description": "0..1, speed kept by a bounce. Default: 0.45."
          },
+         "box": {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "type": "string"
+             },
+             {
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "items": {
+                 "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the part of the sprite's layer a particle shows, in its shape: \"picture\" (all that is drawn) or [x,y,w,h] px. Without it a particle is a square of the layer with room around it, so smaller than its `size`"
+         },
          "color_end": {
           "anyOf": [
            {
@@ -7950,6 +8108,39 @@
           ],
           "description": "particles emitted per second; key it for bursts. Default: 60."
          },
+         "rotation": {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "items": {
+                 "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+               }
+              ]
+             },
+             {
+              "type": "number"
+             }
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "how one is turned at birth, degrees: [least, most], or one for all. Default: [0,360]."
+         },
          "seed": {
           "anyOf": [
            {
@@ -8007,7 +8198,7 @@
             "$ref": "#/$defs/component_param"
            }
           ],
-          "description": "size at birth and death, px. Default: [8,2]."
+          "description": "size at birth and death, px (of a sprite with a `box`: its longer side). Default: [8,2]."
          },
          "size_jitter": {
           "anyOf": [
@@ -8234,7 +8425,7 @@
             "$ref": "#/$defs/component_param"
            }
           ],
-          "description": "[least, most] s each copy is ahead, so they don't move as one. Default: 0."
+          "description": "[least, most] s each copy is ahead, so they don't move as one (inside a component, what it is given is read on the component's clock). Default: 0."
          },
          "colors": {
           "anyOf": [
@@ -8395,6 +8586,20 @@
            }
           ],
           "description": "how many different starts there are (fewer when they don't fit). Default: 8."
+         },
+         "most": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "no more copies than this, where a formula or a setting says how many. Default: 20000."
          },
          "opacity": {
           "anyOf": [
@@ -15745,6 +15950,28 @@
            ],
            "description": "a `do`: s it takes to be back"
           },
+          "along": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            }
+           ],
+           "description": "how far along the line `to` is (the top of a table, a bench), 0..1"
+          },
+          "angle": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            }
+           ],
+           "description": "a bone with a `tip`: the way what is there faces, degrees at rest; a hand: where its thumb points along what it holds (facing right, arms down: 0)"
+          },
           "apart": {
            "anyOf": [
             {
@@ -15754,7 +15981,7 @@
              "$ref": "#/$defs/animated"
             }
            ],
-           "description": "pick_up, put_down with both arms: px between its hands"
+           "description": "pick_up, put_down with both arms: px between its hands. walk: px it stops short of what it goes to"
           },
           "arc": {
            "anyOf": [
@@ -15797,7 +16024,7 @@
              "$ref": "#/$defs/cue"
             }
            ],
-           "description": "a `do`: s, the moment that counts: it touches the seat, takes or leaves the thing, lets go of it, leaves the ground"
+           "description": "a `do`: s, the moment that counts: it is there (it sets off in time for that, as fast as it usually goes), touches the seat, takes or leaves the thing, gets there with it, lets go of it, leaves the ground (0: sat or holding it from the first frame)"
           },
           "before": {
            "anyOf": [
@@ -15852,6 +16079,20 @@
            ],
            "description": "a bone: how much it moves with breath"
           },
+          "by": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "bring: the point of what it holds that gets there (`lip`, `tip`); with nothing in it, or `touch`: the point of the arm itself (`finger`, `hand`)"
+          },
           "carry": {
            "anyOf": [
             {
@@ -15882,9 +16123,20 @@
            "anyOf": [
             {
              "enum": [
+              "walk",
+              "run",
+              "trot",
+              "gallop",
+              "turn",
               "sit",
+              "kneel",
+              "squat",
+              "lie",
               "crouch",
               "pick_up",
+              "hold",
+              "bring",
+              "touch",
               "put_down",
               "throw",
               "startle",
@@ -15898,7 +16150,7 @@
              "type": "number"
             }
            ],
-           "description": "something it does, by the moment `at`: its hand gets to what it takes and to where it leaves it, so nothing jumps"
+           "description": "something it does, by the moment `at`. `walk`, `run` (animals: `walk`, `trot`, `gallop`): it goes to a place, a thing or somebody, faces the way it goes and stands there then (`{do: walk, to: house, at: 4}`), its feet where they come down; one after another it goes on from each, and what has it sitting or lying ends first. `turn`: it faces another way from then on. The rest: its hand gets to what it takes and to where it leaves it, so nothing jumps. `hold`: it has it already; `bring`: its hand goes somewhere with what it holds, or with nothing, and back (`{do: bring, to: mouth, at: 3, until: 4}`: it drinks); `touch`: the same with a fingertip, whatever the hand holds, or its hand closed round a handle. Or the name of one of its poses: it is in that by `at`, as far as `size` says, until `until` (`{do: bow, at: 1, until: 2}`)"
           },
           "drape": {
            "anyOf": [
@@ -15909,7 +16161,21 @@
              "$ref": "#/$defs/animated"
             }
            ],
-           "description": "a bone: cloth over the legs (skirt, robe, cloak), 0..1 how much it goes with them; its paths bend below the hips"
+           "description": "a bone: cloth over the legs (skirt, robe, cloak), 0..1 how much it goes with them; its paths bend below the hips; a long skirt with `hang` too (.85) also falls from the knees as the figure sits"
+          },
+          "from": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "$ref": "#/$defs/cue"
+            }
+           ],
+           "description": "walk, run, trot, gallop: s, when it sets off"
           },
           "hang": {
            "anyOf": [
@@ -15927,7 +16193,15 @@
             {
              "enum": [
               "over",
-              "under"
+              "under",
+              "chair",
+              "floor",
+              "heels",
+              "out",
+              "both",
+              "one",
+              "back",
+              "front"
              ]
             },
             {
@@ -15937,7 +16211,21 @@
              "type": "number"
             }
            ],
-           "description": "throw: over the shoulder, or tossed from below"
+           "description": "throw: over the shoulder, or tossed from below (under). sit: on a chair (or any seat `to` is), on the floor with its legs crossed, on its heels, or on the ground with its legs out. kneel: on both knees, or one. lie: on its back (its head to its left as it faces right), or its front. One after another it goes from one to the next: `{do: lie, to: bed}`, then `{do: sit, how: out, to: bed, at: 3}`: it sits up"
+          },
+          "idle": {
+           "anyOf": [
+            {
+             "type": "boolean"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "a pose: only of a figure that does nothing (no `do`, no `gait`): what sits by itself stands up to walk"
           },
           "lag": {
            "anyOf": [
@@ -15960,6 +16248,17 @@
             }
            ],
            "description": "throw: s, when it lands"
+          },
+          "leans": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            }
+           ],
+           "description": "a pose: degrees it leans forward from its hips, its arms hanging, its head up until it bows (35)"
           },
           "leg": {
            "anyOf": [
@@ -16068,6 +16367,34 @@
            ],
            "description": "a pose: its name; its other keys are bones and the degrees each turns"
           },
+          "raised": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "a bone: the upper bone of an arm; this shows only while that arm is up past level. For an arm drawn under the head (a collar or a hood lies on it): its art again, on a bone of its own over the head (`parent` that arm, the same `pivot`). Seen from the front or from behind, a foot: its sole, drawn down from its ankle, heel first, shows where that is turned to us"
+          },
+          "rest": {
+           "anyOf": [
+            {
+             "type": "boolean"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "a pose: how it is while nothing poses it (it stands): those that yield don't yield to it"
+          },
           "rungs": {
            "anyOf": [
             {
@@ -16078,6 +16405,17 @@
             }
            ],
            "description": "climb: px between the rungs of a ladder, one of them at `to`"
+          },
+          "scale": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            }
+           ],
+           "description": "walk, run of one seen from the front or from behind (`view`): its size there. Left out, it gets bigger as it comes nearer and smaller as it goes away, as we see it from the height of a grown-up's eyes"
           },
           "shift": {
            "anyOf": [
@@ -16103,7 +16441,26 @@
              "type": "number"
             }
            ],
-           "description": "a pose: px the whole figure moves"
+           "description": "a pose: px the whole figure moves. bring: px it stays off the place, so a formula keeps it moving there (`[\"26 * cos(t * 6)\", \"6 * sin(t * 6)\"]` stirs)"
+          },
+          "shows": {
+           "anyOf": [
+            {
+             "enum": [
+              "ahead",
+              "aside",
+              "short",
+              "long"
+             ]
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "a bone of an arm, only at times. Of a figure seen from behind: `ahead`, while what it does has that hand before its body (its forearm again, drawn before that body); `aside`, while it hasn't. Of one that faces us: `short`, while the bone looks less than half as long as it is, pointing to us (its forearm again, drawn under its hand); `long`, while it doesn't"
           },
           "size": {
            "anyOf": [
@@ -16115,6 +16472,34 @@
             }
            ],
            "description": "crouch, throw, startle: how much (a startle under 0.3 stays where it is, over that it jumps back for good)"
+          },
+          "slot": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "no bone but a place among them, for what the figure has: what is stuck to these points of it (`\"grip_near hand_near\"`: names of the component's points, or bones) is drawn here, over the items before it and under those after, however far from the figure it is in the film's own layers; its `source`, when it has one, is drawn here too (`\"$holds\"`: what the component is given), and is stuck there by itself: by its `grip` in a hand, else by its point of the slot's own name"
+          },
+          "stands": {
+           "anyOf": [
+            {
+             "type": "boolean"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "a bone: a stick or a staff in a hand, its `tip` its foot: where that would go into the ground (its owner sits down), it slides up through the hand and stands there"
           },
           "swing": {
            "anyOf": [
@@ -16151,7 +16536,7 @@
              "type": "number"
             }
            ],
-           "description": "the lower bone of an arm or leg: where it ends (wrist, sole) px; a hand: its palm; the hips: the point they sit on"
+           "description": "the lower bone of an arm or leg: where it ends (wrist, sole) px; a hand: its palm; the hips: the point they sit on; the trunk: a point of its back, what it lies on"
           },
           "to": {
            "anyOf": [
@@ -16175,7 +16560,7 @@
              "type": "number"
             }
            ],
-           "description": "a `do`: a point, by name or [x, y]: the top of the seat, the thing it takes, where its hand leaves it, where what it throws lands, what startles it, the highest hold of what it climbs (x: its near side; a second climb goes on from there)"
+           "description": "walk: where it goes: a place [x, y] (or its x), a point people stand at (`house.door`, `yard.gate`: up a step when that is on one), or a thing by its name alone: its door, or beside it; before a seat it sits down on next; to somebody, as far as one stands to talk; to any other point (`shelf.top`) as near as a hand needs. turn: left, right, around, or what it turns to. Any other `do`: a point, by name or [x, y]: the top of the seat, the ground or bed under its hips (squat: under its feet), the thing it takes, where its hand leaves or brings it, where what it throws lands, what startles it, the highest hold of what it climbs (x: its near side; a second climb goes on from there). A thing that stands in a scene is named as if it were the film's own (`yard.wheel`: sit at its seat, touch its handle, walk to where one stands at it). A point of its own needs no more than its name (`mouth`)"
           },
           "toe": {
            "anyOf": [
@@ -16187,6 +16572,17 @@
             }
            ],
            "description": "a foot: px from where it turns to the front of its sole"
+          },
+          "turn": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            }
+           ],
+           "description": "bring: degrees what it holds is turned there, from upright: a cup tips to a mouth, a jug over what it fills. sit, kneel, squat: degrees its trunk leans forward (below 0: back); lie: how far its back is up from flat (on pillows: 40)"
           },
           "until": {
            "anyOf": [
@@ -16214,7 +16610,21 @@
              "type": "number"
             }
            ],
-           "description": "a `do`: the thing, or a point of it (`log.grip`): it is stuck to the hand until that lets go"
+           "description": "a `do`: the thing, or a point of it (`log.grip`): it is stuck to the hand until that lets go. A thing whose component says how it is `held` is named alone: the hand has it by its `grip` (both do, when it has a `grip_far`) and it is put down by the point that goes there (a hat's `head` on a head), else by its `foot`"
+          },
+          "yields": {
+           "anyOf": [
+            {
+             "type": "boolean"
+            },
+            {
+             "$ref": "#/$defs/animated"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "a pose: an arm keeps it only as far as no other pose has that arm (how it holds a cup while it does nothing else)"
           }
          }
         },
@@ -16235,6 +16645,20 @@
            }
           ],
           "description": "grip_<bone>: 1 shows its `with`, 0 its own art; by itself while something is stuck to it. Default: by itself."
+         },
+         "^long_.+$": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "long_<bone>: how long it looks, of its length: less for one that points toward us or away (an arm held out to us: .5); a pose may say it too. Default: 1."
          },
          "^move_.+$": {
           "anyOf": [
@@ -16361,6 +16785,58 @@
          }
         },
         "properties": {
+         "aim_far": {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "type": "number"
+             },
+             {
+              "items": {
+               "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+             }
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the same of its far hand. Default: [0,0]."
+         },
+         "aim_near": {
+          "anyOf": [
+           {
+            "anyOf": [
+             {
+              "type": "number"
+             },
+             {
+              "items": {
+               "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+             }
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the way its near hand points the working end of a tool it has, whatever its arm does (a ladle into a pot, a trowel into the ground, a torch at a wall): degrees (0 ahead, 90 down, -90 up), and how much, 0..1. Default: [0,0]."
+         },
          "blink": {
           "anyOf": [
            {
@@ -16389,6 +16865,65 @@
           ],
           "description": "how much it breathes; 1 is calm. Default: 0."
          },
+         "dangle": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "0..1: its legs swing where they hang from a seat that is high for it (nowhere else). Default: 0."
+         },
+         "elbow_far": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the same of the far arm. Default: by `elbows`."
+         },
+         "elbow_near": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the side of the near arm its elbow is on: 1 as it is drawn, 0 toward us, -1 the other; animate it. Default: by `elbows`."
+         },
+         "elbows": {
+          "anyOf": [
+           {
+            "enum": [
+             "back",
+             "free"
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "back: they bend one way, as drawn; free: to the side that suits where the hand is (they hang below an arm held out ahead or behind), and come round toward us from one to the other. Default: back."
+         },
          "flip": {
           "anyOf": [
            {
@@ -16401,7 +16936,7 @@
             "$ref": "#/$defs/component_param"
            }
           ],
-          "description": "it faces left. Default: false."
+          "description": "it faces left (one that walks to a place faces the way it goes; with no `flip` one that sits on a seat with a back faces away from that). Default: false."
          },
          "gait": {
           "anyOf": [
@@ -16422,7 +16957,7 @@
             "$ref": "#/$defs/component_param"
            }
           ],
-          "description": "how its legs step as it travels: as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others. Default: none."
+          "description": "how its legs step as it travels (`{do: walk, to: house}` needs neither): as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others. Default: none."
          },
          "in_place": {
           "anyOf": [
@@ -16437,6 +16972,20 @@
            }
           ],
           "description": "it steps, and `travel` does not move it. Default: false."
+         },
+         "layer": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "what of it is drawn: 0 all, 1 all but its near arm and what that has, 2 that arm alone. For an arm over a table or a counter that hides the rest: the same figure again with `layer` 2, drawn after the table. Default: 0."
          },
          "lean": {
           "anyOf": [
@@ -16564,7 +17113,35 @@
             "$ref": "#/$defs/point_name"
            }
           ],
-          "description": "where it stands px. Default: [0,0]."
+          "description": "where it stands px, or a point's name (`yard.gate`); before it walks anywhere. Default: [0,0]."
+         },
+         "rise": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "0..1, how much a shoulder goes up with an arm that is up, and out after a hand; people: 1. Default: 0."
+         },
+         "rotation": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "degrees all of it is turned about where it stands, clockwise. Default: 0."
          },
          "scale": {
           "anyOf": [
@@ -16593,6 +17170,20 @@
            }
           ],
           "description": "other blinks and chatter. Default: 1."
+         },
+         "stretch": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "how much longer than drawn an arm may get for what is a little out of reach, before the body leans; people: 1.15. Default: 1."
          },
          "stride": {
           "anyOf": [
@@ -16636,6 +17227,34 @@
           ],
           "description": "metres it stands (four legs: at the shoulder), for how quickly it steps: a child about 1.2. Default: 1.7 (four legs: 1.2)."
          },
+         "tilt_far": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the same of its far hand. Default: 0."
+         },
+         "tilt_near": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "degrees clockwise that its near hand leans what it keeps upright (a broom, a cup, a tray). Default: 0."
+         },
          "travel": {
           "anyOf": [
            {
@@ -16649,6 +17268,24 @@
            }
           ],
           "description": "px it has gone the way it faces; animate it and it steps as fast as it goes, feet staying where they land (a walk: about 0.75 of its height a second; ease where it sets off and stops; stopped anywhere it finishes its step; under way at 0, it is shown walking). Default: 0."
+         },
+         "view": {
+          "anyOf": [
+           {
+            "enum": [
+             "side",
+             "front",
+             "behind"
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "how it is drawn: from the side, facing right; from the front; or from behind (its feet around (0, 0), a leg and an arm to each side). From the front it walks toward us, down the picture, and gets bigger; from behind it walks away (`{do: walk, to: [900, 1000], at: 4}`; or `gait: walk` and `position` and `scale` keyed). It sits, kneels, squats, leans, takes, holds and brings things as one from the side does; it doesn't lie down or turn round. A seat is drawn after one seen from behind, what it takes from the ground after one seen from the front. Default: side."
          }
         },
         "type": "object"
@@ -17052,6 +17689,22 @@
         "type": "array"
        },
        "params": {
+        "patternProperties": {
+         "^pose_.+$": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "pose_<name>: 0..1, how much of another pose it has over that (`pose_fist`); several share the hand. Default: 0."
+         }
+        },
         "properties": {
          "arm": {
           "anyOf": [
@@ -17094,6 +17747,20 @@
            }
           ],
           "description": "a band at the sleeve's end in this color"
+         },
+         "dim": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "0..1: darker, as a figure's far hand is (0.2). Default: 0."
          },
          "in_front": {
           "anyOf": [
@@ -17150,6 +17817,20 @@
            }
           ],
           "description": "for a hand round a thing it holds: two `hand` nodes alike but for this, the thing between them; `in_front` draws only the pieces `in_front` names. Default: all."
+         },
+         "limb": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "on a drawn arm: the `limb` of the forearm's path, so the toon lights arm and hand as one, with no edge at the wrist"
          },
          "line": {
           "anyOf": [
@@ -17262,6 +17943,7 @@
              "wrist",
              "palm",
              "grip",
+             "pen",
              "thumb",
              "index",
              "middle",
@@ -17276,7 +17958,7 @@
             "$ref": "#/$defs/component_param"
            }
           ],
-          "description": "the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, or a fingertip. Default: wrist."
+          "description": "the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, where it holds a pen (between the tips of its thumb and index), or a fingertip. Default: wrist."
          },
          "pose": {
           "anyOf": [
@@ -17290,6 +17972,7 @@
              "grip",
              "fist",
              "pinch",
+             "write",
              "hold",
              "open"
             ]
@@ -17481,6 +18164,29 @@
           ],
           "description": "under `toon`: the skin's own base, shade and lit colors instead of the mood's, as a path's `tones`: \"#c98a6a #8c4f33 #e6ad8a\""
          },
+         "tones_in": {
+          "anyOf": [
+           {
+            "enum": [
+             "day",
+             "morning",
+             "golden",
+             "dusk",
+             "fire",
+             "cave",
+             "night",
+             "flat"
+            ]
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood"
+         },
          "wrist": {
           "anyOf": [
            {
@@ -17520,6 +18226,20 @@
            }
           ],
           "description": "degrees it turns on the screen, clockwise. All 0: the fingers point right and the back of the hand faces the camera (a right hand's thumb up, a left hand's down). Default: 0."
+         },
+         "young": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "$ref": "#/$defs/animated"
+           },
+           {
+            "$ref": "#/$defs/component_param"
+           }
+          ],
+          "description": "0 a grown person's hand .. 1 a small child's: its fingers shorter and fuller (give it a child's `size` too). Default: 0."
          }
         },
         "type": "object"
@@ -19582,7 +20302,7 @@
      "additionalProperties": false,
      "properties": {
       "along": {
-       "description": "SVG path data, for a point that is a line",
+       "description": "SVG path data, for a point that is a line: what is stuck to it is at the nearest place on it, and a `position` that names it at `at`",
        "type": "string"
       },
       "angle": {

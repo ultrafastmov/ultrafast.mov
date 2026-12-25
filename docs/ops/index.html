@@ -154,6 +154,8 @@
         <tr><td>stroke</td><td>number</td><td>outline width px; 0 fills · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>softness</td><td>number</td><td>edge softness in output pixels · <span class="def">default <code>1</code></span></td></tr>
         <tr><td>tones</td><td>text</td><td>under `toon`: its own base, shade and lit colors instead of the mood&#39;s, &#34;#a5543d #62304a #ffaa6e&#34;</td></tr>
+        <tr><td>tones_in</td><td>enum(day | morning | golden | dusk | fire | cave | night | flat)</td><td>the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood</td></tr>
+        <tr><td>warm_shade</td><td>bool</td><td>under `toon`: its shade turns no further than a warm brown (gold, brass, straw, bread), where a yellow&#39;s turns to brick red on its way to the mood&#39;s violet · <span class="def">default <code>false</code></span></td></tr>
         <tr><td>toon</td><td>bool</td><td>false: no light falls on it · <span class="def">default <code>true</code></span></td></tr>
         <tr><td>limb</td><td>text</td><td>under `toon`: paths with one name are shaded as one outline, so joints show no seams</td></tr>
         <tr><td>lit_width</td><td>number</td><td>under `toon`: width of its lit edge px · <span class="def">default <code>the light&#39;s</code></span></td></tr>
@@ -223,8 +225,10 @@
     <p>vector path (SVG data or preset), GPU exact-coverage raster; `fill` paints it with any node, in the path&#39;s own space</p>
     <table>
       <tbody>
-        <tr><td>to</td><td>text</td><td>SVG path data to morph toward; several separated by | to morph through each in turn</td></tr>
+        <tr><td>to</td><td>text</td><td>SVG path data to morph toward; several separated by | to morph through each in turn. Written with the same commands as `d`, each piece becomes the one at its place in there; else pieces are paired so that they move least, or by size</td></tr>
         <tr><td>morph</td><td>number</td><td>0 = this path, 1 = `to` (with several targets, 2 = the second, ...); animate it · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>mix</td><td>text</td><td>other states of this outline (a mouth open, a smile, a cheek puffed), | between them: `d` with its points moved, the same commands in the same order; `mix_by` adds any of them together</td></tr>
+        <tr><td>mix_by</td><td>number[]</td><td>how much of each shape of `mix`: 0 none, 1 all of it; animate it, or a formula for each · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>d</td><td>text</td><td>SVG path data</td></tr>
         <tr><td>kind</td><td>enum(star | polygon | circle | line | polyline | polygon_points)</td><td>preset instead of d</td></tr>
         <tr><td>center</td><td>vec2</td><td>preset center · <span class="def">default <code>frame center</code></span></td></tr>
@@ -256,6 +260,8 @@
         <tr><td>scale</td><td>vec2 | number</td><td>scale around the anchor · <span class="def">default <code>[1,1]</code></span></td></tr>
         <tr><td>rotation</td><td>number</td><td>degrees, clockwise · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>tones</td><td>text</td><td>under `toon`: its own base, shade and lit colors instead of the mood&#39;s, &#34;#a5543d #62304a #ffaa6e&#34;</td></tr>
+        <tr><td>tones_in</td><td>enum(day | morning | golden | dusk | fire | cave | night | flat)</td><td>the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood</td></tr>
+        <tr><td>warm_shade</td><td>bool</td><td>under `toon`: its shade turns no further than a warm brown (gold, brass, straw, bread), where a yellow&#39;s turns to brick red on its way to the mood&#39;s violet · <span class="def">default <code>false</code></span></td></tr>
         <tr><td>toon</td><td>bool</td><td>false: no light falls on it · <span class="def">default <code>true</code></span></td></tr>
         <tr><td>limb</td><td>text</td><td>under `toon`: paths with one name are shaded as one outline, so joints show no seams</td></tr>
         <tr><td>lit_width</td><td>number</td><td>under `toon`: width of its lit edge px · <span class="def">default <code>the light&#39;s</code></span></td></tr>
@@ -851,14 +857,16 @@
         <tr><td>speed</td><td>vec2</td><td>initial speed range, px/s · <span class="def">default <code>[200,400]</code></span></td></tr>
         <tr><td>gravity</td><td>vec2</td><td>px/s^2 · <span class="def">default <code>[0,300]</code></span></td></tr>
         <tr><td>drag</td><td>number</td><td>linear drag, 1/s · <span class="def">default <code>0</code></span></td></tr>
-        <tr><td>size</td><td>vec2</td><td>size at birth and death, px · <span class="def">default <code>[8,2]</code></span></td></tr>
+        <tr><td>size</td><td>vec2</td><td>size at birth and death, px (of a sprite with a `box`: its longer side) · <span class="def">default <code>[8,2]</code></span></td></tr>
         <tr><td>size_jitter</td><td>number</td><td>0..1 random size reduction · <span class="def">default <code>0.3</code></span></td></tr>
+        <tr><td>rotation</td><td>vec2 | number</td><td>how one is turned at birth, degrees: [least, most], or one for all · <span class="def">default <code>[0,360]</code></span></td></tr>
         <tr><td>spin</td><td>vec2</td><td>rotation speed range, deg/s · <span class="def">default <code>[0,0]</code></span></td></tr>
         <tr><td>color_start</td><td>color</td><td>color at birth · <span class="def">default <code>#ffffff</code></span></td></tr>
         <tr><td>color_end</td><td>color</td><td>color at death · <span class="def">default <code>color_start</code></span></td></tr>
         <tr><td>fade_in</td><td>number</td><td>fraction of life fading in · <span class="def">default <code>0.1</code></span></td></tr>
         <tr><td>fade_out</td><td>number</td><td>fraction of life fading out · <span class="def">default <code>0.3</code></span></td></tr>
         <tr><td>shape</td><td>enum(circle | square | spark | sprite)</td><td>sprite uses the `sprite` input · <span class="def">default <code>circle</code></span></td></tr>
+        <tr><td>box</td><td>text | vec4</td><td>the part of the sprite&#39;s layer a particle shows, in its shape: &#34;picture&#34; (all that is drawn) or [x,y,w,h] px. Without it a particle is a square of the layer with room around it, so smaller than its `size`</td></tr>
         <tr><td>stretch</td><td>number</td><td>spark stretch along velocity · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>blend</td><td>enum(over | add)</td><td>how particles combine · <span class="def">default <code>over</code></span></td></tr>
         <tr><td>emit_start</td><td>number</td><td>emission start, s (negative pre-warms) · <span class="def">default <code>0</code></span></td></tr>
@@ -1113,6 +1121,7 @@
         <tr><td>along</td><td>text</td><td>SVG path data: copies `spacing` apart along it, moving at `speed`</td></tr>
         <tr><td>points</td><td>number[]</td><td>[x0,y0,x1,y1,...] places of your own</td></tr>
         <tr><td>count</td><td>number</td><td>copies · <span class="def">default <code>40 (along: as many as fit)</code></span></td></tr>
+        <tr><td>most</td><td>number</td><td>no more copies than this, where a formula or a setting says how many · <span class="def">default <code>20000</code></span></td></tr>
         <tr><td>spacing</td><td>vec2 | number</td><td>grid, along: px between copies · <span class="def">default <code>100</code></span></td></tr>
         <tr><td>position</td><td>vec2</td><td>grid: the first copy px · <span class="def">default <code>[0,0]</code></span></td></tr>
         <tr><td>speed</td><td>number</td><td>along: px/s; round again at its end · <span class="def">default <code>0</code></span></td></tr>
@@ -1124,7 +1133,7 @@
         <tr><td>depth</td><td>number[]</td><td>[y far, scale there, y near, scale there]: copies farther up are smaller</td></tr>
         <tr><td>rotation</td><td>vec2 | number</td><td>degrees, or [least, most] · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>flip</td><td>number</td><td>0..1, share that face the other way · <span class="def">default <code>0</code></span></td></tr>
-        <tr><td>clock</td><td>vec2 | number</td><td>[least, most] s each copy is ahead, so they don&#39;t move as one · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>clock</td><td>vec2 | number</td><td>[least, most] s each copy is ahead, so they don&#39;t move as one (inside a component, what it is given is read on the component&#39;s clock) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>moments</td><td>number</td><td>how many different starts there are (fewer when they don&#39;t fit) · <span class="def">default <code>8</code></span></td></tr>
         <tr><td>colors</td><td>text</td><td>&#34;#eadcc0 #b44a3e&#34;: each copy is multiplied by one of them</td></tr>
         <tr><td>opacity</td><td>number</td><td>0..1 · <span class="def">default <code>1</code></span></td></tr>
@@ -1150,13 +1159,15 @@
   <h2>Figures and light</h2>
   <div class="op" id="op-rig">
     <h3>rig</h3>
-    <p>a person or animal with bones, drawn once at rest around its feet at (0, 0), facing right: poses, joints, steps that don&#39;t slide, hands that reach, things it does (sits, picks up, throws, climbs), cloth, breath, blinks, speech. Items are its bones, back to front, its poses, and what it does</p>
+    <p>a person or animal with bones, drawn once at rest around its feet at (0, 0), facing right: poses, joints, steps that don&#39;t slide, hands that reach, things it does (walks to a place, sits, picks up, throws, climbs), cloth, breath, blinks, speech. Items are its bones, back to front, its poses, and what it does</p>
     <table>
       <tbody>
-        <tr><td>position</td><td>vec2</td><td>where it stands px · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>position</td><td>vec2</td><td>where it stands px, or a point&#39;s name (`yard.gate`); before it walks anywhere · <span class="def">default <code>[0,0]</code></span></td></tr>
         <tr><td>scale</td><td>number</td><td>size · <span class="def">default <code>1</code></span></td></tr>
-        <tr><td>flip</td><td>bool</td><td>it faces left · <span class="def">default <code>false</code></span></td></tr>
-        <tr><td>gait</td><td>enum(none | idle | walk | run | trot | gallop)</td><td>how its legs step as it travels: as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others · <span class="def">default <code>none</code></span></td></tr>
+        <tr><td>flip</td><td>bool</td><td>it faces left (one that walks to a place faces the way it goes; with no `flip` one that sits on a seat with a back faces away from that) · <span class="def">default <code>false</code></span></td></tr>
+        <tr><td>rotation</td><td>number</td><td>degrees all of it is turned about where it stands, clockwise · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>view</td><td>enum(side | front | behind)</td><td>how it is drawn: from the side, facing right; from the front; or from behind (its feet around (0, 0), a leg and an arm to each side). From the front it walks toward us, down the picture, and gets bigger; from behind it walks away (`{do: walk, to: [900, 1000], at: 4}`; or `gait: walk` and `position` and `scale` keyed). It sits, kneels, squats, leans, takes, holds and brings things as one from the side does; it doesn&#39;t lie down or turn round. A seat is drawn after one seen from behind, what it takes from the ground after one seen from the front · <span class="def">default <code>side</code></span></td></tr>
+        <tr><td>gait</td><td>enum(none | idle | walk | run | trot | gallop)</td><td>how its legs step as it travels (`{do: walk, to: house}` needs neither): as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others · <span class="def">default <code>none</code></span></td></tr>
         <tr><td>travel</td><td>number</td><td>px it has gone the way it faces; animate it and it steps as fast as it goes, feet staying where they land (a walk: about 0.75 of its height a second; ease where it sets off and stops; stopped anywhere it finishes its step; under way at 0, it is shown walking) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>in_place</td><td>bool</td><td>it steps, and `travel` does not move it · <span class="def">default <code>false</code></span></td></tr>
         <tr><td>stride</td><td>number</td><td>px a stride (two steps) takes it, before `scale`; leave it out: it steps as people do at that speed · <span class="def">default <code>as fast as it goes</code></span></td></tr>
@@ -1165,17 +1176,29 @@
         <tr><td>planted</td><td>number</td><td>0..1, how much feet keep to the ground (0: legs as posed) · <span class="def">default <code>1</code></span></td></tr>
         <tr><td>pose_*</td><td>number</td><td>pose_&lt;name&gt;: 0..1, how much of a pose; several add up · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>turn_*</td><td>number</td><td>turn_&lt;bone&gt;: degrees on top of its poses · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>long_*</td><td>number</td><td>long_&lt;bone&gt;: how long it looks, of its length: less for one that points toward us or away (an arm held out to us: .5); a pose may say it too · <span class="def">default <code>1</code></span></td></tr>
         <tr><td>move_*</td><td>vec2</td><td>move_&lt;bone&gt;: px, with all it holds · <span class="def">default <code>[0,0]</code></span></td></tr>
         <tr><td>reach_*</td><td>vec2</td><td>reach_&lt;bone&gt;: the point of the scene the arm or leg that starts with it reaches, px</td></tr>
         <tr><td>reach_mix_*</td><td>number</td><td>reach_mix_&lt;bone&gt;: 0..1, how much it reaches · <span class="def">default <code>1</code></span></td></tr>
         <tr><td>reach_at_*</td><td>vec2</td><td>reach_at_&lt;bone&gt;: the point of the limb that gets there, px as drawn at rest; on its last bone, or the one named · <span class="def">default <code>where the limb ends</code></span></td></tr>
         <tr><td>lean</td><td>number</td><td>0..1, how much its body leans, and its knees bend, when a hand reaches further than its arm · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>stretch</td><td>number</td><td>how much longer than drawn an arm may get for what is a little out of reach, before the body leans; people: 1.15 · <span class="def">default <code>1</code></span></td></tr>
+        <tr><td>rise</td><td>number</td><td>0..1, how much a shoulder goes up with an arm that is up, and out after a hand; people: 1 · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>elbows</td><td>enum(back | free)</td><td>back: they bend one way, as drawn; free: to the side that suits where the hand is (they hang below an arm held out ahead or behind), and come round toward us from one to the other · <span class="def">default <code>back</code></span></td></tr>
+        <tr><td>elbow_near</td><td>number</td><td>the side of the near arm its elbow is on: 1 as it is drawn, 0 toward us, -1 the other; animate it · <span class="def">default <code>by `elbows`</code></span></td></tr>
+        <tr><td>elbow_far</td><td>number</td><td>the same of the far arm · <span class="def">default <code>by `elbows`</code></span></td></tr>
+        <tr><td>tilt_near</td><td>number</td><td>degrees clockwise that its near hand leans what it keeps upright (a broom, a cup, a tray) · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>tilt_far</td><td>number</td><td>the same of its far hand · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>aim_near</td><td>vec2</td><td>the way its near hand points the working end of a tool it has, whatever its arm does (a ladle into a pot, a trowel into the ground, a torch at a wall): degrees (0 ahead, 90 down, -90 up), and how much, 0..1 · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>aim_far</td><td>vec2</td><td>the same of its far hand · <span class="def">default <code>[0,0]</code></span></td></tr>
+        <tr><td>layer</td><td>number</td><td>what of it is drawn: 0 all, 1 all but its near arm and what that has, 2 that arm alone. For an arm over a table or a counter that hides the rest: the same figure again with `layer` 2, drawn after the table · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>grip_*</td><td>number</td><td>grip_&lt;bone&gt;: 1 shows its `with`, 0 its own art; by itself while something is stuck to it · <span class="def">default <code>by itself</code></span></td></tr>
         <tr><td>look</td><td>vec2</td><td>the point of the scene its head and eyes turn to, px</td></tr>
         <tr><td>look_amount</td><td>number</td><td>0..1 · <span class="def">default <code>1</code></span></td></tr>
         <tr><td>breathe</td><td>number</td><td>how much it breathes; 1 is calm · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>blink</td><td>number</td><td>1: it blinks now and then · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>talk</td><td>number</td><td>0..1, how much its mouth chatters · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>dangle</td><td>number</td><td>0..1: its legs swing where they hang from a seat that is high for it (nowhere else) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>mouth</td><td>number</td><td>0..1, how open its mouth is; drive it with {&#34;audio&#34;: ...} to follow a voice · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>seed</td><td>number</td><td>other blinks and chatter · <span class="def">default <code>1</code></span></td></tr>
       </tbody>
@@ -1189,11 +1212,12 @@
         <tr><td>side</td><td>enum(right | left)</td><td>which hand · <span class="def">default <code>right</code></span></td></tr>
         <tr><td>size</td><td>number</td><td>px a millimetre: a hand is about 180 mm long, so 2 draws it about 360 px long · <span class="def">default <code>2</code></span></td></tr>
         <tr><td>position</td><td>vec2</td><td>where its `point` is px (with `touch` items and none: where they put it) · <span class="def">default <code>[0,0]</code></span></td></tr>
-        <tr><td>point</td><td>enum(wrist | palm | grip | thumb | index | middle | ring | little)</td><td>the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, or a fingertip · <span class="def">default <code>wrist</code></span></td></tr>
+        <tr><td>point</td><td>enum(wrist | palm | grip | pen | thumb | index | middle | ring | little)</td><td>the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, where it holds a pen (between the tips of its thumb and index), or a fingertip · <span class="def">default <code>wrist</code></span></td></tr>
         <tr><td>yaw</td><td>number</td><td>degrees it turns on the screen, clockwise. All 0: the fingers point right and the back of the hand faces the camera (a right hand&#39;s thumb up, a left hand&#39;s down) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>pitch</td><td>number</td><td>degrees the fingers tip away from the camera, into the picture · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>roll</td><td>number</td><td>degrees it turns about the forearm: 90 the thumb side to the camera, 180 the palm · <span class="def">default <code>0</code></span></td></tr>
-        <tr><td>pose</td><td>enum(rest | type | point | press | flat | grip | fist | pinch | hold | open)</td><td>its pose until an item says another; a closed pose&#39;s thumb rests on its finger · <span class="def">default <code>rest</code></span></td></tr>
+        <tr><td>pose</td><td>enum(rest | type | point | press | flat | grip | fist | pinch | write | hold | open)</td><td>its pose until an item says another; a closed pose&#39;s thumb rests on its finger · <span class="def">default <code>rest</code></span></td></tr>
+        <tr><td>pose_*</td><td>number</td><td>pose_&lt;name&gt;: 0..1, how much of another pose it has over that (`pose_fist`); several share the hand · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>index</td><td>number | number[]</td><td>the index on top of the pose: one number bends it further (1: a key pressed to its bottom), four numbers are its angles: three bends toward the palm (degrees) and how far it spreads (-1..1). Also `middle`, `ring`, `little`; `thumb` takes five: radial, palmar, toward, and its two bends</td></tr>
         <tr><td>middle</td><td>number | number[]</td><td>as `index`</td></tr>
         <tr><td>ring</td><td>number | number[]</td><td>as `index`</td></tr>
@@ -1201,11 +1225,15 @@
         <tr><td>thumb</td><td>number | number[]</td><td>as `index`, five angles</td></tr>
         <tr><td>wrist</td><td>vec2</td><td>[degrees it bends back, degrees it bends to the side] · <span class="def">default <code>the pose&#39;s</code></span></td></tr>
         <tr><td>arm</td><td>number</td><td>mm of forearm drawn back from the wrist · <span class="def">default <code>230</code></span></td></tr>
+        <tr><td>young</td><td>number</td><td>0 a grown person&#39;s hand .. 1 a small child&#39;s: its fingers shorter and fuller (give it a child&#39;s `size` too) · <span class="def">default <code>0</code></span></td></tr>
         <tr><td>arrive</td><td>number</td><td>s it takes to come from `position` to its first `touch` · <span class="def">default <code>0.35</code></span></td></tr>
         <tr><td>skin</td><td>color</td><td>its skin · <span class="def">default <code>#d09a78</code></span></td></tr>
         <tr><td>nail</td><td>color</td><td>its nails · <span class="def">default <code>#f1c9b8</code></span></td></tr>
         <tr><td>line</td><td>color</td><td>the lines where fingers touch · <span class="def">default <code>#6e3a30</code></span></td></tr>
+        <tr><td>dim</td><td>number</td><td>0..1: darker, as a figure&#39;s far hand is (0.2) · <span class="def">default <code>0</code></span></td></tr>
+        <tr><td>limb</td><td>text</td><td>on a drawn arm: the `limb` of the forearm&#39;s path, so the toon lights arm and hand as one, with no edge at the wrist</td></tr>
         <tr><td>tones</td><td>text</td><td>under `toon`: the skin&#39;s own base, shade and lit colors instead of the mood&#39;s, as a path&#39;s `tones`: &#34;#c98a6a #8c4f33 #e6ad8a&#34;</td></tr>
+        <tr><td>tones_in</td><td>enum(day | morning | golden | dusk | fire | cave | night | flat)</td><td>the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood</td></tr>
         <tr><td>lit_width</td><td>number</td><td>px of its lit edge under a `toon` · <span class="def">default <code>2.5</code></span></td></tr>
         <tr><td>shade_width</td><td>number</td><td>px of its shaded edge under a `toon` · <span class="def">default <code>5</code></span></td></tr>
         <tr><td>sleeve</td><td>color</td><td>a sleeve in this color from just short of the wrist on past the elbow and out of the frame (none: a bare arm). Or draw your own and give it as the `sleeve` input: drawn in mm with the wrist at (0, 0) and the forearm toward -x (it is about 56 mm across at the wrist), long enough to leave the frame, it rides the forearm</td></tr>

@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.4.3, less GPU memory for crowds of layers.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.5.0, figures that walk, sit and hold things by themselves.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,21 +10,68 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.4.3** Less GPU memory for crowds of layers
-  2. **0.4.2** Raymarch glass rims as lines
-  3. **0.4.1** uf edit saves the document
-  4. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
-  5. **0.3.0** Illustrated films, and exports that go on
-  6. **0.2.3** Shared layers stay sharp, less GPU memory
-  7. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  8. **0.2.1** Fixes found converting Lottie files
-  9. **0.2.0** Smaller files, sooner
-  10. **0.1.1** Every deliverable from one document
-  11. **0.1.0** The first release
+  1. **0.5.0** Figures that walk, sit and hold things by themselves
+  2. **0.4.3** Less GPU memory for crowds of layers
+  3. **0.4.2** Raymarch glass rims as lines
+  4. **0.4.1** uf edit saves the document
+  5. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  6. **0.3.0** Illustrated films, and exports that go on
+  7. **0.2.3** Shared layers stay sharp, less GPU memory
+  8. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  9. **0.2.1** Fixes found converting Lottie files
+  10. **0.2.0** Smaller files, sooner
+  11. **0.1.1** Every deliverable from one document
+  12. **0.1.0** The first release
+
+0.5.0
+
+25 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.5.0>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.3...v0.5.0>)
+
+## Figures that walk, sit and hold things by themselves
+
+Figures walk to places, sit down, pick things up and hold them when told to by name, from the side, the front and behind, and see-through art no longer flickers under motion blur.
+
+**New**
+
+  * **Figures do what they are told by name.** A `rig` takes `do` lines with the moment by which each is done: `{ "do": "walk", "to": "house", "at": 4 }` walks or runs to a place, a thing or somebody and stands there; `sit` (a chair, the floor, its heels, legs out), `kneel`, `squat`, `lie`, `turn`; `pick_up`, `hold`, `bring` (`"to": "mouth"`: it drinks), `touch` and `put_down`. The name of one of its own poses works too. The moments may be cues.
+  * **Things know how they are held.** A component says what it is held as (`cup`, `bag`, `staff`, `page`, `tray`, `load`, `pen`, `tool`, `shield`) and where its `grip` and `foot` are, and any figure holds it with no numbers: it is made to fit the hand, a cup stays upright and tips at the mouth, a bag bends the elbow before it drags, a staff stands on the ground. Taking, handing over and leaving a thing no longer make it jump.
+  * **Figures seen from the front and from behind.** `view` says that a figure is drawn from the front or from behind: it walks toward the camera or away, sits and holds things, and an arm or a leg that points at the camera looks as short as it should.
+  * **More say over arms and legs.** `elbows` picks the side they bend to (`elbow_near`, `elbow_far` one by one), `tilt_near` and `aim_near` turn what a hand holds, `long_*` shortens a bone in perspective, `dangle` swings legs that hang from a seat, and `layer` draws a figure in two parts with a table between them.
+  * **`path`: `mix`** blends several shapes of the same outline at once, each by its own amount (a mouth open, a smile, a cheek puffed). `warm_shade` keeps the shade of gold, brass and straw warm under `toon`, and `tones_in` says which light a path's own tones were mixed for.
+  * **`hand`** can hold some of several poses at once (`pose_*`), has an age (`young`), writes (`write`), and can be drawn as the end of a drawn arm (`limb`).
+  * **`particles`** can show a part of a picture (`box`) and be turned at birth (`rotation`); **`instances`** take a `most`, the largest number of copies a formula may ask for.
+
+**Better**
+
+  * **Walking and sitting look more natural.** A trailing leg bends as it lifts, a runner bounces and points its toes, feet find the ground a chair stands on, feet that hang droop. Hands hang in a deep bow and rest on the lap when seated.
+  * **Cloth, sticks and swords stay out of the ground.** Long skirts and cloaks lie on it as a figure sits or kneels, a skirt meets the lap without a fold, a staff slides up through the hand.
+  * **A component's setting can name a place** , and its formulas read where that is (`$to.x`, `$to.y`): one drawing spans from a hand to a kite, or from a jug to a cup.
+  * **`uf check` says more** about figures: a hand that can't reach, a thing that isn't there, a `do` in the wrong place, the points a place has.
+
+**Fixes**
+
+  * **See-through art no longer flickers under motion blur.** Every other frame could be darker or show a piece of another layer, when a group at full opacity or at rest was read by a later step of the frame.
+  * Copies under a zooming camera no longer show ghosts in single frames.
+  * Particles that carry a picture are the same size however large the film is rendered, and a soft-edged ground many frames wide is whole when seen small.
+  * What a film keys on `instances` happens to all copies at once, also with a `clock` of their own: lamps lit at 6 s burned from 4 s on, one after the other.
+  * Cues are heard inside components.
+  * A group whose layers are all hidden no longer stops a film with "missing required input".
+  * A figure told to do something it can't stands there without it; it used to vanish.
+
+**Different from 0.4.3**
+
+  * Everybody who walks or runs moves a little differently (the trailing leg, the feet, a runner's bounce), and hands hang in deep bows.
+  * Without `flip`, who sits faces away from the seat's back; on a bench without `along` they sit right behind where they stood.
+  * Cloth that drapes keeps the light of its limb: the dark band at the waist of a seated figure in a skirt is gone.
+  * The pieces of a morph go to the ones written in the same order; they were paired by size once two outlines had different numbers of curves.
+  * The Python and npm SDKs are 0.1.8, with types for the new settings.
 
 0.4.3
 
-18 December 2026Latest
+18 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.4.3>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.2...v0.4.3>)

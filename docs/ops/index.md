@@ -108,6 +108,8 @@ opacity| number| 0..1, fades the shape · default `1`
 stroke| number| outline width px; 0 fills · default `0`  
 softness| number| edge softness in output pixels · default `1`  
 tones| text| under `toon`: its own base, shade and lit colors instead of the mood's, "#a5543d #62304a #ffaa6e"  
+tones_in| enum(day | morning | golden | dusk | fire | cave | night | flat)| the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood  
+warm_shade| bool| under `toon`: its shade turns no further than a warm brown (gold, brass, straw, bread), where a yellow's turns to brick red on its way to the mood's violet · default `false`  
 toon| bool| false: no light falls on it · default `true`  
 limb| text| under `toon`: paths with one name are shaded as one outline, so joints show no seams  
 lit_width| number| under `toon`: width of its lit edge px · default `the light's`  
@@ -166,9 +168,11 @@ time| number| explicit source time (animate for time remapping)
 
 vector path (SVG data or preset), GPU exact-coverage raster; `fill` paints it with any node, in the path's own space
 
-to| text| SVG path data to morph toward; several separated by | to morph through each in turn  
+to| text| SVG path data to morph toward; several separated by | to morph through each in turn. Written with the same commands as `d`, each piece becomes the one at its place in there; else pieces are paired so that they move least, or by size  
 ---|---|---  
 morph| number| 0 = this path, 1 = `to` (with several targets, 2 = the second, ...); animate it · default `0`  
+mix| text| other states of this outline (a mouth open, a smile, a cheek puffed), | between them: `d` with its points moved, the same commands in the same order; `mix_by` adds any of them together  
+mix_by| number[]| how much of each shape of `mix`: 0 none, 1 all of it; animate it, or a formula for each · default `0`  
 d| text| SVG path data  
 kind| enum(star | polygon | circle | line | polyline | polygon_points)| preset instead of d  
 center| vec2| preset center · default `frame center`  
@@ -200,6 +204,8 @@ anchor| vec2| pivot in the node's own space, px · default `[0,0]`
 scale| vec2 | number| scale around the anchor · default `[1,1]`  
 rotation| number| degrees, clockwise · default `0`  
 tones| text| under `toon`: its own base, shade and lit colors instead of the mood's, "#a5543d #62304a #ffaa6e"  
+tones_in| enum(day | morning | golden | dusk | fire | cave | night | flat)| the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood  
+warm_shade| bool| under `toon`: its shade turns no further than a warm brown (gold, brass, straw, bread), where a yellow's turns to brick red on its way to the mood's violet · default `false`  
 toon| bool| false: no light falls on it · default `true`  
 limb| text| under `toon`: paths with one name are shaded as one outline, so joints show no seams  
 lit_width| number| under `toon`: width of its lit edge px · default `the light's`  
@@ -716,14 +722,16 @@ spread| number| cone angle, degrees · default `30`
 speed| vec2| initial speed range, px/s · default `[200,400]`  
 gravity| vec2| px/s^2 · default `[0,300]`  
 drag| number| linear drag, 1/s · default `0`  
-size| vec2| size at birth and death, px · default `[8,2]`  
+size| vec2| size at birth and death, px (of a sprite with a `box`: its longer side) · default `[8,2]`  
 size_jitter| number| 0..1 random size reduction · default `0.3`  
+rotation| vec2 | number| how one is turned at birth, degrees: [least, most], or one for all · default `[0,360]`  
 spin| vec2| rotation speed range, deg/s · default `[0,0]`  
 color_start| color| color at birth · default `#ffffff`  
 color_end| color| color at death · default `color_start`  
 fade_in| number| fraction of life fading in · default `0.1`  
 fade_out| number| fraction of life fading out · default `0.3`  
 shape| enum(circle | square | spark | sprite)| sprite uses the `sprite` input · default `circle`  
+box| text | vec4| the part of the sprite's layer a particle shows, in its shape: "picture" (all that is drawn) or [x,y,w,h] px. Without it a particle is a square of the layer with room around it, so smaller than its `size`  
 stretch| number| spark stretch along velocity · default `0`  
 blend| enum(over | add)| how particles combine · default `over`  
 emit_start| number| emission start, s (negative pre-warms) · default `0`  
@@ -952,6 +960,7 @@ grid| vec2| [columns, rows], `spacing` apart from `position`
 along| text| SVG path data: copies `spacing` apart along it, moving at `speed`  
 points| number[]| [x0,y0,x1,y1,...] places of your own  
 count| number| copies · default `40 (along: as many as fit)`  
+most| number| no more copies than this, where a formula or a setting says how many · default `20000`  
 spacing| vec2 | number| grid, along: px between copies · default `100`  
 position| vec2| grid: the first copy px · default `[0,0]`  
 speed| number| along: px/s; round again at its end · default `0`  
@@ -963,7 +972,7 @@ scale| vec2 | number| size, or [least, most] · default `1`
 depth| number[]| [y far, scale there, y near, scale there]: copies farther up are smaller  
 rotation| vec2 | number| degrees, or [least, most] · default `0`  
 flip| number| 0..1, share that face the other way · default `0`  
-clock| vec2 | number| [least, most] s each copy is ahead, so they don't move as one · default `0`  
+clock| vec2 | number| [least, most] s each copy is ahead, so they don't move as one (inside a component, what it is given is read on the component's clock) · default `0`  
 moments| number| how many different starts there are (fewer when they don't fit) · default `8`  
 colors| text| "#eadcc0 #b44a3e": each copy is multiplied by one of them  
 opacity| number| 0..1 · default `1`  
@@ -985,13 +994,15 @@ points that should meet, a line each: moves nothing, `check` says where and when
 
 ### rig
 
-a person or animal with bones, drawn once at rest around its feet at (0, 0), facing right: poses, joints, steps that don't slide, hands that reach, things it does (sits, picks up, throws, climbs), cloth, breath, blinks, speech. Items are its bones, back to front, its poses, and what it does
+a person or animal with bones, drawn once at rest around its feet at (0, 0), facing right: poses, joints, steps that don't slide, hands that reach, things it does (walks to a place, sits, picks up, throws, climbs), cloth, breath, blinks, speech. Items are its bones, back to front, its poses, and what it does
 
-position| vec2| where it stands px · default `[0,0]`  
+position| vec2| where it stands px, or a point's name (`yard.gate`); before it walks anywhere · default `[0,0]`  
 ---|---|---  
 scale| number| size · default `1`  
-flip| bool| it faces left · default `false`  
-gait| enum(none | idle | walk | run | trot | gallop)| how its legs step as it travels: as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others · default `none`  
+flip| bool| it faces left (one that walks to a place faces the way it goes; with no `flip` one that sits on a seat with a back faces away from that) · default `false`  
+rotation| number| degrees all of it is turned about where it stands, clockwise · default `0`  
+view| enum(side | front | behind)| how it is drawn: from the side, facing right; from the front; or from behind (its feet around (0, 0), a leg and an arm to each side). From the front it walks toward us, down the picture, and gets bigger; from behind it walks away (`{do: walk, to: [900, 1000], at: 4}`; or `gait: walk` and `position` and `scale` keyed). It sits, kneels, squats, leans, takes, holds and brings things as one from the side does; it doesn't lie down or turn round. A seat is drawn after one seen from behind, what it takes from the ground after one seen from the front · default `side`  
+gait| enum(none | idle | walk | run | trot | gallop)| how its legs step as it travels (`{do: walk, to: house}` needs neither): as fast as `travel` goes and its legs are long, as people and animals do (its steps, arm swing, rise and fall, lean); idle: feet stay where they stand; none: legs are joints like any others · default `none`  
 travel| number| px it has gone the way it faces; animate it and it steps as fast as it goes, feet staying where they land (a walk: about 0.75 of its height a second; ease where it sets off and stops; stopped anywhere it finishes its step; under way at 0, it is shown walking) · default `0`  
 in_place| bool| it steps, and `travel` does not move it · default `false`  
 stride| number| px a stride (two steps) takes it, before `scale`; leave it out: it steps as people do at that speed · default `as fast as it goes`  
@@ -1000,17 +1011,29 @@ tall| number| metres it stands (four legs: at the shoulder), for how quickly it 
 planted| number| 0..1, how much feet keep to the ground (0: legs as posed) · default `1`  
 pose_*| number| pose_<name>: 0..1, how much of a pose; several add up · default `0`  
 turn_*| number| turn_<bone>: degrees on top of its poses · default `0`  
+long_*| number| long_<bone>: how long it looks, of its length: less for one that points toward us or away (an arm held out to us: .5); a pose may say it too · default `1`  
 move_*| vec2| move_<bone>: px, with all it holds · default `[0,0]`  
 reach_*| vec2| reach_<bone>: the point of the scene the arm or leg that starts with it reaches, px  
 reach_mix_*| number| reach_mix_<bone>: 0..1, how much it reaches · default `1`  
 reach_at_*| vec2| reach_at_<bone>: the point of the limb that gets there, px as drawn at rest; on its last bone, or the one named · default `where the limb ends`  
 lean| number| 0..1, how much its body leans, and its knees bend, when a hand reaches further than its arm · default `1`  
+stretch| number| how much longer than drawn an arm may get for what is a little out of reach, before the body leans; people: 1.15 · default `1`  
+rise| number| 0..1, how much a shoulder goes up with an arm that is up, and out after a hand; people: 1 · default `0`  
+elbows| enum(back | free)| back: they bend one way, as drawn; free: to the side that suits where the hand is (they hang below an arm held out ahead or behind), and come round toward us from one to the other · default `back`  
+elbow_near| number| the side of the near arm its elbow is on: 1 as it is drawn, 0 toward us, -1 the other; animate it · default `by `elbows``  
+elbow_far| number| the same of the far arm · default `by `elbows``  
+tilt_near| number| degrees clockwise that its near hand leans what it keeps upright (a broom, a cup, a tray) · default `0`  
+tilt_far| number| the same of its far hand · default `0`  
+aim_near| vec2| the way its near hand points the working end of a tool it has, whatever its arm does (a ladle into a pot, a trowel into the ground, a torch at a wall): degrees (0 ahead, 90 down, -90 up), and how much, 0..1 · default `[0,0]`  
+aim_far| vec2| the same of its far hand · default `[0,0]`  
+layer| number| what of it is drawn: 0 all, 1 all but its near arm and what that has, 2 that arm alone. For an arm over a table or a counter that hides the rest: the same figure again with `layer` 2, drawn after the table · default `0`  
 grip_*| number| grip_<bone>: 1 shows its `with`, 0 its own art; by itself while something is stuck to it · default `by itself`  
 look| vec2| the point of the scene its head and eyes turn to, px  
 look_amount| number| 0..1 · default `1`  
 breathe| number| how much it breathes; 1 is calm · default `0`  
 blink| number| 1: it blinks now and then · default `0`  
 talk| number| 0..1, how much its mouth chatters · default `0`  
+dangle| number| 0..1: its legs swing where they hang from a seat that is high for it (nowhere else) · default `0`  
 mouth| number| 0..1, how open its mouth is; drive it with {"audio": ...} to follow a voice · default `0`  
 seed| number| other blinks and chatter · default `1`  
   
@@ -1022,11 +1045,12 @@ side| enum(right | left)| which hand · default `right`
 ---|---|---  
 size| number| px a millimetre: a hand is about 180 mm long, so 2 draws it about 360 px long · default `2`  
 position| vec2| where its `point` is px (with `touch` items and none: where they put it) · default `[0,0]`  
-point| enum(wrist | palm | grip | thumb | index | middle | ring | little)| the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, or a fingertip · default `wrist`  
+point| enum(wrist | palm | grip | pen | thumb | index | middle | ring | little)| the point of the hand `position` puts: its wrist, the middle of its palm, inside a closed hand, where it holds a pen (between the tips of its thumb and index), or a fingertip · default `wrist`  
 yaw| number| degrees it turns on the screen, clockwise. All 0: the fingers point right and the back of the hand faces the camera (a right hand's thumb up, a left hand's down) · default `0`  
 pitch| number| degrees the fingers tip away from the camera, into the picture · default `0`  
 roll| number| degrees it turns about the forearm: 90 the thumb side to the camera, 180 the palm · default `0`  
-pose| enum(rest | type | point | press | flat | grip | fist | pinch | hold | open)| its pose until an item says another; a closed pose's thumb rests on its finger · default `rest`  
+pose| enum(rest | type | point | press | flat | grip | fist | pinch | write | hold | open)| its pose until an item says another; a closed pose's thumb rests on its finger · default `rest`  
+pose_*| number| pose_<name>: 0..1, how much of another pose it has over that (`pose_fist`); several share the hand · default `0`  
 index| number | number[]| the index on top of the pose: one number bends it further (1: a key pressed to its bottom), four numbers are its angles: three bends toward the palm (degrees) and how far it spreads (-1..1). Also `middle`, `ring`, `little`; `thumb` takes five: radial, palmar, toward, and its two bends  
 middle| number | number[]| as `index`  
 ring| number | number[]| as `index`  
@@ -1034,11 +1058,15 @@ little| number | number[]| as `index`
 thumb| number | number[]| as `index`, five angles  
 wrist| vec2| [degrees it bends back, degrees it bends to the side] · default `the pose's`  
 arm| number| mm of forearm drawn back from the wrist · default `230`  
+young| number| 0 a grown person's hand .. 1 a small child's: its fingers shorter and fuller (give it a child's `size` too) · default `0`  
 arrive| number| s it takes to come from `position` to its first `touch` · default `0.35`  
 skin| color| its skin · default `#d09a78`  
 nail| color| its nails · default `#f1c9b8`  
 line| color| the lines where fingers touch · default `#6e3a30`  
+dim| number| 0..1: darker, as a figure's far hand is (0.2) · default `0`  
+limb| text| on a drawn arm: the `limb` of the forearm's path, so the toon lights arm and hand as one, with no edge at the wrist  
 tones| text| under `toon`: the skin's own base, shade and lit colors instead of the mood's, as a path's `tones`: "#c98a6a #8c4f33 #e6ad8a"  
+tones_in| enum(day | morning | golden | dusk | fire | cave | night | flat)| the mood its `tones` were mixed for: under another each of them changes as a color does; left out, they stay the same in every mood  
 lit_width| number| px of its lit edge under a `toon` · default `2.5`  
 shade_width| number| px of its shaded edge under a `toon` · default `5`  
 sleeve| color| a sleeve in this color from just short of the wrist on past the elbow and out of the frame (none: a bare arm). Or draw your own and give it as the `sleeve` input: drawn in mm with the wrist at (0, 0) and the forearm toward -x (it is about 56 mm across at the wrist), long enough to leave the frame, it rides the forearm  
