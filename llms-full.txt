@@ -5109,7 +5109,7 @@ The ultrafast MCP server gives your agent 21 tools to write a video, look at its
 
 macOS on Apple silicon and Linux x86_64. Every parameter is in the [MCP reference](<https://ultrafast.mov/docs/mcp/>).
 
-ultrafast MCP server, v0.6.0
+ultrafast MCP server, v0.6.1
 
 tools over stdio, uf mcp
     21
@@ -5159,7 +5159,7 @@ The pottery teaser from the [examples](<https://ultrafast.mov/examples/>): its f
 
 ## 21 tools, in six groups.
 
-As `uf mcp` lists them in v0.6.0. The remote server has the 16 that don't read or write files on your machine.
+As `uf mcp` lists them in v0.6.1. The remote server has the 16 that don't read or write files on your machine.
 
 ### Write
 
@@ -5284,11 +5284,11 @@ claude mcp add --transport http ultrafast http://localhost:8080/mcp \
 ```
 io.github.ultrafastmov/ultrafast
 
-ultrafast-0.6.0-macos-arm64.mcpb
-ultrafast-0.6.0-linux-x86_64.mcpb
+ultrafast-0.6.1-macos-arm64.mcpb
+ultrafast-0.6.1-linux-x86_64.mcpb
 ``` 
 
-The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.6.0 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.0>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.6.0/ultrafast-0.6.0-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.6.0/ultrafast-0.6.0-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
+The name in the [official MCP Registry](<https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ultrafastmov/ultrafast>), which points to the two bundles on the [v0.6.1 release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.1>), the `ultrafast` crate and the Docker image. The bundles are for Claude Desktop, one for a [Mac with Apple silicon](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.6.1/ultrafast-0.6.1-macos-arm64.mcpb>) and one for [Linux x86_64](<https://github.com/ultrafastmov/ultrafast/releases/download/v0.6.1/ultrafast-0.6.1-linux-x86_64.mcpb>). Each carries the binary and asks for one setting: the folder for documents and videos, `~/ultrafast` by default.
 
 The server is also listed on [Glama](<https://glama.ai/mcp/servers/ultrafastmov/ultrafast>) and [mcpservers.org](<https://mcpservers.org/servers/ultrafastmov/ultrafast>).
 
@@ -7319,7 +7319,7 @@ Want it hosted? [Join the ultrafast Cloud waitlist](<https://ultrafast.mov/cloud
 
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.0, whole scenes drawn in one go.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.1, commands end cleanly, deep scenes in one go.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -7329,23 +7329,51 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.6.0** Whole scenes drawn in one go
-  2. **0.5.0** Figures that walk, sit and hold things by themselves
-  3. **0.4.3** Less GPU memory for crowds of layers
-  4. **0.4.2** Raymarch glass rims as lines
-  5. **0.4.1** uf edit saves the document
-  6. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
-  7. **0.3.0** Illustrated films, and exports that go on
-  8. **0.2.3** Shared layers stay sharp, less GPU memory
-  9. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  10. **0.2.1** Fixes found converting Lottie files
-  11. **0.2.0** Smaller files, sooner
-  12. **0.1.1** Every deliverable from one document
-  13. **0.1.0** The first release
+  1. **0.6.1** Commands end cleanly, deep scenes in one go
+  2. **0.6.0** Whole scenes drawn in one go
+  3. **0.5.0** Figures that walk, sit and hold things by themselves
+  4. **0.4.3** Less GPU memory for crowds of layers
+  5. **0.4.2** Raymarch glass rims as lines
+  6. **0.4.1** uf edit saves the document
+  7. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  8. **0.3.0** Illustrated films, and exports that go on
+  9. **0.2.3** Shared layers stay sharp, less GPU memory
+  10. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  11. **0.2.1** Fixes found converting Lottie files
+  12. **0.2.0** Smaller files, sooner
+  13. **0.1.1** Every deliverable from one document
+  14. **0.1.0** The first release
+
+0.6.1
+
+25 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.1>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.6.0...v0.6.1>)
+
+## Commands end cleanly, deep scenes in one go
+
+check and estimate no longer crash at the end on Linux with an NVIDIA GPU, deeply nested scenes draw in one go, and a film with a part tied to a place by its name can be exported and edited.
+
+**Fixes**
+
+  * **`check` and `estimate` no longer crash or hang at the end on Linux with an NVIDIA GPU.** A film with an image sequence could print its report and then crash (signal 11): a thread was still decoding the coming frames while the graphics driver shut down under it. `check` of a film with a WebP sequence did so in 37 of 40 runs of 0.6.0, of one with PNGs in 4 of 40; 0.3.0 did it too. In rare cases `check` printed its report and then never ended. A renderer now waits for the images it is still decoding, and a command that is done ends at once: it skips the steps that shut the driver and the shader compiler down piece by piece, where such crashes happen. It skips them on macOS too. No crash at exit ever came up in the tests there, so this isn't a confirmed fix for one.
+  * **A shape a film uses only to cut, blend or fade is no longer drawn on the figure it is tied to.** A `snap` line that sticks something to a hand puts it among the figure's own drawings, under the fingers. In 0.6.0 that also happened to a shape that was only a mask's matte, or that the film blended, blurred or faded by itself: it showed as a black or white patch on the figure, or the mask did nothing, or a whole layer went missing. Such a shape now stays in its own layer. What a hand holds or a head wears is drawn on the figure as before, and `check` again says when a thing in a hand behind the body is drawn over it.
+  * **A film with a part tied to a place by its name can be exported and edited.** `"to": "hook.top"` gives a component the name of a place, and a formula inside it reads where that is (`$to.x`): a rope to a hand, a wire between two posts. `check` and `render` took such a film, but `export` stopped with "`$to` is the text "hook.top", not a number", also when the film has no sound, and so did `uf edit` and the MCP edit tool on every edit that adds or removes something. On 0.5.0 and 0.6.0, `--no-audio` gets the export through. A sound whose own numbers go by such a place still stops the export, now with a message that says so.
+  * **Deeply nested scenes draw in one go.** A scene of groups in groups in groups could come past what the fast drawing of 0.6.0 holds, and was then drawn layer by layer. Three such scenes, one second each at 4K60 with motion blur on an RTX 5090: 56 s is now 2.6 s, 23 s is 4.0 s and 16 s is 3.1 s, with about half the GPU memory. Not every scene gains: of five timed on an M4, one takes 10% longer than in 0.6.0 (60 frames at 1080p, 18.5 s instead of 16.8). Ordinary films take the same time as before.
+  * **A gradient or shader stretched until a frame shows one color keeps that color under motion blur.** While the camera zoomed or moved fast, a sky could come out up to 20 levels (of 255) too dark.
+  * **A small picture of a large scene under a wave or a displacement is whole.** Below 720p, a part of it could be missing.
+  * **On a virtual Mac, a frame is never the one before.** Reading a finished picture back from the GPU of a virtual Mac, such as GitHub's macOS runners, now and then gives what was there before: 3 of 1.6 million reads, in 0.6.0 and earlier too. There the GPU now copies the picture into a buffer first, and none of 1.4 million reads was wrong. A real Mac never did it in 1.4 million reads, and reads as before.
+  * **Films with many`instances` nodes open faster.** Which cameras show a crowd was looked up in the whole film again for each crowd. With 837 crowds, `check --no-gpu` takes 7 s instead of 91, and an export's first frame comes after 3.6 s instead of 46. The pictures are the same.
+  * **The docs show a moving`shift` the way it is written:** `{"expr": ["26 * cos(t * 6)", "6 * sin(t * 6)"]}`. They had a plain list of formulas, which `check` refuses.
+
+**Different from 0.6.0**
+
+  * The Python and npm SDKs are 0.1.10: the same types, one description corrected.
 
 0.6.0
 
-25 December 2026Latest
+25 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.0>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.5.0...v0.6.0>)
