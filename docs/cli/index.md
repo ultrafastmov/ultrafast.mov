@@ -85,7 +85,7 @@ Formats| `.mp4`, `.mov`, `.mkv`, `.webm`, `.gif`; a folder (`frames/`) or a patt
 `--crf N`, `--bitrate 8M`| Constant quality on the codec's scale, or an average bitrate, instead of the quality level's.  
 `--audio-codec aac|opus|mp3|flac|pcm|pcm-24`, `--audio-bitrate 192k`, `--no-audio`| The sound in the file: AAC by default, Opus in WebM, PCM with ProRes.  
 `--loops N`| GIF: how many more times it plays after the first. `0` plays once; the default is forever.  
-`--from S`, `--to S`, `--workers N`| A range of the film; several renderers on the GPU at once.  
+`--from S`, `--to S`, `--workers N`| A range of the film; how many renderers share the GPU (left out, the export picks: up to eight for H.264 and HEVC on an NVIDIA GPU, and the file is the same however many there are).  
   
 ```
 uf export film.json film.mp4 --quality draft --size 720p     # watch the motion

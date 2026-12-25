@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.5.0, figures that walk, sit and hold things by themselves.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.0, whole scenes drawn in one go.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,22 +10,65 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.5.0** Figures that walk, sit and hold things by themselves
-  2. **0.4.3** Less GPU memory for crowds of layers
-  3. **0.4.2** Raymarch glass rims as lines
-  4. **0.4.1** uf edit saves the document
-  5. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
-  6. **0.3.0** Illustrated films, and exports that go on
-  7. **0.2.3** Shared layers stay sharp, less GPU memory
-  8. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  9. **0.2.1** Fixes found converting Lottie files
-  10. **0.2.0** Smaller files, sooner
-  11. **0.1.1** Every deliverable from one document
-  12. **0.1.0** The first release
+  1. **0.6.0** Whole scenes drawn in one go
+  2. **0.5.0** Figures that walk, sit and hold things by themselves
+  3. **0.4.3** Less GPU memory for crowds of layers
+  4. **0.4.2** Raymarch glass rims as lines
+  5. **0.4.1** uf edit saves the document
+  6. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  7. **0.3.0** Illustrated films, and exports that go on
+  8. **0.2.3** Shared layers stay sharp, less GPU memory
+  9. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  10. **0.2.1** Fixes found converting Lottie files
+  11. **0.2.0** Smaller files, sooner
+  12. **0.1.1** Every deliverable from one document
+  13. **0.1.0** The first release
+
+0.6.0
+
+25 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.0>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.5.0...v0.6.0>)
+
+## Whole scenes drawn in one go
+
+Films of many drawn layers with motion blur render many times faster, exports use the whole GPU without being told to, and everything that moves is blurred as it moves.
+
+**New**
+
+  * **Films of many drawn layers render many times faster.** Scenes of paths and text are drawn in one go, all samples of the motion blur at once, where each layer used to be drawn on its own. A 20-second film of 3,000 shapes and words moving under a camera, in 4K at 60 frames a second with motion blur, exports in 3.6 s on an RTX 5090; 0.5.0 took 63 s. Resolution, blur and encoder settings stay what the film asks for. This is for films with motion blur that have 128 paths and texts or more; others are drawn as before.
+  * **An export uses the whole GPU without being told to.** H.264 and HEVC at constant quality on an NVIDIA GPU have up to eight workers when `--workers` is left out, as many as there is memory for. The file is the same, byte for byte, however many there were.
+  * **GPUs that can't draw whole scenes keep the old way by themselves.** Before the first one, a small scene is drawn both ways in a process of its own. A GPU that draws it wrong or too slowly, or that is part of a processor, draws layer by layer as before, and so does any frame there is no memory for. `ULTRAFAST_CANVAS=0` asks for the old way.
+
+**Better**
+
+  * `check` also reports on people in scenes with a second light, such as an evening laid over the day.
+  * Footage, 3D, particles, shaders and blurs of several layers mix with drawn scenes as before: each is a layer of its own, and the scene shows its picture.
+
+**Fixes**
+
+  * Handing something to somebody works however it is written.
+  * What moves is blurred as it moves. Layers that moved with one another, slow drifts and pictures moved by a camera could be left sharp.
+  * Soft, feathered and textured shapes keep their light up to the frame's edge, and wide soft ones are whole wherever the frame cuts them.
+  * What lies left of or above the frame shows on quads that bring it in, and what only a camera brings into the frame has its shadow, glow or blur.
+  * Copies of a grain are as fine as the grain itself, and thin feathers as wide as they were asked for.
+  * Light added to a layer until it is more than opaque hides no more than all that lies below it.
+  * Text that names a font family is set in the same font in every frame. Where a film named a file of that family for other text, it hung on which of the two was drawn first.
+  * Several workers that need a new Google font wait for one download. Each fetched its own before, which could end the export.
+  * A frame is the same to the last bit whichever frames were drawn before it.
+
+**Different from 0.5.0**
+
+  * The fixes above change the pictures of films that have such things in them.
+  * The first export after an update of ultrafast or of the GPU's driver takes about five seconds longer, once: more of the kernels are compiled ahead.
+  * `uf live` draws layer by layer, as before.
+  * For programs that build on the Rust crates: a document's nodes, and a component's, are `Nodes`, a map that is copied for next to nothing.
+  * The Python and npm SDKs are 0.1.9; the types are the same.
 
 0.5.0
 
-25 December 2026Latest
+25 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.5.0>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.4.3...v0.5.0>)
