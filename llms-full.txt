@@ -7369,9 +7369,10 @@ Films with many groups in one another export fast again, drafts of large films t
   * **Drafts of large films with motion blur take a fraction of the time.** `--quality draft` leaves motion blur out, and such a film was then drawn one path at a time, which could take longer than the film itself. A draft is now drawn in one go, as its film is: typically 2 to 4 times faster. The first minute of a large film took 5.0 s at 540p instead of 39.5 s on an RTX 5090, and 20 s of another one 18.4 s instead of 126.7. Finished exports don't change by this. A few things to know: edges in a draft can differ very slightly from those in an earlier version's; a draft with many separately shadowed cards can be slightly slower (0.41 s instead of 0.38 s for 40 of them); the first draft on a computer can take a few seconds longer, once, while kernels compile; and some drafts use more graphics memory, others less (the two above: 5.3 GiB instead of 4.0, and 4.6 instead of 13.7).
   * **A component can know how large it is seen.** One with a param called `scaled_by` (default 1) is told how much the cameras and transforms over it enlarge it. A face can have dots for eyes across a street and whole ones in a close-up: `"opacity": {"expr": "smoothstep(1.5, 2, $scaled_by)"}`.
 
-**Known issue**
+**Known issues**
 
   * **A warp by`twirl` can show the edge of a still scene late.** In films with motion blur, a still scene of 128 shapes or more that is warped by `twirl`, under a camera that zooms out, can show what comes into view at the right or lower edge up to 64 pixels late. 0.6.0 and 0.6.1 do it too; `ULTRAFAST_CANVAS=0` avoids it.
+  * **A very wide blurred shape can lose its right end.** In long films with very wide blurred shapes, some frames can show such a shape or shadow cut off at the right, mostly in 4K exports. 0.6.0 and 0.6.1 do it too; `ULTRAFAST_CANVAS=0` avoids it, but scenes with many groups in one another then export far more slowly. The fix comes in the next release.
 
 **Not tested**
 
