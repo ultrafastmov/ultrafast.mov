@@ -1,6 +1,6 @@
 # Changelog · ultrafast release notes
 
-> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.2, films with groups in groups are fast again.
+> Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.3, large scenes export faster.
 
 URL: https://ultrafast.mov/changelog/
 
@@ -10,25 +10,67 @@ Changelog
 
 What each ultrafast release changed, newest first, with the numbers measured. The same notes are on [GitHub releases](<https://github.com/ultrafastmov/ultrafast/releases>).
 
-  1. **0.6.2** Films with groups in groups are fast again
-  2. **0.6.1** Commands end cleanly, deep scenes in one go
-  3. **0.6.0** Whole scenes drawn in one go
-  4. **0.5.0** Figures that walk, sit and hold things by themselves
-  5. **0.4.3** Less GPU memory for crowds of layers
-  6. **0.4.2** Raymarch glass rims as lines
-  7. **0.4.1** uf edit saves the document
-  8. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
-  9. **0.3.0** Illustrated films, and exports that go on
-  10. **0.2.3** Shared layers stay sharp, less GPU memory
-  11. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
-  12. **0.2.1** Fixes found converting Lottie files
-  13. **0.2.0** Smaller files, sooner
-  14. **0.1.1** Every deliverable from one document
-  15. **0.1.0** The first release
+  1. **0.6.3** Large scenes export faster
+  2. **0.6.2** Films with groups in groups are fast again
+  3. **0.6.1** Commands end cleanly, deep scenes in one go
+  4. **0.6.0** Whole scenes drawn in one go
+  5. **0.5.0** Figures that walk, sit and hold things by themselves
+  6. **0.4.3** Less GPU memory for crowds of layers
+  7. **0.4.2** Raymarch glass rims as lines
+  8. **0.4.1** uf edit saves the document
+  9. **0.4.0** Close-up hands, figures that sit like people, cuts where they're written
+  10. **0.3.0** Illustrated films, and exports that go on
+  11. **0.2.3** Shared layers stay sharp, less GPU memory
+  12. **0.2.2** Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos
+  13. **0.2.1** Fixes found converting Lottie files
+  14. **0.2.0** Smaller files, sooner
+  15. **0.1.1** Every deliverable from one document
+  16. **0.1.0** The first release
+
+0.6.3
+
+26 December 2026Latest
+
+  * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.3>)
+  * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.6.2...v0.6.3>)
+
+## Large scenes export faster
+
+Large scenes export faster, the largest several times, on a Mac too; check takes a fraction of the time on long films; and copies of a layer are whole and sharp.
+
+**Faster**
+
+  * **Large scenes export faster, the largest several times.** The GPU used to draw the pictures a frame is made of one after another, each waiting for the one before. It now draws side by side what doesn't need another's picture, and what stands still isn't drawn or worked out again. Five of the largest scenes tried, 8 seconds each at 1080p60 with motion blur on an RTX 5090: 13 s instead of 66, 21 instead of 99, 5.3 instead of 33, 3.4 instead of 14 and 4.0 instead of 15. One second of the same kind at 4K60: 4.3 s instead of 10.3. Scenes that were quick to draw take as long as before.
+  * **On a Mac too.** Half a second of 24 large scenes on an M4, at 1080p60 with motion blur: 65 s in all instead of 93. As drafts at 900p, 28 scenes: 50 s instead of 82, the best in 44% of the time.
+  * **Drafts gain as well.** Half a second of 101 large scenes as drafts at 540p, on an RTX 5090: 21.5 s in all instead of 27.8, the best in 45% of the time. A film of 40 cards, each with a shadow of its own, exports as a 1080p draft at 520 frames a second instead of 205.
+  * **`check` is several times faster on long films.** It laid every twenty seconds of a film out three times, one after another. Now it does so once, up to four stretches side by side where cores and memory allow. On a computer with 32 threads and an RTX 5090, a film of 12 minutes took 35 s instead of 186, with the same report.
+
+**Fixes**
+
+  * **Copies (`instances`) show the whole layer, and are sharp.** A copy is stamped from one picture of the layer. For a layer that glows, casts light, throws sparks, is displaced, outlined or cut out by brightness, that picture ended at the frame's edges: what the layer draws above or to the left of its (0, 0) was missing from every copy. Other copies were blurry, because something that never shows or lies far away had made the picture much too large, and under a lamp close by a copy could have its dark edge on the wrong side. All of that is fixed; copies in finished films can look different for that reason.
+  * **A warp by`twirl` over a still scene shows its edges in time.** This was the first known issue of 0.6.2.
+  * **A very wide blurred shape no longer loses its right end.** This was the second one.
+  * **`{"do": "bring", "to": [560, 520]}` and `touch` move a hand in every film.** A place in pixels was ignored unless something in the film had a name or was stuck to something else. `check` now also says when such a place is out of reach.
+  * **For programs that use the crates:** renderers on several threads that share one `Device` could draw wrong pictures with some graphics drivers. The `ultrafast` program doesn't do that and wasn't affected.
+
+**Good to know**
+
+  * **Pictures.** Where a glow or a wide blur fades out, a color can differ by one level of 255 from 0.6.2's. Copies can differ by more, as said above. Everything else is the same.
+  * **Memory.** Scenes in which much stands still can keep more on the GPU: of seven large ones at 4K, one took 1.2 GiB more (16.2 instead of 15.0), and two took 2 and 8 GiB less. `check` of a long film needs more of the computer's memory while it runs: 6.7 GB instead of 3.6 for the 12 minutes above. With less to spare it looks at fewer stretches at once.
+
+**Not tested**
+
+  * **Windows on a real computer.** The code compiles for it.
+  * **Intel graphics and separate AMD cards.** On Linux, 0.6.3 was tested on an NVIDIA RTX 5090, on the graphics built into an AMD processor, and with drawing on the processor alone.
+  * **Macs other than an M4 with 16 GB.**
+
+**Different from 0.6.2**
+
+  * The Python and npm SDKs stay at 0.1.10.
 
 0.6.2
 
-26 December 2026Latest
+26 December 2026
 
   * [GitHub release](<https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.2>)
   * [Every commit](<https://github.com/ultrafastmov/ultrafast/compare/v0.6.1...v0.6.2>)
@@ -52,8 +94,8 @@ Films with many groups in one another export fast again, drafts of large films t
 
 **Known issues**
 
-  * **A warp by`twirl` can show the edge of a still scene late.** In films with motion blur, a still scene of 128 shapes or more that is warped by `twirl`, under a camera that zooms out, can show what comes into view at the right or lower edge up to 64 pixels late. 0.6.0 and 0.6.1 do it too; `ULTRAFAST_CANVAS=0` avoids it.
-  * **A very wide blurred shape can lose its right end.** In long films with very wide blurred shapes, some frames can show such a shape or shadow cut off at the right, mostly in 4K exports. 0.6.0 and 0.6.1 do it too; `ULTRAFAST_CANVAS=0` avoids it, but scenes with many groups in one another then export far more slowly. The fix comes in the next release.
+  * **A warp by`twirl` can show the edge of a still scene late.** In films with motion blur, a still scene of 128 shapes or more that is warped by `twirl`, under a camera that zooms out, can show what comes into view at the right or lower edge up to 64 pixels late. 0.6.0 and 0.6.1 do it too; `ULTRAFAST_CANVAS=0` avoids it. Fixed in 0.6.3.
+  * **A very wide blurred shape can lose its right end.** In long films with very wide blurred shapes, some frames can show such a shape or shadow cut off at the right, mostly in 4K exports. 0.6.0 and 0.6.1 do it too; `ULTRAFAST_CANVAS=0` avoids it, but scenes with many groups in one another then export far more slowly. Fixed in 0.6.3.
 
 **Not tested**
 

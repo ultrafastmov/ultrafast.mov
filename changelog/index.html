@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog · ultrafast release notes</title>
-<meta name="description" content="Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.2, films with groups in groups are fast again.">
+<meta name="description" content="Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.3, large scenes export faster.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://ultrafast.mov/changelog/">
 <link rel="alternate" type="text/markdown" href="/changelog/index.md" title="Changelog · ultrafast release notes (Markdown)">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ultrafast">
 <meta property="og:title" content="Every release, measured">
-<meta property="og:description" content="Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.2, films with groups in groups are fast again.">
+<meta property="og:description" content="Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.3, large scenes export faster.">
 <meta property="og:url" content="https://ultrafast.mov/changelog/">
 <meta property="og:image" content="https://ultrafast.mov/og/changelog.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 <meta property="og:image:alt" content="Every release, measured · ultrafast">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Every release, measured">
-<meta name="twitter:description" content="Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.2, films with groups in groups are fast again.">
+<meta name="twitter:description" content="Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.3, large scenes export faster.">
 <meta name="twitter:image" content="https://ultrafast.mov/og/changelog.jpg">
 <link rel="preload" href="/fonts/Anybody-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/InstrumentSans-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/CourierPrime-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=c898dbcc">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ultrafast.mov/#org","name":"ultrafast","url":"https://ultrafast.mov/","logo":"https://ultrafast.mov/img/mark-512.png","sameAs":["https://github.com/ultrafastmov","https://www.reddit.com/user/ultrafastmov/","https://news.ycombinator.com/user?id=ultrafastmov","https://github.com/ultrafastmov/ultrafast","https://crates.io/crates/ultrafast","https://pypi.org/project/ultrafastmov/","https://www.npmjs.com/package/ultrafastmov"]},{"@type":"WebSite","@id":"https://ultrafast.mov/#site","name":"ultrafast","url":"https://ultrafast.mov/","description":"ultrafast is an open-source GPU video engine for agents. Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU at hundreds of frames a second, with no browser in the loop. Your agent checks and reviews every frame before it exports.","publisher":{"@id":"https://ultrafast.mov/#org"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ultrafast","item":"https://ultrafast.mov/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://ultrafast.mov/changelog/"}]},{"@type":"WebPage","@id":"https://ultrafast.mov/changelog/#page","name":"Changelog · ultrafast release notes","description":"Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.2, films with groups in groups are fast again.","url":"https://ultrafast.mov/changelog/","isPartOf":{"@id":"https://ultrafast.mov/#site"},"primaryImageOfPage":"https://ultrafast.mov/og/changelog.jpg","inLanguage":"en","datePublished":"2026-11-23T15:59:20+00:00","dateModified":"2026-12-26T09:03:19+00:00"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ultrafast.mov/#org","name":"ultrafast","url":"https://ultrafast.mov/","logo":"https://ultrafast.mov/img/mark-512.png","sameAs":["https://github.com/ultrafastmov","https://www.reddit.com/user/ultrafastmov/","https://news.ycombinator.com/user?id=ultrafastmov","https://github.com/ultrafastmov/ultrafast","https://crates.io/crates/ultrafast","https://pypi.org/project/ultrafastmov/","https://www.npmjs.com/package/ultrafastmov"]},{"@type":"WebSite","@id":"https://ultrafast.mov/#site","name":"ultrafast","url":"https://ultrafast.mov/","description":"ultrafast is an open-source GPU video engine for agents. Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU at hundreds of frames a second, with no browser in the loop. Your agent checks and reviews every frame before it exports.","publisher":{"@id":"https://ultrafast.mov/#org"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ultrafast","item":"https://ultrafast.mov/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://ultrafast.mov/changelog/"}]},{"@type":"WebPage","@id":"https://ultrafast.mov/changelog/#page","name":"Changelog · ultrafast release notes","description":"Every ultrafast release and what it changed, newest first, with the numbers measured. Latest: 0.6.3, large scenes export faster.","url":"https://ultrafast.mov/changelog/","isPartOf":{"@id":"https://ultrafast.mov/#site"},"primaryImageOfPage":"https://ultrafast.mov/og/changelog.jpg","inLanguage":"en","datePublished":"2026-11-23T15:59:20+00:00","dateModified":"2026-12-26T17:20:32+00:00"}]}</script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -88,22 +88,70 @@
     <h1 class="pr h1" data-plates="pink black"><span class="ln">Every release,</span> <span class="ln">what changed.</span></h1>
     <p class="lede">What each ultrafast release changed, newest first, with the numbers measured. The same notes are on <a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases">GitHub releases</a>.</p>
 <ol class="relindex" aria-label="Releases">
-<li><a href="#v0.6.2"><b>0.6.2</b>Films with groups in groups are fast again</a></li><li><a href="#v0.6.1"><b>0.6.1</b>Commands end cleanly, deep scenes in one go</a></li><li><a href="#v0.6.0"><b>0.6.0</b>Whole scenes drawn in one go</a></li><li><a href="#v0.5.0"><b>0.5.0</b>Figures that walk, sit and hold things by themselves</a></li><li><a href="#v0.4.3"><b>0.4.3</b>Less GPU memory for crowds of layers</a></li><li><a href="#v0.4.2"><b>0.4.2</b>Raymarch glass rims as lines</a></li><li><a href="#v0.4.1"><b>0.4.1</b>uf edit saves the document</a></li><li><a href="#v0.4.0"><b>0.4.0</b>Close-up hands, figures that sit like people, cuts where they&#39;re written</a></li><li><a href="#v0.3.0"><b>0.3.0</b>Illustrated films, and exports that go on</a></li><li><a href="#v0.2.3"><b>0.2.3</b>Shared layers stay sharp, less GPU memory</a></li><li><a href="#v0.2.2"><b>0.2.2</b>Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos</a></li><li><a href="#v0.2.1"><b>0.2.1</b>Fixes found converting Lottie files</a></li><li><a href="#v0.2.0"><b>0.2.0</b>Smaller files, sooner</a></li><li><a href="#v0.1.1"><b>0.1.1</b>Every deliverable from one document</a></li><li><a href="#v0.1.0"><b>0.1.0</b>The first release</a></li></ol>
+<li><a href="#v0.6.3"><b>0.6.3</b>Large scenes export faster</a></li><li><a href="#v0.6.2"><b>0.6.2</b>Films with groups in groups are fast again</a></li><li><a href="#v0.6.1"><b>0.6.1</b>Commands end cleanly, deep scenes in one go</a></li><li><a href="#v0.6.0"><b>0.6.0</b>Whole scenes drawn in one go</a></li><li><a href="#v0.5.0"><b>0.5.0</b>Figures that walk, sit and hold things by themselves</a></li><li><a href="#v0.4.3"><b>0.4.3</b>Less GPU memory for crowds of layers</a></li><li><a href="#v0.4.2"><b>0.4.2</b>Raymarch glass rims as lines</a></li><li><a href="#v0.4.1"><b>0.4.1</b>uf edit saves the document</a></li><li><a href="#v0.4.0"><b>0.4.0</b>Close-up hands, figures that sit like people, cuts where they&#39;re written</a></li><li><a href="#v0.3.0"><b>0.3.0</b>Illustrated films, and exports that go on</a></li><li><a href="#v0.2.3"><b>0.2.3</b>Shared layers stay sharp, less GPU memory</a></li><li><a href="#v0.2.2"><b>0.2.2</b>Beats that keep to the music, SVGs as a browser shows them, and batches that catch typos</a></li><li><a href="#v0.2.1"><b>0.2.1</b>Fixes found converting Lottie files</a></li><li><a href="#v0.2.0"><b>0.2.0</b>Smaller files, sooner</a></li><li><a href="#v0.1.1"><b>0.1.1</b>Every deliverable from one document</a></li><li><a href="#v0.1.0"><b>0.1.0</b>The first release</a></li></ol>
   </div>
 </section>
 
-<section class="band stock-newsprint release" id="v0.6.2" aria-labelledby="v0.6.2-h">
+<section class="band stock-newsprint release" id="v0.6.3" aria-labelledby="v0.6.3-h">
+  <div class="wrap relgrid">
+    <header class="relhead">
+      <p class="relver"><a href="#v0.6.3">0.6.3</a></p>
+      <p class="reldate"><time datetime="2026-12-26T17:20:19+00:00">26 December 2026</time><span class="latest">Latest</span></p>
+      <ul class="rellinks">
+        <li><a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.3">GitHub release</a></li>
+        <li><a class="alink" href="https://github.com/ultrafastmov/ultrafast/compare/v0.6.2...v0.6.3">Every commit</a></li>
+      </ul>
+    </header>
+    <div class="relbody">
+      <h2 class="pr small" data-plates="pink black" id="v0.6.3-h"><span class="ln">Large scenes export</span> <span class="ln">faster</span></h2>
+      <p class="sub">Large scenes export faster, the largest several times, on a Mac too; check takes a fraction of the time on long films; and copies of a layer are whole and sharp.</p>
+      <div class="prose relnotes">
+        <p><strong>Faster</strong></p>
+<ul>
+<li><strong>Large scenes export faster, the largest several times.</strong> The GPU used to draw the pictures a frame is made of one after another, each waiting for the one before. It now draws side by side what doesn't need another's picture, and what stands still isn't drawn or worked out again. Five of the largest scenes tried, 8 seconds each at 1080p60 with motion blur on an RTX 5090: 13 s instead of 66, 21 instead of 99, 5.3 instead of 33, 3.4 instead of 14 and 4.0 instead of 15. One second of the same kind at 4K60: 4.3 s instead of 10.3. Scenes that were quick to draw take as long as before.</li>
+<li><strong>On a Mac too.</strong> Half a second of 24 large scenes on an M4, at 1080p60 with motion blur: 65 s in all instead of 93. As drafts at 900p, 28 scenes: 50 s instead of 82, the best in 44% of the time.</li>
+<li><strong>Drafts gain as well.</strong> Half a second of 101 large scenes as drafts at 540p, on an RTX 5090: 21.5 s in all instead of 27.8, the best in 45% of the time. A film of 40 cards, each with a shadow of its own, exports as a 1080p draft at 520 frames a second instead of 205.</li>
+<li><strong><code>check</code> is several times faster on long films.</strong> It laid every twenty seconds of a film out three times, one after another. Now it does so once, up to four stretches side by side where cores and memory allow. On a computer with 32 threads and an RTX 5090, a film of 12 minutes took 35 s instead of 186, with the same report.</li>
+</ul>
+<p><strong>Fixes</strong></p>
+<ul>
+<li><strong>Copies (<code>instances</code>) show the whole layer, and are sharp.</strong> A copy is stamped from one picture of the layer. For a layer that glows, casts light, throws sparks, is displaced, outlined or cut out by brightness, that picture ended at the frame's edges: what the layer draws above or to the left of its (0, 0) was missing from every copy. Other copies were blurry, because something that never shows or lies far away had made the picture much too large, and under a lamp close by a copy could have its dark edge on the wrong side. All of that is fixed; copies in finished films can look different for that reason.</li>
+<li><strong>A warp by <code>twirl</code> over a still scene shows its edges in time.</strong> This was the first known issue of 0.6.2.</li>
+<li><strong>A very wide blurred shape no longer loses its right end.</strong> This was the second one.</li>
+<li><strong><code>{"do": "bring", "to": [560, 520]}</code> and <code>touch</code> move a hand in every film.</strong> A place in pixels was ignored unless something in the film had a name or was stuck to something else. <code>check</code> now also says when such a place is out of reach.</li>
+<li><strong>For programs that use the crates:</strong> renderers on several threads that share one <code>Device</code> could draw wrong pictures with some graphics drivers. The <code>ultrafast</code> program doesn't do that and wasn't affected.</li>
+</ul>
+<p><strong>Good to know</strong></p>
+<ul>
+<li><strong>Pictures.</strong> Where a glow or a wide blur fades out, a color can differ by one level of 255 from 0.6.2's. Copies can differ by more, as said above. Everything else is the same.</li>
+<li><strong>Memory.</strong> Scenes in which much stands still can keep more on the GPU: of seven large ones at 4K, one took 1.2 GiB more (16.2 instead of 15.0), and two took 2 and 8 GiB less. <code>check</code> of a long film needs more of the computer's memory while it runs: 6.7 GB instead of 3.6 for the 12 minutes above. With less to spare it looks at fewer stretches at once.</li>
+</ul>
+<p><strong>Not tested</strong></p>
+<ul>
+<li><strong>Windows on a real computer.</strong> The code compiles for it.</li>
+<li><strong>Intel graphics and separate AMD cards.</strong> On Linux, 0.6.3 was tested on an NVIDIA RTX 5090, on the graphics built into an AMD processor, and with drawing on the processor alone.</li>
+<li><strong>Macs other than an M4 with 16 GB.</strong></li>
+</ul>
+<p><strong>Different from 0.6.2</strong></p>
+<ul>
+<li>The Python and npm SDKs stay at 0.1.10.</li>
+</ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band stock-thermal release" id="v0.6.2" aria-labelledby="v0.6.2-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.6.2">0.6.2</a></p>
-      <p class="reldate"><time datetime="2026-12-26T05:49:39+00:00">26 December 2026</time><span class="latest">Latest</span></p>
+      <p class="reldate"><time datetime="2026-12-26T05:49:39+00:00">26 December 2026</time></p>
       <ul class="rellinks">
         <li><a class="alink" href="https://github.com/ultrafastmov/ultrafast/releases/tag/v0.6.2">GitHub release</a></li>
         <li><a class="alink" href="https://github.com/ultrafastmov/ultrafast/compare/v0.6.1...v0.6.2">Every commit</a></li>
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink black" id="v0.6.2-h"><span class="ln">Films with groups</span> <span class="ln">in groups are fast</span> <span class="ln">again</span></h2>
+      <h2 class="pr small" data-plates="blue black" id="v0.6.2-h"><span class="ln">Films with groups</span> <span class="ln">in groups are fast</span> <span class="ln">again</span></h2>
       <p class="sub">Films with many groups in one another export fast again, drafts of large films take a fraction of the time, large scenes no longer run a Mac out of memory, and compiled kernels stay within 4 GB on disk.</p>
       <div class="prose relnotes">
         <p><strong>Fixes</strong></p>
@@ -121,8 +169,8 @@
 </ul>
 <p><strong>Known issues</strong></p>
 <ul>
-<li><strong>A warp by <code>twirl</code> can show the edge of a still scene late.</strong> In films with motion blur, a still scene of 128 shapes or more that is warped by <code>twirl</code>, under a camera that zooms out, can show what comes into view at the right or lower edge up to 64 pixels late. 0.6.0 and 0.6.1 do it too; <code>ULTRAFAST_CANVAS=0</code> avoids it.</li>
-<li><strong>A very wide blurred shape can lose its right end.</strong> In long films with very wide blurred shapes, some frames can show such a shape or shadow cut off at the right, mostly in 4K exports. 0.6.0 and 0.6.1 do it too; <code>ULTRAFAST_CANVAS=0</code> avoids it, but scenes with many groups in one another then export far more slowly. The fix comes in the next release.</li>
+<li><strong>A warp by <code>twirl</code> can show the edge of a still scene late.</strong> In films with motion blur, a still scene of 128 shapes or more that is warped by <code>twirl</code>, under a camera that zooms out, can show what comes into view at the right or lower edge up to 64 pixels late. 0.6.0 and 0.6.1 do it too; <code>ULTRAFAST_CANVAS=0</code> avoids it. Fixed in 0.6.3.</li>
+<li><strong>A very wide blurred shape can lose its right end.</strong> In long films with very wide blurred shapes, some frames can show such a shape or shadow cut off at the right, mostly in 4K exports. 0.6.0 and 0.6.1 do it too; <code>ULTRAFAST_CANVAS=0</code> avoids it, but scenes with many groups in one another then export far more slowly. Fixed in 0.6.3.</li>
 </ul>
 <p><strong>Not tested</strong></p>
 <ul>
@@ -138,7 +186,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-thermal release" id="v0.6.1" aria-labelledby="v0.6.1-h">
+<section class="band stock-kraft release" id="v0.6.1" aria-labelledby="v0.6.1-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.6.1">0.6.1</a></p>
@@ -149,7 +197,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="blue black" id="v0.6.1-h"><span class="ln">Commands end</span> <span class="ln">cleanly, deep</span> <span class="ln">scenes in one go</span></h2>
+      <h2 class="pr small" data-plates="pink blue" id="v0.6.1-h"><span class="ln">Commands end</span> <span class="ln">cleanly, deep</span> <span class="ln">scenes in one go</span></h2>
       <p class="sub">check and estimate no longer crash at the end on Linux with an NVIDIA GPU, the deepest scenes draw in one go too, and a film with a part tied to a place by its name can be exported and edited.</p>
       <div class="prose relnotes">
         <p><strong>Fixes</strong></p>
@@ -176,7 +224,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-kraft release" id="v0.6.0" aria-labelledby="v0.6.0-h">
+<section class="band stock-newsprint release" id="v0.6.0" aria-labelledby="v0.6.0-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.6.0">0.6.0</a></p>
@@ -187,7 +235,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink blue" id="v0.6.0-h"><span class="ln">Whole scenes drawn</span> <span class="ln">in one go</span></h2>
+      <h2 class="pr small" data-plates="pink black" id="v0.6.0-h"><span class="ln">Whole scenes drawn</span> <span class="ln">in one go</span></h2>
       <p class="sub">Films of many drawn layers with motion blur render many times faster, exports use the whole GPU without being told to, and everything that moves is blurred as it moves.</p>
       <div class="prose relnotes">
         <p><strong>New</strong></p>
@@ -225,7 +273,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-newsprint release" id="v0.5.0" aria-labelledby="v0.5.0-h">
+<section class="band stock-thermal release" id="v0.5.0" aria-labelledby="v0.5.0-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.5.0">0.5.0</a></p>
@@ -236,7 +284,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink black" id="v0.5.0-h"><span class="ln">Figures that walk,</span> <span class="ln">sit and hold things</span> <span class="ln">by themselves</span></h2>
+      <h2 class="pr small" data-plates="blue black" id="v0.5.0-h"><span class="ln">Figures that walk,</span> <span class="ln">sit and hold things</span> <span class="ln">by themselves</span></h2>
       <p class="sub">Figures walk to places, sit down, pick things up and hold them when told to by name, from the side, the front and behind, and see-through art no longer flickers under motion blur.</p>
       <div class="prose relnotes">
         <p><strong>New</strong></p>
@@ -278,7 +326,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-thermal release" id="v0.4.3" aria-labelledby="v0.4.3-h">
+<section class="band stock-kraft release" id="v0.4.3" aria-labelledby="v0.4.3-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.4.3">0.4.3</a></p>
@@ -289,7 +337,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="blue black" id="v0.4.3-h"><span class="ln">Less GPU memory for</span> <span class="ln">crowds of layers</span></h2>
+      <h2 class="pr small" data-plates="pink blue" id="v0.4.3-h"><span class="ln">Less GPU memory for</span> <span class="ln">crowds of layers</span></h2>
       <p class="sub">A frame gives each layer&#39;s texture back once nothing more reads it, soft edges on wide paths stay under a pan, and grain shown big is smooth.</p>
       <div class="prose relnotes">
         <p><strong>Fixes</strong></p>
@@ -308,7 +356,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-kraft release" id="v0.4.2" aria-labelledby="v0.4.2-h">
+<section class="band stock-newsprint release" id="v0.4.2" aria-labelledby="v0.4.2-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.4.2">0.4.2</a></p>
@@ -319,7 +367,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink blue" id="v0.4.2-h"><span class="ln">Raymarch glass rims</span> <span class="ln">as lines</span></h2>
+      <h2 class="pr small" data-plates="pink black" id="v0.4.2-h"><span class="ln">Raymarch glass rims</span> <span class="ln">as lines</span></h2>
       <p class="sub">Raymarch glass rims are drawn as lines, not rows of dots, and the export&#39;s quality level sets how many rays a raymarch takes.</p>
       <div class="prose relnotes">
         <p><strong>Better</strong></p>
@@ -337,7 +385,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-newsprint release" id="v0.4.1" aria-labelledby="v0.4.1-h">
+<section class="band stock-thermal release" id="v0.4.1" aria-labelledby="v0.4.1-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.4.1">0.4.1</a></p>
@@ -348,7 +396,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink black" id="v0.4.1-h"><span class="ln">uf edit saves the</span> <span class="ln">document</span></h2>
+      <h2 class="pr small" data-plates="blue black" id="v0.4.1-h"><span class="ln">uf edit saves the</span> <span class="ln">document</span></h2>
       <p class="sub">uf edit saves the edited document, as ultrafast_edit does, instead of only saying what kind of change it was.</p>
       <div class="prose relnotes">
         <p><strong>Fixes</strong></p>
@@ -363,7 +411,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-thermal release" id="v0.4.0" aria-labelledby="v0.4.0-h">
+<section class="band stock-kraft release" id="v0.4.0" aria-labelledby="v0.4.0-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.4.0">0.4.0</a></p>
@@ -374,7 +422,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="blue black" id="v0.4.0-h"><span class="ln">Close-up hands,</span> <span class="ln">figures that sit</span> <span class="ln">like people, cuts</span> <span class="ln">where they&#39;re</span> <span class="ln">written</span></h2>
+      <h2 class="pr small" data-plates="pink blue" id="v0.4.0-h"><span class="ln">Close-up hands,</span> <span class="ln">figures that sit</span> <span class="ln">like people, cuts</span> <span class="ln">where they&#39;re</span> <span class="ln">written</span></h2>
       <p class="sub">hand: close-up hands. uf estimate --memory. Figures sit, walk and hold things more like people. Less GPU memory. Cuts land where they are written.</p>
       <div class="prose relnotes">
         <p><strong>New</strong></p>
@@ -430,7 +478,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-kraft release" id="v0.3.0" aria-labelledby="v0.3.0-h">
+<section class="band stock-newsprint release" id="v0.3.0" aria-labelledby="v0.3.0-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.3.0">0.3.0</a></p>
@@ -441,7 +489,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink blue" id="v0.3.0-h"><span class="ln">Illustrated films,</span> <span class="ln">and exports that go</span> <span class="ln">on</span></h2>
+      <h2 class="pr small" data-plates="pink black" id="v0.3.0-h"><span class="ln">Illustrated films,</span> <span class="ln">and exports that go</span> <span class="ln">on</span></h2>
       <p class="sub">Illustrated films. Things stuck to things. uf look and uf preview. Exports go on where they stopped. The skill comes with the MCP server. Shorter documents.</p>
       <div class="prose relnotes">
         <p><strong>New</strong></p>
@@ -480,7 +528,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-newsprint release" id="v0.2.3" aria-labelledby="v0.2.3-h">
+<section class="band stock-thermal release" id="v0.2.3" aria-labelledby="v0.2.3-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.2.3">0.2.3</a></p>
@@ -491,7 +539,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink black" id="v0.2.3-h"><span class="ln">Shared layers stay</span> <span class="ln">sharp, less GPU</span> <span class="ln">memory</span></h2>
+      <h2 class="pr small" data-plates="blue black" id="v0.2.3-h"><span class="ln">Shared layers stay</span> <span class="ln">sharp, less GPU</span> <span class="ln">memory</span></h2>
       <p class="sub">Fixed: edges at the frame&#39;s sides. Shared layers stay sharp. Less GPU memory. Fast motion looks different, and more exact. Very large films start slower.</p>
       <div class="prose relnotes">
         <p><strong>Fixed</strong></p>
@@ -517,7 +565,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-thermal release" id="v0.2.2" aria-labelledby="v0.2.2-h">
+<section class="band stock-kraft release" id="v0.2.2" aria-labelledby="v0.2.2-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.2.2">0.2.2</a></p>
@@ -528,7 +576,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="blue black" id="v0.2.2-h"><span class="ln">Beats that keep to</span> <span class="ln">the music, SVGs as</span> <span class="ln">a browser shows</span> <span class="ln">them, and batches</span> <span class="ln">that catch typos</span></h2>
+      <h2 class="pr small" data-plates="pink blue" id="v0.2.2-h"><span class="ln">Beats that keep to</span> <span class="ln">the music, SVGs as</span> <span class="ln">a browser shows</span> <span class="ln">them, and batches</span> <span class="ln">that catch typos</span></h2>
       <p class="sub">Downbeats land on the one and the beat list starts at 0.0, SVG text, blend modes and translucency import as a browser shows them, `uf batch` stops on a misspelled param, end card titles wrap, `uf review` sees text that runs off the frame or sits under a card, and every `uf new` template reviews clean.</p>
       <div class="prose relnotes">
         <ul>
@@ -547,7 +595,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-kraft release" id="v0.2.1" aria-labelledby="v0.2.1-h">
+<section class="band stock-newsprint release" id="v0.2.1" aria-labelledby="v0.2.1-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.2.1">0.2.1</a></p>
@@ -558,7 +606,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink blue" id="v0.2.1-h"><span class="ln">Fixes found</span> <span class="ln">converting Lottie</span> <span class="ln">files</span></h2>
+      <h2 class="pr small" data-plates="pink black" id="v0.2.1-h"><span class="ln">Fixes found</span> <span class="ln">converting Lottie</span> <span class="ln">files</span></h2>
       <p class="sub">Layers that grow from nothing render, Lottie files match lottie-web more often, small videos export on NVIDIA, and `uf check` warns about text that never shows in full and keys written twice.</p>
       <div class="prose relnotes">
         <ul>
@@ -574,7 +622,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-newsprint release" id="v0.2.0" aria-labelledby="v0.2.0-h">
+<section class="band stock-thermal release" id="v0.2.0" aria-labelledby="v0.2.0-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.2.0">0.2.0</a></p>
@@ -585,7 +633,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink black" id="v0.2.0-h"><span class="ln">Smaller files,</span> <span class="ln">sooner</span></h2>
+      <h2 class="pr small" data-plates="blue black" id="v0.2.0-h"><span class="ln">Smaller files,</span> <span class="ln">sooner</span></h2>
       <p class="sub">On NVIDIA, exports come out a fifth to a half the size at the same picture, and in about a fifth less time end to end. First runs are quicker, every file says its colours, and the review follows the camera.</p>
       <figure class="gi relfilm" style="--ar:1.7778">
         <div class="sheet"><video class="lazy" muted loop playsinline preload="none" poster="/media/changelog/ultrafast-0.2.0.webp" data-full="/media/changelog/ultrafast-0.2.0.full" aria-label="ultrafast 0.2.0: smaller files, sooner"><source data-src="/media/changelog/ultrafast-0.2.0.av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'><source data-src="/media/changelog/ultrafast-0.2.0.hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L120.B0"'><source data-src="/media/changelog/ultrafast-0.2.0.mp4" type="video/mp4"></video></div>
@@ -628,7 +676,7 @@
     </div>
   </div>
 </section>
-<section class="band stock-thermal release" id="v0.1.1" aria-labelledby="v0.1.1-h">
+<section class="band stock-kraft release" id="v0.1.1" aria-labelledby="v0.1.1-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.1.1">0.1.1</a></p>
@@ -639,7 +687,7 @@
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="blue black" id="v0.1.1-h"><span class="ln">Every deliverable</span> <span class="ln">from one document</span></h2>
+      <h2 class="pr small" data-plates="pink blue" id="v0.1.1-h"><span class="ln">Every deliverable</span> <span class="ln">from one document</span></h2>
       <p class="sub">One document exports to every format a delivery asks for, at any size and frame rate, with one quality setting from draft to master.</p>
       <div class="prose relnotes">
         <ul>
@@ -660,7 +708,7 @@ uf<span class="w"> </span><span class="nb">export</span><span class="w"> </span>
     </div>
   </div>
 </section>
-<section class="band stock-kraft release" id="v0.1.0" aria-labelledby="v0.1.0-h">
+<section class="band stock-newsprint release" id="v0.1.0" aria-labelledby="v0.1.0-h">
   <div class="wrap relgrid">
     <header class="relhead">
       <p class="relver"><a href="#v0.1.0">0.1.0</a></p>
@@ -671,7 +719,7 @@ uf<span class="w"> </span><span class="nb">export</span><span class="w"> </span>
       </ul>
     </header>
     <div class="relbody">
-      <h2 class="pr small" data-plates="pink blue" id="v0.1.0-h"><span class="ln">The first release</span></h2>
+      <h2 class="pr small" data-plates="pink black" id="v0.1.0-h"><span class="ln">The first release</span></h2>
       <p class="sub">The engine, its JSON document and the tools an agent uses to write, check, review and export video, on macOS and Linux.</p>
       <div class="prose relnotes">
         <ul>
